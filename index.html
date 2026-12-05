@@ -78,6 +78,12 @@ textarea:focus{outline:3px solid var(--yel);outline-offset:2px}
 .reveal:empty{display:none}
 #vScreen ol.board li{font-size:28px;padding:14px 18px}#vScreen ol.board li .pts{font-size:40px}
 #vScreen ol.board li.lead{background:var(--yel);color:#1a1400}#vScreen ol.board li.lead .n{color:#1a1400}
+.timer{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(40px,10vw,72px);text-align:center;line-height:1;margin:14px 0}
+.timer.low{color:var(--red)}.timer:empty{display:none}
+#vScreen .timer{font-size:clamp(60px,9vw,120px)}
+ol.board li.ok{background:#164a2c}ol.board li.bad{opacity:.55;text-decoration:line-through}
+ol.board li .atx{flex:1 1 10em;font-weight:600;overflow-wrap:anywhere}
+.btn.on{background:var(--ok);color:#06240f}
 .toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:9;padding:18px 30px;border-radius:20px;background:var(--yel);color:#1a1400;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(26px,6vw,64px);box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center;max-width:92vw;overflow-wrap:anywhere;animation:pop .35s ease-out}
 .toast.neg{background:#ff8a9b}
 @keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
@@ -131,9 +137,26 @@ body.wide .wrap{max-width:1240px}
    <h2 id="hRound"></h2>
    <span class="mute" id="hCount" style="flex:0 0 auto"></span>
   </div>
+  <div class="row" style="margin-top:10px;gap:8px">
+   <span class="mute" style="flex:0 0 auto" data-i="mode"></span>
+   <button type="button" class="chip" id="mB" data-i="modeBuzz"></button>
+   <button type="button" class="chip" id="mW" data-i="modeWrite"></button>
+   <label class="step mute" id="durBox" style="flex:0 0 auto"><span data-i="timer"></span>
+    <select id="durSel" class="lang" style="color:var(--ink)"><option>15</option><option>30</option><option>45</option><option selected>60</option><option>90</option><option>120</option></select> <span data-i="secShort"></span>
+   </label>
+  </div>
   <div class="qbox" id="hQ"></div>
   <div class="ans" id="hA"></div>
+  <div class="timer" id="hT"></div>
   <ol class="board" id="hBoard" style="margin-top:14px"></ol>
+  <div id="hW" class="hidden">
+   <p class="mute" style="margin:10px 0" data-i="writeHelp"></p>
+   <ol class="board" id="hAns"></ol>
+   <div class="row" style="margin-top:12px">
+    <button class="btn alt" id="wShow" data-i="showAnswers"></button>
+    <button class="btn" id="wAward" data-i="awardSpeed"></button>
+   </div>
+  </div>
   <div class="row" style="margin-top:16px">
    <button class="btn" id="showAns" style="background:var(--ok);color:#06240f"></button>
    <button class="btn" id="showQ"></button>
@@ -203,8 +226,13 @@ body.wide .wrap{max-width:1240px}
  <div id="pGame" class="hidden">
   <div class="qbox" id="pQ" style="text-align:center"></div>
   <div class="reveal" id="pR" style="text-align:center"></div>
-  <div class="stage"><button class="buzz" id="buzz"></button></div>
+  <div class="timer" id="pT"></div>
+  <div class="stage" id="pStage"><button class="buzz" id="buzz"></button></div>
+  <form id="pW" class="card hidden">
+   <div class="row"><input id="ansIn" maxlength="120" data-ph="typeAns" autocomplete="off"><button class="btn" style="flex:0 0 auto" data-i="sendAns"></button></div>
+  </form>
   <div class="msg" id="pMsg"></div>
+  <div class="card hidden" id="pAnsCard"><h2 data-i="answers"></h2><ol class="board" id="pAns" style="margin-top:12px"></ol></div>
   <div class="card">
    <div class="row" style="justify-content:space-between"><h2 id="pRound"></h2><button class="btn alt sm" id="rename" style="flex:0 0 auto" data-i="rename"></button></div>
    <ol class="board" id="pBoard" style="margin-top:12px"></ol>
@@ -223,9 +251,9 @@ body.wide .wrap{max-width:1240px}
   <button class="btn" id="fsBtn" style="flex:0 0 auto"></button>
   <div style="flex:0 0 auto;text-align:center"><div id="sQr"></div><div class="mute" style="font-size:14px;margin-top:4px" id="sCode"></div></div>
  </div>
- <div class="card"><div class="qbox" id="sQ"></div><div class="reveal" id="sR"></div><div class="mute" id="sWait"></div></div>
+ <div class="card"><div class="qbox" id="sQ"></div><div class="timer" id="sT"></div><div class="reveal" id="sR"></div><div class="mute" id="sWait"></div></div>
  <div class="grid">
-  <div class="card"><h2 data-i="order"></h2><ol class="board" id="sBoard" style="margin-top:12px"></ol></div>
+  <div class="card"><h2 id="sLeftH"></h2><ol class="board" id="sBoard" style="margin-top:12px"></ol><ol class="board" id="sAns" style="margin-top:12px"></ol></div>
   <div class="card"><h2 data-i="scores"></h2><ol class="board" id="sScore" style="margin-top:12px"></ol></div>
  </div>
 </section>
@@ -238,10 +266,10 @@ body.wide .wrap{max-width:1240px}
 {
 // ---------- языки ----------
 const L={
- ru:{gen:'Генератор вопросов',genHelp:'Выберите темы — случайные вопросы с ответами добавятся в список на текущем языке.',genCount:'Сколько:',genAdd:'Добавить в список',genDone:'Добавлено вопросов: {n}',genNone:'Все вопросы этих тем уже в списке',genPick:'Сначала выберите хотя бы одну тему',clearQ:'Очистить список',fs:'На весь экран',fsHint:'Двойной клик или клавиша F — полноэкранный режим',showAns:'Показать ответ всем',revealL:'Ответ: {a}',closed:'Ответ уже показан',knowIt:'Знаешь ответ? Жми!',questions:'Вопросы',qHelp:'По одному вопросу в строке. Ответ можно дописать после знака | — его видите только вы.',qPh:'Столица Франции? | Париж',showQ:'Показать вопрос {n} из {m}',noMoreQ:'Вопросы закончились',showAgain:'Показать',order:'Кто нажал',openScreen:'Экран для зала',waitQ:'Ждём вопрос…',answerL:'Ответ: {a}',joinAt:'Вход: код {c}',title:'Кто первый — тот отвечает',intro:'Ведущий создаёт игру и показывает ссылку или QR-код. Игроки открывают её на телефоне, вводят имя команды и жмут большую кнопку.',create:'Я ведущий — создать игру',haveCode:'Есть код игры?',codePh:'Например, 7KQ2M',enter:'Войти',hostTitle:'Пульт ведущего',online:'на связи',offline:'нет связи…',connecting:'подключение…',question:'Вопрос {n}',pressed:'нажали: {n}',next:'Сбросить кнопки (без вопроса)',sendFail:'Не получилось отправить, попробуйте ещё раз',scores:'Очки команд',step:'Шаг:',addTeamPh:'Добавить команду вручную',add:'Добавить',resetScores:'Обнулить все очки',sure:'Точно обнулить? Нажмите ещё раз',gameCode:'Код игры:',linkFor:'Ссылка для игроков:',copy:'Скопировать ссылку',copied:'Скопировано!',copyFail:'Выделите ссылку выше',game:'Игра {c}',yourName:'Как называется ваша команда?',namePh:'Имя или команда',ready:'Готово',rename:'Сменить имя',press:'ЖМИ!',youFirst:'ТЫ ПЕРВЫЙ!',answer:'Отвечай!',place:'{n}-й',firstWas:'Первой была команда {name}',sending:'Отправляю',already:'Уже нажали: {n}',wait:'Жди вопрос и жми первым',noNet:'Нет связи, нажми ещё раз',nobody:'Пока никто не нажал',noTeams:'Команды появятся, когда игроки войдут',noName:'Без имени',sec:'с'},
- uk:{gen:'Генератор питань',genHelp:'Оберіть теми — випадкові питання з відповідями додадуться до списку поточною мовою.',genCount:'Скільки:',genAdd:'Додати до списку',genDone:'Додано питань: {n}',genNone:'Усі питання цих тем уже в списку',genPick:'Спершу оберіть хоча б одну тему',clearQ:'Очистити список',fs:'На весь екран',fsHint:'Подвійний клік або клавіша F — повноекранний режим',showAns:'Показати відповідь усім',revealL:'Відповідь: {a}',closed:'Відповідь уже показано',knowIt:'Знаєш відповідь? Тисни!',questions:'Питання',qHelp:'По одному питанню в рядку. Відповідь можна дописати після знака | — її бачите лише ви.',qPh:'Столиця Франції? | Париж',showQ:'Показати питання {n} з {m}',noMoreQ:'Питання закінчилися',showAgain:'Показати',order:'Хто натиснув',openScreen:'Екран для залу',waitQ:'Чекаємо питання…',answerL:'Відповідь: {a}',joinAt:'Вхід: код {c}',title:'Хто перший — той відповідає',intro:'Ведучий створює гру й показує посилання або QR-код. Гравці відкривають його на телефоні, вводять назву команди й тиснуть велику кнопку.',create:'Я ведучий — створити гру',haveCode:'Маєте код гри?',codePh:'Наприклад, 7KQ2M',enter:'Увійти',hostTitle:'Пульт ведучого',online:'на зв’язку',offline:'немає зв’язку…',connecting:'підключення…',question:'Питання {n}',pressed:'натиснули: {n}',next:'Скинути кнопки (без питання)',sendFail:'Не вдалося надіслати, спробуйте ще раз',scores:'Бали команд',step:'Крок:',addTeamPh:'Додати команду вручну',add:'Додати',resetScores:'Обнулити всі бали',sure:'Точно обнулити? Натисніть ще раз',gameCode:'Код гри:',linkFor:'Посилання для гравців:',copy:'Скопіювати посилання',copied:'Скопійовано!',copyFail:'Виділіть посилання вище',game:'Гра {c}',yourName:'Як називається ваша команда?',namePh:'Ім’я або команда',ready:'Готово',rename:'Змінити ім’я',press:'ТИСНИ!',youFirst:'ТИ ПЕРШИЙ!',answer:'Відповідай!',place:'{n}-й',firstWas:'Першою була команда {name}',sending:'Надсилаю',already:'Вже натиснули: {n}',wait:'Чекай питання й тисни першим',noNet:'Немає зв’язку, натисни ще раз',nobody:'Поки ніхто не натиснув',noTeams:'Команди з’являться, коли гравці увійдуть',noName:'Без імені',sec:'с'},
- en:{gen:'Question generator',genHelp:'Pick topics and random questions with answers are added to the list in the current language.',genCount:'How many:',genAdd:'Add to list',genDone:'Questions added: {n}',genNone:'All questions from these topics are already in the list',genPick:'Pick at least one topic first',clearQ:'Clear list',fs:'Full screen',fsHint:'Double-click or press F for full screen',showAns:'Show answer to everyone',revealL:'Answer: {a}',closed:'The answer is out',knowIt:'Know the answer? Buzz!',questions:'Questions',qHelp:'One question per line. Add the answer after a | sign — only you see it.',qPh:'Capital of France? | Paris',showQ:'Show question {n} of {m}',noMoreQ:'No more questions',showAgain:'Show',order:'Who buzzed',openScreen:'Screen for the room',waitQ:'Waiting for a question…',answerL:'Answer: {a}',joinAt:'Join: code {c}',title:'First to buzz answers',intro:'The host creates a game and shows the link or QR code. Players open it on their phones, enter a team name and hit the big button.',create:'I’m the host — create a game',haveCode:'Have a game code?',codePh:'For example, 7KQ2M',enter:'Join',hostTitle:'Host console',online:'online',offline:'offline…',connecting:'connecting…',question:'Question {n}',pressed:'buzzed: {n}',next:'Reset buzzers (no question)',sendFail:'Couldn’t send, please try again',scores:'Team scores',step:'Step:',addTeamPh:'Add a team manually',add:'Add',resetScores:'Reset all scores',sure:'Really reset? Tap again',gameCode:'Game code:',linkFor:'Link for players:',copy:'Copy link',copied:'Copied!',copyFail:'Select the link above',game:'Game {c}',yourName:'What’s your team called?',namePh:'Name or team',ready:'Done',rename:'Change name',press:'BUZZ!',youFirst:'YOU’RE FIRST!',answer:'Answer now!',place:'#{n}',firstWas:'{name} was first',sending:'Sending',already:'Already buzzed: {n}',wait:'Wait for the question and buzz first',noNet:'No connection, tap again',nobody:'Nobody has buzzed yet',noTeams:'Teams appear when players join',noName:'No name',sec:'s'},
- cs:{gen:'Generátor otázek',genHelp:'Vyberte témata — náhodné otázky s odpověďmi se přidají do seznamu v aktuálním jazyce.',genCount:'Kolik:',genAdd:'Přidat do seznamu',genDone:'Přidáno otázek: {n}',genNone:'Všechny otázky z těchto témat už v seznamu jsou',genPick:'Nejdřív vyberte aspoň jedno téma',clearQ:'Vymazat seznam',fs:'Celá obrazovka',fsHint:'Dvojklik nebo klávesa F — celá obrazovka',showAns:'Ukázat odpověď všem',revealL:'Odpověď: {a}',closed:'Odpověď už byla ukázána',knowIt:'Víš odpověď? Mačkej!',questions:'Otázky',qHelp:'Jedna otázka na řádek. Odpověď můžete připsat za znak | — uvidíte ji jen vy.',qPh:'Hlavní město Francie? | Paříž',showQ:'Ukázat otázku {n} z {m}',noMoreQ:'Otázky došly',showAgain:'Ukázat',order:'Kdo zmáčkl',openScreen:'Obrazovka pro sál',waitQ:'Čekáme na otázku…',answerL:'Odpověď: {a}',joinAt:'Vstup: kód {c}',title:'Kdo dřív zmáčkne, odpovídá',intro:'Moderátor vytvoří hru a ukáže odkaz nebo QR kód. Hráči ho otevřou v telefonu, zadají název týmu a mačkají velké tlačítko.',create:'Jsem moderátor — vytvořit hru',haveCode:'Máte kód hry?',codePh:'Například 7KQ2M',enter:'Vstoupit',hostTitle:'Pult moderátora',online:'připojeno',offline:'bez spojení…',connecting:'připojování…',question:'Otázka {n}',pressed:'zmáčkli: {n}',next:'Vynulovat tlačítka (bez otázky)',sendFail:'Nepodařilo se odeslat, zkuste to znovu',scores:'Body týmů',step:'Krok:',addTeamPh:'Přidat tým ručně',add:'Přidat',resetScores:'Vynulovat všechny body',sure:'Opravdu vynulovat? Klikněte znovu',gameCode:'Kód hry:',linkFor:'Odkaz pro hráče:',copy:'Kopírovat odkaz',copied:'Zkopírováno!',copyFail:'Označte odkaz výše',game:'Hra {c}',yourName:'Jak se jmenuje váš tým?',namePh:'Jméno nebo tým',ready:'Hotovo',rename:'Změnit jméno',press:'MAČKEJ!',youFirst:'JSI PRVNÍ!',answer:'Odpovídej!',place:'{n}.',firstWas:'První byl tým {name}',sending:'Odesílám',already:'Už zmáčkli: {n}',wait:'Čekej na otázku a mačkej první',noNet:'Bez spojení, zmáčkni znovu',nobody:'Zatím nikdo nezmáčkl',noTeams:'Týmy se objeví, až se hráči připojí',noName:'Bez jména',sec:'s'}
+ ru:{mode:'Режим:',modeBuzz:'Кнопка',modeWrite:'Письменно',timer:'Таймер:',secShort:'с',writeHelp:'Ответы идут по скорости. Отметьте правильные ✓. Самый быстрый правильный получит 3 × шаг, второй 2 × шаг, остальные правильные 1 × шаг.',showAnswers:'Показать ответы всем',awardSpeed:'Начислить баллы за скорость',awarded:'Баллы уже начислены',typeAns:'Ваш ответ',sendAns:'Отправить',ansSent:'Ответ отправлен: {a}',answers:'Ответы',noAns:'Ответов пока нет',answered:'Ответили: {n}',timeUp:'Время вышло',writeNow:'Пишите ответ!',hidden:'Ответы появятся, когда ведущий их откроет',gen:'Генератор вопросов',genHelp:'Выберите темы — случайные вопросы с ответами добавятся в список на текущем языке.',genCount:'Сколько:',genAdd:'Добавить в список',genDone:'Добавлено вопросов: {n}',genNone:'Все вопросы этих тем уже в списке',genPick:'Сначала выберите хотя бы одну тему',clearQ:'Очистить список',fs:'На весь экран',fsHint:'Двойной клик или клавиша F — полноэкранный режим',showAns:'Показать ответ всем',revealL:'Ответ: {a}',closed:'Ответ уже показан',knowIt:'Знаешь ответ? Жми!',questions:'Вопросы',qHelp:'По одному вопросу в строке. Ответ можно дописать после знака | — его видите только вы.',qPh:'Столица Франции? | Париж',showQ:'Показать вопрос {n} из {m}',noMoreQ:'Вопросы закончились',showAgain:'Показать',order:'Кто нажал',openScreen:'Экран для зала',waitQ:'Ждём вопрос…',answerL:'Ответ: {a}',joinAt:'Вход: код {c}',title:'Кто первый — тот отвечает',intro:'Ведущий создаёт игру и показывает ссылку или QR-код. Игроки открывают её на телефоне, вводят имя команды и жмут большую кнопку.',create:'Я ведущий — создать игру',haveCode:'Есть код игры?',codePh:'Например, 7KQ2M',enter:'Войти',hostTitle:'Пульт ведущего',online:'на связи',offline:'нет связи…',connecting:'подключение…',question:'Вопрос {n}',pressed:'нажали: {n}',next:'Сбросить кнопки (без вопроса)',sendFail:'Не получилось отправить, попробуйте ещё раз',scores:'Очки команд',step:'Шаг:',addTeamPh:'Добавить команду вручную',add:'Добавить',resetScores:'Обнулить все очки',sure:'Точно обнулить? Нажмите ещё раз',gameCode:'Код игры:',linkFor:'Ссылка для игроков:',copy:'Скопировать ссылку',copied:'Скопировано!',copyFail:'Выделите ссылку выше',game:'Игра {c}',yourName:'Как называется ваша команда?',namePh:'Имя или команда',ready:'Готово',rename:'Сменить имя',press:'ЖМИ!',youFirst:'ТЫ ПЕРВЫЙ!',answer:'Отвечай!',place:'{n}-й',firstWas:'Первой была команда {name}',sending:'Отправляю',already:'Уже нажали: {n}',wait:'Жди вопрос и жми первым',noNet:'Нет связи, нажми ещё раз',nobody:'Пока никто не нажал',noTeams:'Команды появятся, когда игроки войдут',noName:'Без имени',sec:'с'},
+ uk:{mode:'Режим:',modeBuzz:'Кнопка',modeWrite:'Письмово',timer:'Таймер:',secShort:'с',writeHelp:'Відповіді йдуть за швидкістю. Позначте правильні ✓. Найшвидша правильна отримає 3 × крок, друга 2 × крок, решта правильних 1 × крок.',showAnswers:'Показати відповіді всім',awardSpeed:'Нарахувати бали за швидкість',awarded:'Бали вже нараховано',typeAns:'Ваша відповідь',sendAns:'Надіслати',ansSent:'Відповідь надіслано: {a}',answers:'Відповіді',noAns:'Відповідей поки немає',answered:'Відповіли: {n}',timeUp:'Час вийшов',writeNow:'Пишіть відповідь!',hidden:'Відповіді з’являться, коли ведучий їх відкриє',gen:'Генератор питань',genHelp:'Оберіть теми — випадкові питання з відповідями додадуться до списку поточною мовою.',genCount:'Скільки:',genAdd:'Додати до списку',genDone:'Додано питань: {n}',genNone:'Усі питання цих тем уже в списку',genPick:'Спершу оберіть хоча б одну тему',clearQ:'Очистити список',fs:'На весь екран',fsHint:'Подвійний клік або клавіша F — повноекранний режим',showAns:'Показати відповідь усім',revealL:'Відповідь: {a}',closed:'Відповідь уже показано',knowIt:'Знаєш відповідь? Тисни!',questions:'Питання',qHelp:'По одному питанню в рядку. Відповідь можна дописати після знака | — її бачите лише ви.',qPh:'Столиця Франції? | Париж',showQ:'Показати питання {n} з {m}',noMoreQ:'Питання закінчилися',showAgain:'Показати',order:'Хто натиснув',openScreen:'Екран для залу',waitQ:'Чекаємо питання…',answerL:'Відповідь: {a}',joinAt:'Вхід: код {c}',title:'Хто перший — той відповідає',intro:'Ведучий створює гру й показує посилання або QR-код. Гравці відкривають його на телефоні, вводять назву команди й тиснуть велику кнопку.',create:'Я ведучий — створити гру',haveCode:'Маєте код гри?',codePh:'Наприклад, 7KQ2M',enter:'Увійти',hostTitle:'Пульт ведучого',online:'на зв’язку',offline:'немає зв’язку…',connecting:'підключення…',question:'Питання {n}',pressed:'натиснули: {n}',next:'Скинути кнопки (без питання)',sendFail:'Не вдалося надіслати, спробуйте ще раз',scores:'Бали команд',step:'Крок:',addTeamPh:'Додати команду вручну',add:'Додати',resetScores:'Обнулити всі бали',sure:'Точно обнулити? Натисніть ще раз',gameCode:'Код гри:',linkFor:'Посилання для гравців:',copy:'Скопіювати посилання',copied:'Скопійовано!',copyFail:'Виділіть посилання вище',game:'Гра {c}',yourName:'Як називається ваша команда?',namePh:'Ім’я або команда',ready:'Готово',rename:'Змінити ім’я',press:'ТИСНИ!',youFirst:'ТИ ПЕРШИЙ!',answer:'Відповідай!',place:'{n}-й',firstWas:'Першою була команда {name}',sending:'Надсилаю',already:'Вже натиснули: {n}',wait:'Чекай питання й тисни першим',noNet:'Немає зв’язку, натисни ще раз',nobody:'Поки ніхто не натиснув',noTeams:'Команди з’являться, коли гравці увійдуть',noName:'Без імені',sec:'с'},
+ en:{mode:'Mode:',modeBuzz:'Buzzer',modeWrite:'Written',timer:'Timer:',secShort:'s',writeHelp:'Answers are listed by speed. Tick the correct ones ✓. The fastest correct gets 3 × step, the second 2 × step, other correct ones 1 × step.',showAnswers:'Show answers to everyone',awardSpeed:'Award speed points',awarded:'Points already awarded',typeAns:'Your answer',sendAns:'Send',ansSent:'Answer sent: {a}',answers:'Answers',noAns:'No answers yet',answered:'Answered: {n}',timeUp:'Time’s up',writeNow:'Write your answer!',hidden:'Answers appear when the host reveals them',gen:'Question generator',genHelp:'Pick topics and random questions with answers are added to the list in the current language.',genCount:'How many:',genAdd:'Add to list',genDone:'Questions added: {n}',genNone:'All questions from these topics are already in the list',genPick:'Pick at least one topic first',clearQ:'Clear list',fs:'Full screen',fsHint:'Double-click or press F for full screen',showAns:'Show answer to everyone',revealL:'Answer: {a}',closed:'The answer is out',knowIt:'Know the answer? Buzz!',questions:'Questions',qHelp:'One question per line. Add the answer after a | sign — only you see it.',qPh:'Capital of France? | Paris',showQ:'Show question {n} of {m}',noMoreQ:'No more questions',showAgain:'Show',order:'Who buzzed',openScreen:'Screen for the room',waitQ:'Waiting for a question…',answerL:'Answer: {a}',joinAt:'Join: code {c}',title:'First to buzz answers',intro:'The host creates a game and shows the link or QR code. Players open it on their phones, enter a team name and hit the big button.',create:'I’m the host — create a game',haveCode:'Have a game code?',codePh:'For example, 7KQ2M',enter:'Join',hostTitle:'Host console',online:'online',offline:'offline…',connecting:'connecting…',question:'Question {n}',pressed:'buzzed: {n}',next:'Reset buzzers (no question)',sendFail:'Couldn’t send, please try again',scores:'Team scores',step:'Step:',addTeamPh:'Add a team manually',add:'Add',resetScores:'Reset all scores',sure:'Really reset? Tap again',gameCode:'Game code:',linkFor:'Link for players:',copy:'Copy link',copied:'Copied!',copyFail:'Select the link above',game:'Game {c}',yourName:'What’s your team called?',namePh:'Name or team',ready:'Done',rename:'Change name',press:'BUZZ!',youFirst:'YOU’RE FIRST!',answer:'Answer now!',place:'#{n}',firstWas:'{name} was first',sending:'Sending',already:'Already buzzed: {n}',wait:'Wait for the question and buzz first',noNet:'No connection, tap again',nobody:'Nobody has buzzed yet',noTeams:'Teams appear when players join',noName:'No name',sec:'s'},
+ cs:{mode:'Režim:',modeBuzz:'Tlačítko',modeWrite:'Písemně',timer:'Časovač:',secShort:'s',writeHelp:'Odpovědi jsou seřazené podle rychlosti. Označte správné ✓. Nejrychlejší správná dostane 3 × krok, druhá 2 × krok, ostatní správné 1 × krok.',showAnswers:'Ukázat odpovědi všem',awardSpeed:'Přidělit body za rychlost',awarded:'Body už byly přiděleny',typeAns:'Vaše odpověď',sendAns:'Odeslat',ansSent:'Odpověď odeslána: {a}',answers:'Odpovědi',noAns:'Zatím žádné odpovědi',answered:'Odpovědělo: {n}',timeUp:'Čas vypršel',writeNow:'Pište odpověď!',hidden:'Odpovědi se objeví, až je moderátor odkryje',gen:'Generátor otázek',genHelp:'Vyberte témata — náhodné otázky s odpověďmi se přidají do seznamu v aktuálním jazyce.',genCount:'Kolik:',genAdd:'Přidat do seznamu',genDone:'Přidáno otázek: {n}',genNone:'Všechny otázky z těchto témat už v seznamu jsou',genPick:'Nejdřív vyberte aspoň jedno téma',clearQ:'Vymazat seznam',fs:'Celá obrazovka',fsHint:'Dvojklik nebo klávesa F — celá obrazovka',showAns:'Ukázat odpověď všem',revealL:'Odpověď: {a}',closed:'Odpověď už byla ukázána',knowIt:'Víš odpověď? Mačkej!',questions:'Otázky',qHelp:'Jedna otázka na řádek. Odpověď můžete připsat za znak | — uvidíte ji jen vy.',qPh:'Hlavní město Francie? | Paříž',showQ:'Ukázat otázku {n} z {m}',noMoreQ:'Otázky došly',showAgain:'Ukázat',order:'Kdo zmáčkl',openScreen:'Obrazovka pro sál',waitQ:'Čekáme na otázku…',answerL:'Odpověď: {a}',joinAt:'Vstup: kód {c}',title:'Kdo dřív zmáčkne, odpovídá',intro:'Moderátor vytvoří hru a ukáže odkaz nebo QR kód. Hráči ho otevřou v telefonu, zadají název týmu a mačkají velké tlačítko.',create:'Jsem moderátor — vytvořit hru',haveCode:'Máte kód hry?',codePh:'Například 7KQ2M',enter:'Vstoupit',hostTitle:'Pult moderátora',online:'připojeno',offline:'bez spojení…',connecting:'připojování…',question:'Otázka {n}',pressed:'zmáčkli: {n}',next:'Vynulovat tlačítka (bez otázky)',sendFail:'Nepodařilo se odeslat, zkuste to znovu',scores:'Body týmů',step:'Krok:',addTeamPh:'Přidat tým ručně',add:'Přidat',resetScores:'Vynulovat všechny body',sure:'Opravdu vynulovat? Klikněte znovu',gameCode:'Kód hry:',linkFor:'Odkaz pro hráče:',copy:'Kopírovat odkaz',copied:'Zkopírováno!',copyFail:'Označte odkaz výše',game:'Hra {c}',yourName:'Jak se jmenuje váš tým?',namePh:'Jméno nebo tým',ready:'Hotovo',rename:'Změnit jméno',press:'MAČKEJ!',youFirst:'JSI PRVNÍ!',answer:'Odpovídej!',place:'{n}.',firstWas:'První byl tým {name}',sending:'Odesílám',already:'Už zmáčkli: {n}',wait:'Čekej na otázku a mačkej první',noNet:'Bez spojení, zmáčkni znovu',nobody:'Zatím nikdo nezmáčkl',noTeams:'Týmy se objeví, až se hráči připojí',noName:'Bez jména',sec:'s'}
 };
 const NAMES={ru:'RU',uk:'UA',en:'EN',cs:'CZ'};
 const $=id=>document.getElementById(id);
@@ -271,19 +299,28 @@ const key=s=>clean(s).toLowerCase();
 let me=ls.get('kv_id'); if(!me){me=rnd(10);ls.set('kv_id',me)}
 
 // ---------- общее состояние ----------
-let round=1, buzzes=[], scores={}, curQ='', curQn=0, curAns=''; // scores: ключ -> {name, p}
+let round=1, buzzes=[], scores={}, curQ='', curQn=0, curAns='', mode='b', dur=0, endAt=0, rStart=0, answers=[], wShow=false, wMarks={}, wAwarded=false;
+const left=()=>mode==='w'&&endAt?Math.max(0,Math.ceil((endAt-Date.now())/1000)):0; // scores: ключ -> {name, p}
 let onChange=()=>{}, scoresLocked=()=>false, onPoints=()=>{}, live=false;
 const qNum=()=>curQ&&curQn?curQn:round;
 function ensureTeam(name){const k=key(name);if(k&&!scores[k])scores[k]={name:clean(name),p:0};return k}
 function handle(m){
  let d; try{d=JSON.parse(m.message)}catch(e){return}
  if(!d||typeof d!=='object')return;
- if(d.t==='round'&&Number.isFinite(d.r)){ if(d.r>round){round=d.r;buzzes=[];curAns='';curQ=typeof d.q==='string'?d.q.slice(0,600):'';curQn=Number.isFinite(d.qn)?d.qn:0} else return }
+ if(d.t==='round'&&Number.isFinite(d.r)){ if(d.r>round){round=d.r;buzzes=[];curAns='';answers=[];wShow=false;wMarks={};wAwarded=false;mode=d.mode==='w'?'w':'b';dur=Number.isFinite(d.dur)?Math.min(600,Math.max(5,d.dur)):0;rStart=(Number.isFinite(m.time)?m.time*1000:Date.now());endAt=mode==='w'?rStart+dur*1000:0;curQ=typeof d.q==='string'?d.q.slice(0,600):'';curQn=Number.isFinite(d.qn)?d.qn:0} else return }
  else if(d.t==='buzz'&&d.r===round&&typeof d.id==='string'){
   if(buzzes.some(b=>b.id===d.id))return;
   const name=clean(d.name)||t('noName');
   buzzes.push({id:d.id,name,at:Date.now()}); ensureTeam(name);
  }
+ else if(d.t==='ans'&&d.r===round&&mode==='w'&&typeof d.id==='string'&&typeof d.text==='string'){
+  if(answers.some(a=>a.id===d.id))return;
+  const at=Number.isFinite(m.time)?m.time*1000:Date.now();
+  if(at>endAt+3000)return; // после таймера (с запасом 3 с) не принимаем
+  const name=clean(d.name)||t('noName');
+  answers.push({id:d.id,name,text:String(d.text).replace(/[\u0000-\u001f]/g,' ').trim().slice(0,120),sec:Math.max(0,Math.round((at-rStart)/1000))}); ensureTeam(name);
+ }
+ else if(d.t==='wboard'&&d.r===round&&d.marks&&typeof d.marks==='object'){wShow=!!d.show;wMarks={};for(const k in d.marks){if(d.marks[k]===1||d.marks[k]===0)wMarks[k]=d.marks[k]}if(d.awarded)wAwarded=true}
  else if(d.t==='reveal'&&d.r===round&&typeof d.a==='string'){curAns=d.a.slice(0,300)}
  else if(d.t==='join'){ if(!ensureTeam(d.name))return }
  else if(d.t==='scores'&&d.s&&typeof d.s==='object'){
@@ -342,6 +379,14 @@ function renderScores(el,myName,award){
   return x;
  }));
 }
+function drawTimer(el){const l=left();el.textContent=mode==='w'?(l>0?l:t('timeUp')):'';el.classList.toggle('low',mode==='w'&&l<=5)}
+let tickF=()=>{};setInterval(()=>tickF(),250);
+function renderAnswers(el,showMarks,ctl){
+ if(!answers.length){el.replaceChildren(span('empty',t('noAns')));return}
+ el.replaceChildren(...answers.map((a,i)=>{const mk=wMarks[a.id];const x=li(showMarks&&mk===1?'ok':(showMarks&&mk===0?'bad':''));if(a.id===me&&!ctl)x.classList.add('me');
+  x.append(span('n',i+1),span('nm',a.name),span('atx',a.text),span('t',a.sec+' '+t('sec')));
+  if(ctl)x.append(ctl(a,mk));return x}));
+}
 let toastT=null, drawTopicsHook=()=>{};
 function toast(deltas){const el=$('toast');el.textContent=deltas.map(x=>(x.d>0?'+':'')+x.d+' '+x.name).join(' · ');el.classList.toggle('neg',deltas.every(x=>x.d<0));el.classList.remove('hidden');void el.offsetWidth;clearTimeout(toastT);toastT=setTimeout(()=>el.classList.add('hidden'),3500)}
 let actx=null;
@@ -375,24 +420,44 @@ function startHost(code){
   scores[k].p+=sign*step; lockUntil=Date.now()+5000; onChange();
   clearTimeout(timer); timer=setTimeout(flush,700);
  };
- let seen=0;
+ let seen=0, hostMode=ls.get('kv_mode')==='w'?'w':'b';
  onChange=()=>{
   $('hRound').textContent=t('question',{n:qNum()});
   $('hCount').textContent=buzzes.length?t('pressed',{n:buzzes.length}):'';
   if(buzzes.length&&!seen)beep();
   seen=buzzes.length;
   renderBoard($('hBoard'),false,award);
+  const w=mode==='w'; $('hBoard').classList.toggle('hidden',w); $('hW').classList.toggle('hidden',!w);
+  $('mB').setAttribute('aria-pressed',hostMode==='b'); $('mW').setAttribute('aria-pressed',hostMode==='w'); $('durBox').classList.toggle('hidden',hostMode!=='w');
+  if(w){$('hCount').textContent=t('answered',{n:answers.length});
+   renderAnswers($('hAns'),true,(a,mk)=>{const c=document.createElement('span');c.className='ctl';
+    const ok=btn('✓',()=>{if(mk===1)delete wMarks[a.id];else wMarks[a.id]=1;onChange()}),no=btn('✗',()=>{if(mk===0)delete wMarks[a.id];else wMarks[a.id]=0;onChange()});
+    if(mk===1)ok.classList.add('on'); if(mk===0)no.classList.add('warn'); c.append(ok,no); return c});
+   $('wAward').disabled=wAwarded; $('wAward').textContent=t(wAwarded?'awarded':'awardSpeed');}
+  drawTimer($('hT'));
   renderScores($('hScore'),null,award);
   renderQs();
  };
  // список вопросов: хранится только у ведущего в браузере
  const qKey='kv_q_'+code, qa=$('qText');
+ const modeExtra=()=>hostMode==='w'?{mode:'w',dur:Number($('durSel').value)||60}:{};
+ $('durSel').value=ls.get('kv_dur')||'60'; $('durSel').onchange=()=>ls.set('kv_dur',$('durSel').value);
+ $('mB').onclick=()=>{hostMode='b';ls.set('kv_mode','b');onChange()}; $('mW').onclick=()=>{hostMode='w';ls.set('kv_mode','w');onChange()};
+ const marksOut=()=>{const o={};for(const a of answers)if(wMarks[a.id]===1||wMarks[a.id]===0)o[a.id]=wMarks[a.id];return o};
+ $('wShow').onclick=async()=>{wShow=true;const ok=await send(code,{t:'wboard',r:round,show:true,marks:marksOut(),awarded:wAwarded});if(!ok)$('hCount').textContent=t('sendFail')};
+ $('wAward').onclick=async()=>{
+  if(wAwarded)return; const step=Number(stepSel.value)||1; let rank=0;
+  for(const a of answers){if(wMarks[a.id]!==1)continue;const k=ensureTeam(a.name);if(k)scores[k].p+=Math.max(1,3-rank)*step;rank++}
+  wAwarded=true; lockUntil=Date.now()+5000; onChange(); clearTimeout(timer); flush();
+  await send(code,{t:'wboard',r:round,show:true,marks:marksOut(),awarded:true});
+ };
+ tickF=()=>drawTimer($('hT'));
  qa.value=ls.get(qKey)??ls.get('kv_q_last')??'';
  const parseQs=()=>qa.value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('|');return i<0?{q:x,a:''}:{q:x.slice(0,i).trim(),a:x.slice(i+1).trim()}}).filter(x=>x.q);
  const showQ=async n=>{
   const list=parseQs(); const it=list[n-1]; if(!it)return;
   beep(); $('showQ').disabled=true;
-  const ok=await send(code,{t:'round',r:round+1,q:it.q.slice(0,600),qn:n});
+  const ok=await send(code,{t:'round',r:round+1,q:it.q.slice(0,600),qn:n,...modeExtra()});
   $('showQ').disabled=false; if(!ok)$('hCount').textContent=t('sendFail');
  };
  function renderQs(){
@@ -433,7 +498,7 @@ function startHost(code){
  $('next').onclick=async()=>{
   beep(); // разблокирует звук в браузере
   $('next').disabled=true;
-  const ok=await send(code,{t:'round',r:round+1,qn:curQn});
+  const ok=await send(code,{t:'round',r:round+1,qn:curQn,...modeExtra()});
   $('next').disabled=false;
   if(!ok)$('hCount').textContent=t('sendFail');
  };
@@ -451,7 +516,7 @@ function startHost(code){
 
 function startPlayer(code){
  show('vPlayer');
- let name=clean(ls.get('kv_name')), pending=-1;
+ let name=clean(ls.get('kv_name')), pending=-1, pendingAns=-1, wasOpen=false;
  const setName=n=>{name=n;ls.set('kv_name',n);$('nameForm').classList.add('hidden');$('pGame').classList.remove('hidden');send(code,{t:'join',id:me,name:n});onChange()};
  $('nameIn').value=name||'';
  $('nameForm').onsubmit=e=>{e.preventDefault();const n=clean($('nameIn').value);if(n)setName(n);else $('nameIn').focus()};
@@ -460,6 +525,14 @@ function startPlayer(code){
   $('pTitle').textContent=t('game',{c:code});
   $('pRound').textContent=t('question',{n:qNum()});
   $('pQ').textContent=curQ; $('pR').textContent=curAns?t('revealL',{a:curAns}):'';
+  const w=mode==='w'; $('pStage').classList.toggle('hidden',w); drawTimer($('pT'));
+  $('pBoard').parentElement.classList.toggle('hidden',w);
+  $('pAnsCard').classList.toggle('hidden',!(w&&wShow)); if(w&&wShow)renderAnswers($('pAns'),true);
+  if(w){const mine=answers.find(a=>a.id===me), l=left();
+   $('pW').classList.toggle('hidden',!!mine||l<=0||pendingAns===round);
+   $('pMsg').textContent=mine?t('ansSent',{a:mine.text}):(pendingAns===round?t('sending'):(l>0?t('writeNow'):t('timeUp')));
+   renderScores($('pScore'),name); return}
+  $('pW').classList.add('hidden');
   const pos=buzzes.findIndex(b=>b.id===me);
   const b=$('buzz'), msg=$('pMsg');
   if(pos===0){b.disabled=true;b.className='buzz done';b.textContent=t('youFirst');msg.textContent=t('answer')}
@@ -478,6 +551,10 @@ function startPlayer(code){
   const ok=await send(code,{t:'buzz',r,id:me,name});
   if(!ok&&pending===r){pending=-1;onChange();$('pMsg').textContent=t('noNet')}
  };
+ tickF=()=>{if(mode!=='w')return;drawTimer($('pT'));const open=left()>0;if(open!==wasOpen){wasOpen=open;onChange()}};
+ $('pW').onsubmit=async e=>{e.preventDefault();const txt=String($('ansIn').value).trim().slice(0,120);if(!txt||left()<=0)return;
+  const r=round;pendingAns=r;onChange();const ok=await send(code,{t:'ans',r,id:me,name,text:txt});
+  if(ok)$('ansIn').value=''; else if(pendingAns===r){pendingAns=-1;onChange();$('pMsg').textContent=t('noNet')}};
  connect(code,$('pStatus'));
  if(name)setName(name); else {onChange();$('nameIn').focus()}
 }
@@ -492,10 +569,14 @@ function startScreen(code){
   $('sCode').textContent=t('joinAt',{c:code}); $('fsBtn').textContent=t('fs'); $('fsBtn').title=t('fsHint');
   $('sQ').textContent=curQ; $('sR').textContent=curAns?t('revealL',{a:curAns}):''; $('sWait').textContent=curQ?'':t('waitQ');
   if(buzzes.length&&!seen)beep(); seen=buzzes.length;
+  const w=mode==='w'; $('sLeftH').textContent=t(w?'answers':'order'); drawTimer($('sT'));
+  $('sBoard').classList.toggle('hidden',w); $('sAns').classList.toggle('hidden',!w);
+  if(w){if(wShow)renderAnswers($('sAns'),true);else $('sAns').replaceChildren(span('empty',t('answered',{n:answers.length})+' · '+t('hidden')))}
   renderBoard($('sBoard'),false); renderScores($('sScore'),null);
   const top=$('sScore').firstElementChild; if(top&&sorted()[0]&&sorted()[0].p>0)top.classList.add('lead');
  };
  onPoints=d=>{toast(d);beep()};
+ tickF=()=>drawTimer($('sT'));
  const fs=$('fsBtn'); fs.title=t('fsHint');
  const toggleFs=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch(e){}};
  fs.onclick=toggleFs; document.addEventListener('dblclick',toggleFs);
