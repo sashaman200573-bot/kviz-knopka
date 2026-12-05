@@ -74,6 +74,12 @@ textarea:focus{outline:3px solid var(--yel);outline-offset:2px}
 .ans:empty{display:none}
 .reveal{margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--ok);color:#06240f;font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(20px,4.5vw,30px);overflow-wrap:anywhere}
 .reveal:empty{display:none}
+#vScreen ol.board li{font-size:28px;padding:14px 18px}#vScreen ol.board li .pts{font-size:40px}
+#vScreen ol.board li.lead{background:var(--yel);color:#1a1400}#vScreen ol.board li.lead .n{color:#1a1400}
+.toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:9;padding:18px 30px;border-radius:20px;background:var(--yel);color:#1a1400;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(26px,6vw,64px);box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:center;max-width:92vw;overflow-wrap:anywhere;animation:pop .35s ease-out}
+.toast.neg{background:#ff8a9b}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
 #vScreen .reveal{font-size:clamp(28px,4.5vw,56px)}
 ol.qs{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-height:280px;overflow:auto}
 ol.qs li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:#0c1130;font-size:16px}
@@ -207,6 +213,7 @@ body.wide .wrap{max-width:1240px}
 </section>
 
 </main>
+<div id="toast" class="toast hidden" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
@@ -246,7 +253,7 @@ let me=ls.get('kv_id'); if(!me){me=rnd(10);ls.set('kv_id',me)}
 
 // ---------- общее состояние ----------
 let round=1, buzzes=[], scores={}, curQ='', curQn=0, curAns=''; // scores: ключ -> {name, p}
-let onChange=()=>{}, scoresLocked=()=>false;
+let onChange=()=>{}, scoresLocked=()=>false, onPoints=()=>{}, live=false;
 const qNum=()=>curQ&&curQn?curQn:round;
 function ensureTeam(name){const k=key(name);if(k&&!scores[k])scores[k]={name:clean(name),p:0};return k}
 function handle(m){
@@ -264,7 +271,9 @@ function handle(m){
   if(scoresLocked())return;
   const s={};
   for(const k in d.s){const v=d.s[k];if(v&&Number.isFinite(v.p)){const n=clean(v.name);if(n)s[key(n)]={name:n,p:v.p}}}
-  scores=s;
+  const deltas=[];
+  for(const k in s){const was=scores[k]?scores[k].p:0;if(s[k].p!==was)deltas.push({name:s[k].name,d:s[k].p-was})}
+  scores=s; if(live&&deltas.length&&deltas.length<=3)onPoints(deltas);
  } else return;
  onChange();
 }
@@ -275,7 +284,7 @@ function connect(code,statusEl){
  statusEl.textContent=t('connecting');
  const open=()=>{
   es=new EventSource(SERVER+'/'+topic(code)+'/sse?since='+since);
-  es.onopen=()=>setS(true);
+  es.onopen=()=>{setS(true);setTimeout(()=>live=true,1500)};
   es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
    if(m.event==='message'){since=m.id;handle(m)}};
   es.onerror=()=>{setS(false);if(es.readyState===2)setTimeout(open,2000)};
@@ -314,6 +323,8 @@ function renderScores(el,myName,award){
   return x;
  }));
 }
+let toastT=null;
+function toast(deltas){const el=$('toast');el.textContent=deltas.map(x=>(x.d>0?'+':'')+x.d+' '+x.name).join(' · ');el.classList.toggle('neg',deltas.every(x=>x.d<0));el.classList.remove('hidden');void el.offsetWidth;clearTimeout(toastT);toastT=setTimeout(()=>el.classList.add('hidden'),3500)}
 let actx=null;
 function beep(){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=660;g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.5);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.5)}catch(e){}}
 
@@ -422,6 +433,7 @@ function startPlayer(code){
   renderScores($('pScore'),name);
  };
  refresh=()=>{onChange();statusText($('pStatus'))};
+ onPoints=toast;
  $('buzz').onclick=async()=>{
   if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
   const r=round; pending=r; onChange();
@@ -443,7 +455,9 @@ function startScreen(code){
   $('sQ').textContent=curQ; $('sR').textContent=curAns?t('revealL',{a:curAns}):''; $('sWait').textContent=curQ?'':t('waitQ');
   if(buzzes.length&&!seen)beep(); seen=buzzes.length;
   renderBoard($('sBoard'),false); renderScores($('sScore'),null);
+  const top=$('sScore').firstElementChild; if(top&&sorted()[0]&&sorted()[0].p>0)top.classList.add('lead');
  };
+ onPoints=d=>{toast(d);beep()};
  refresh=onChange;
  connect(code,document.createElement('span'));
 }
