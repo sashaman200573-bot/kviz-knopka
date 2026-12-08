@@ -15,7 +15,7 @@
 :root{--bg:#10163a;--panel:#1b2457;--ink:#f4f5ff;--mute:#a9b0dd;--red:#ff2e4d;--red2:#b5122d;--yel:#ffd23f;--ok:#3ee07f}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}body{min-height:100vh}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#27348a 0%,var(--bg) 60%);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
 h1{font-size:clamp(30px,6vw,46px);font-weight:800}
 h2{font-size:22px;font-weight:600}
@@ -23,20 +23,20 @@ h2{font-size:22px;font-weight:600}
 .card{background:var(--panel);border-radius:20px;padding:20px;margin-top:18px}
 .mute{color:var(--mute)}
 button,input,select{font:inherit;font-size:17px}
-input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid #3a4590;background:#0c1130;color:var(--ink)}
+input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--deep);color:var(--ink)}
 input:focus,button:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .btn{min-height:52px;padding:12px 20px;border:0;border-radius:14px;background:var(--yel);color:#1a1400;font-weight:600;cursor:pointer}
-.btn.alt{background:#2f3b86;color:var(--ink)}
+.btn.alt{background:var(--alt);color:var(--ink)}
 .btn.sm{min-height:44px;min-width:44px;padding:6px 12px;font-size:16px}
 .btn.warn{background:#5a1e33;color:#ffd6de}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1 1 auto}
 .hidden{display:none!important}
-.status{display:inline-block;padding:4px 12px;border-radius:99px;background:#0c1130;font-size:14px}
+.status{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--deep);font-size:14px}
 .status.on{color:var(--ok)}.status.off{color:var(--red)}
 .top{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.lang{min-height:40px;min-width:44px;padding:6px 10px;border-radius:10px;border:2px solid #3a4590;background:transparent;color:var(--mute);font-weight:600;cursor:pointer;font-size:15px}
-.chip{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid #3a4590;background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.lang{min-height:40px;min-width:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--mute);font-weight:600;cursor:pointer;font-size:15px}
+.chip{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
 .chip[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#06240f;font-weight:600}
 .lang[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1a1400}
 /* buzzer */
@@ -52,7 +52,7 @@ input:focus,button:focus-visible,select:focus-visible{outline:3px solid var(--ye
 .msg{font-family:Unbounded,sans-serif;font-size:clamp(20px,5vw,28px);text-align:center;margin-top:18px;min-height:1.2em}
 /* board */
 ol.board{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-ol.board li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#0c1130;font-size:20px;flex-wrap:wrap}
+ol.board li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--deep);font-size:20px;flex-wrap:wrap}
 ol.board li .n{font-family:Unbounded,sans-serif;font-weight:800;width:1.6em;color:var(--mute)}
 ol.board li .nm{flex:1 1 8em;overflow-wrap:anywhere}
 ol.board li .t{color:var(--mute);font-size:15px;white-space:nowrap}
@@ -63,12 +63,12 @@ ol.board li.first .n,ol.board li.first .t{color:#1a1400}
 ol.board li.first .btn.alt{background:#1a1400;color:var(--yel)}
 ol.board li.me{outline:3px solid var(--ok)}
 .empty{color:var(--mute);padding:8px 0;list-style:none}
-.link{word-break:break-all;font-size:15px;background:#0c1130;padding:10px 12px;border-radius:12px}
+.link{word-break:break-all;font-size:15px;background:var(--deep);padding:10px 12px;border-radius:12px}
 #qr{background:#fff;padding:10px;border-radius:12px;width:max-content;margin-top:12px}
 #qr img,#qr canvas{display:block;width:180px;height:180px}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
 .step{display:flex;gap:6px;align-items:center}
-textarea{width:100%;min-height:150px;padding:12px 14px;border-radius:14px;border:2px solid #3a4590;background:#0c1130;color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+textarea{width:100%;min-height:150px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--deep);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
 textarea:focus{outline:3px solid var(--yel);outline-offset:2px}
 .qbox{font-family:Unbounded,sans-serif;font-weight:600;font-size:clamp(20px,4.5vw,30px);line-height:1.25;overflow-wrap:anywhere;margin-top:12px}
 .qbox:empty{display:none}
@@ -90,7 +90,7 @@ ol.board li .atx{flex:1 1 10em;font-weight:600;overflow-wrap:anywhere}
 .opt:disabled{cursor:default;opacity:.35}.opt.right{opacity:1;outline:4px solid #fff}.opt.picked{opacity:1}
 @media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:14px -4px 0;padding:8px 4px;background:var(--bg);overflow-x:auto}
-.tabs button{flex:1 0 auto;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid #3a4590;background:transparent;color:var(--ink);font-weight:600;cursor:pointer;font-size:16px}
+.tabs button{flex:1 0 auto;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;font-size:16px}
 .tabs button[aria-selected=true]{background:var(--yel);border-color:var(--yel);color:#1a1400}
 [data-tab].off{display:none!important}
 details#qEdit summary{cursor:pointer;color:var(--mute);padding:6px 0;min-height:32px}
@@ -101,7 +101,7 @@ details#qEdit[open] summary{margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.toast{animation:none}}
 #vScreen .reveal{font-size:clamp(28px,4.5vw,56px)}
 ol.qs{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-height:280px;overflow:auto}
-ol.qs li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:#0c1130;font-size:16px}
+ol.qs li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--deep);font-size:16px}
 ol.qs li.cur{background:var(--yel);color:#1a1400}
 ol.qs li.done{opacity:.55}
 ol.qs li .nm{flex:1;overflow-wrap:anywhere}
@@ -115,9 +115,84 @@ body.wide .wrap{max-width:1240px}
 @media(max-width:800px){#vScreen .grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.qrow{grid-template-columns:minmax(0,1fr)}ol.board li{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.buzz{transition:none}}
+/* ===== темы оформления ===== */
+:root{--deep:#0c1130;--line:#3a4590;--alt:#2f3b86;--c1:#ff2e4d;--c2:#ffd23f;--c3:#3ee07f;--c4:#4fb3ff;--g1:#27348a;--g2:#7a2a8c;--g3:#0e5f8a}
+body[data-theme=neon]{--bg:#07040f;--panel:#140c26;--deep:#0b0618;--line:#4b2a7a;--alt:#2a1650;--ink:#fbf4ff;--mute:#b9a6d9;--red:#ff2bd6;--red2:#8a0f86;--yel:#00f0ff;--ok:#7dff4f;--c1:#ff2bd6;--c2:#00f0ff;--c3:#7dff4f;--c4:#ffe600;--g1:#5b0a7a;--g2:#003f5c;--g3:#6b004a}
+body[data-theme=space]{--bg:#040614;--panel:#0f1736;--deep:#070b22;--line:#2b3a78;--alt:#1d2a66;--ink:#eef3ff;--mute:#9fb0e0;--red:#ff6b3d;--red2:#a3270a;--yel:#ffcf5c;--ok:#4ff0c8;--c1:#ff6b3d;--c2:#ffcf5c;--c3:#4ff0c8;--c4:#9d7bff;--g1:#1b1f6b;--g2:#4a1b6b;--g3:#0b3b5c}
+body[data-theme=sunset]{--bg:#1e0a22;--panel:#36123b;--deep:#240b29;--line:#6a2a66;--alt:#55204f;--ink:#fff3ec;--mute:#e0b4c6;--red:#ff4d6d;--red2:#a1123a;--yel:#ffb347;--ok:#5ee6a8;--c1:#ff4d6d;--c2:#ffb347;--c3:#5ee6a8;--c4:#c77dff;--g1:#8a1f4e;--g2:#a8541c;--g3:#4b1f80}
+body[data-theme=neon] .card{box-shadow:0 0 0 1px var(--line),0 0 24px rgba(255,43,214,.12)}
+body[data-theme=neon] h1,body[data-theme=neon] .big{text-shadow:0 0 18px var(--c1)}
+body[data-theme=neon] .btn:not(.alt):not(.warn){box-shadow:0 0 18px color-mix(in srgb,var(--yel) 60%,transparent)}
+/* живой фон */
+#bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#bgfx i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 26s ease-in-out infinite alternate}
+#bgfx i:nth-child(1){background:var(--g1);left:-20vmax;top:-25vmax}
+#bgfx i:nth-child(2){background:var(--g2);right:-25vmax;top:10vh;animation-duration:32s;animation-delay:-8s}
+#bgfx i:nth-child(3){background:var(--g3);left:10vw;bottom:-35vmax;animation-duration:38s;animation-delay:-15s}
+#bgfx b{position:absolute;inset:-50%;opacity:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 80px 120px,#fff,transparent),radial-gradient(2px 2px at 150px 60px,#fff,transparent),radial-gradient(1px 1px at 200px 180px,#fff,transparent),radial-gradient(1.5px 1.5px at 260px 90px,#fff,transparent);background-size:300px 220px;animation:stars 120s linear infinite}
+body[data-theme=space] #bgfx b{opacity:.7}
+body[data-theme=neon] #bgfx b{opacity:.15;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;animation:stars 60s linear infinite}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(8vw,6vh) scale(1.15)}}
+@keyframes stars{to{transform:translate(-300px,-220px)}}
+.card{position:relative;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(6px);animation:rise .45s ease-out both}
+.card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4))}
+.card:nth-of-type(2){animation-delay:.06s}.card:nth-of-type(3){animation-delay:.12s}.card:nth-of-type(4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tabs{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-radius:14px}
+h1{background:linear-gradient(90deg,var(--ink),var(--c2) 60%,var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* анимации появления */
+.fx-in{animation:fxIn .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes fxIn{from{opacity:0;transform:scale(.85) translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.fx-flip{animation:fxFlip .6s cubic-bezier(.2,1.3,.4,1) both;transform-origin:50% 0}
+@keyframes fxFlip{from{opacity:0;transform:perspective(600px) rotateX(-80deg)}to{opacity:1;transform:none}}
+.fx-shake{animation:fxShake .45s both}
+@keyframes fxShake{20%{transform:translateX(-10px) rotate(-2deg)}40%{transform:translateX(9px) rotate(2deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.fx-bounce{animation:fxBounce .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fxBounce{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
+.fx-bump{animation:fxBump .7s ease-out both}
+@keyframes fxBump{0%{transform:scale(1);box-shadow:0 0 0 0 var(--c2)}30%{transform:scale(1.05);box-shadow:0 0 0 6px color-mix(in srgb,var(--c2) 50%,transparent)}100%{transform:none;box-shadow:0 0 0 0 transparent}}
+.fx-slam{animation:fxSlam .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes fxSlam{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+/* кнопка */
+.buzz{position:relative}
+.buzz.live{animation:breathe 1.6s ease-in-out infinite}
+.buzz.live::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid var(--red);opacity:0;animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes breathe{50%{transform:scale(1.035)}}
+@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.buzz.live:active{animation:none}
+.buzz.done{animation:win 1s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes win{0%{transform:translateY(10px) scale(.8) rotate(-8deg)}50%{transform:translateY(10px) scale(1.12) rotate(4deg)}100%{transform:translateY(10px) scale(1)}}
+.timer.low{animation:tick 1s ease-in-out infinite}
+@keyframes tick{50%{transform:scale(1.15)}}
+.opt{transition:transform .12s,opacity .3s}
+.opt:not(:disabled):hover{transform:translateY(-3px)}
+.opt:not(:disabled):active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.opt.right{animation:fxBounce .6s cubic-bezier(.2,1.6,.4,1)}
+.opt.picked:not(.right){animation:fxShake .45s}
+/* вспышка и всплывающие очки */
+#flash{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0}
+#flash.ok{background:radial-gradient(circle,transparent 40%,color-mix(in srgb,var(--ok) 55%,transparent));animation:flash .7s ease-out}
+#flash.bad{background:radial-gradient(circle,transparent 40%,color-mix(in srgb,var(--red) 55%,transparent));animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.floatPts{position:fixed;z-index:9;pointer-events:none;font:800 clamp(28px,7vw,48px) Unbounded,sans-serif;color:var(--ok);text-shadow:0 4px 18px rgba(0,0,0,.5);animation:floatUp 1.4s ease-out forwards;transform:translate(-50%,-50%)}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-240%) scale(1)}}
+#fxc{position:fixed;inset:0;width:100vw;height:100vh;z-index:10;pointer-events:none}
+.toast{animation:toastIn .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes toastIn{0%{transform:translateX(-50%) scale(.3) rotate(-10deg);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+#vScreen #sScore li.lead .nm::before{content:"👑 ";display:inline-block;animation:crown 2s ease-in-out infinite}
+@keyframes crown{50%{transform:translateY(-4px) rotate(-8deg)}}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.themes button{min-height:76px;border-radius:16px;border:3px solid transparent;color:#fff;font:600 16px "Golos Text",sans-serif;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.themes button[aria-pressed=true]{border-color:#fff;transform:scale(1.03)}
+.themes [data-v=show]{background:linear-gradient(135deg,#10163a,#27348a 50%,#ff2e4d)}
+.themes [data-v=neon]{background:linear-gradient(135deg,#07040f,#ff2bd6 55%,#00f0ff)}
+.themes [data-v=space]{background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),linear-gradient(135deg,#040614,#1b1f6b 60%,#4ff0c8)}
+.themes [data-v=sunset]{background:linear-gradient(135deg,#1e0a22,#ff4d6d 55%,#ffb347)}
+@media(prefers-reduced-motion:reduce){#bgfx i,#bgfx b,.card,.fx-in,.fx-flip,.fx-shake,.fx-bounce,.fx-bump,.fx-slam,.buzz.live,.buzz.live::after,.buzz.done,.timer.low,.opt.right,.opt.picked,.toast,.floatPts,#vScreen #sScore li.lead .nm::before{animation:none!important}#fxc{display:none}}
 </style>
 </head>
 <body>
+<div id="bgfx" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 <main class="wrap">
 <nav class="top" id="langs" aria-label="Language"></nav>
 
@@ -217,6 +292,11 @@ body.wide .wrap{max-width:1240px}
   </form>
   <div class="row" style="margin-top:12px"><button class="btn warn" id="resetScores" data-i="resetScores"></button></div>
  </div>
+ <div data-tab="link" class="card">
+  <h2 data-i="theme"></h2>
+  <p class="mute" style="margin:6px 0 0" data-i="themeHelp"></p>
+  <div class="themes" id="themes"><button type="button" data-v="show" data-i="thShow"></button><button type="button" data-v="neon" data-i="thNeon"></button><button type="button" data-v="space" data-i="thSpace"></button><button type="button" data-v="sunset" data-i="thSunset"></button></div>
+ </div>
  <div data-tab="link" class="card qrow">
   <div>
    <h2><span data-i="gameCode"></span> <span id="hCode" class="big" style="color:var(--yel)"></span></h2>
@@ -289,16 +369,17 @@ body.wide .wrap{max-width:1240px}
 
 </main>
 <div id="toast" class="toast hidden" role="status"></div>
+<div id="flash"></div><canvas id="fxc" aria-hidden="true"></canvas>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="questions.js"></script>
 <script>
 {
 // ---------- языки ----------
 const L={
- ru:{tabGame:'Игра',tabQs:'Вопросы',tabLink:'Подключение',editText:'Редактировать списком (текст)',genFew:'Добавлено {n} из {m}: в выбранных темах больше нет новых вопросов. Выберите ещё темы.',modeSelf:'Свой темп',qzStart:'Начать тест: {n} вопросов с вариантами',qzNoOpts:'Нет вопросов с вариантами ответов',qzRunning:'Идёт тест: {n} вопросов. Игроки проходят его на телефонах.',qzRating:'Рейтинг теста',qzNobody:'Пока никто не ответил',qzProg:'{i}/{n} · верно {c}',qzFinished:'закончили: {n}',qzAward:'Добавить в очки команд (верные × шаг)',qzHelp:'Каждый игрок проходит тест сам на своём телефоне. За верный ответ 500–1000 очков: чем быстрее, тем больше. Таймер — на каждый вопрос.',qzLoading:'Загружаю тест…',qzGo:'Начать тест',qzOf:'Вопрос {i} из {n}',qzRight:'Верно! +{p}',qzWrong:'Неверно',qzFinal:'Готово! Верно {c} из {n} · {s} очков',genLangsL:'Языки:',genHelp:'Выберите темы и языки. Вопросы добавятся с ответом и вариантами — подходят для всех режимов.',qHelp:'Строка — один вопрос. Ответ после |. Варианты через ; и * перед верным. Несколько языков: ru: … || en: … — каждый игрок видит свой язык.',qPh:'ru: Столица Франции? | *Париж; Лион; Ницца || en: Capital of France? | *Paris; Lyon; Nice',mode:'Режим:',modeBuzz:'Кнопка',modeWrite:'Письменно',timer:'Таймер:',secShort:'с',writeHelp:'Ответы идут по скорости. Отметьте правильные ✓. Самый быстрый правильный получит 3 × шаг, второй 2 × шаг, остальные правильные 1 × шаг.',showAnswers:'Показать ответы всем',awardSpeed:'Начислить баллы за скорость',awarded:'Баллы уже начислены',typeAns:'Ваш ответ',sendAns:'Отправить',ansSent:'Ответ отправлен: {a}',answers:'Ответы',noAns:'Ответов пока нет',answered:'Ответили: {n}',timeUp:'Время вышло',writeNow:'Пишите ответ!',hidden:'Ответы появятся, когда ведущий их откроет',gen:'Генератор вопросов',genCount:'Сколько:',genAdd:'Добавить в список',genDone:'Добавлено вопросов: {n}',genNone:'Все вопросы этих тем уже в списке',genPick:'Сначала выберите хотя бы одну тему',clearQ:'Очистить список',fs:'На весь экран',fsHint:'Двойной клик или клавиша F — полноэкранный режим',showAns:'Показать ответ всем',revealL:'Ответ: {a}',closed:'Ответ уже показан',knowIt:'Знаешь ответ? Жми!',questions:'Вопросы',showQ:'Показать вопрос {n} из {m}',noMoreQ:'Вопросы закончились',showAgain:'Показать',order:'Кто нажал',openScreen:'Экран для зала',waitQ:'Ждём вопрос…',answerL:'Ответ: {a}',joinAt:'Вход: код {c}',title:'Кто первый — тот отвечает',intro:'Ведущий создаёт игру и показывает ссылку или QR-код. Игроки открывают её на телефоне, вводят имя команды и жмут большую кнопку.',create:'Я ведущий — создать игру',haveCode:'Есть код игры?',codePh:'Например, 7KQ2M',enter:'Войти',hostTitle:'Пульт ведущего',online:'на связи',offline:'нет связи…',connecting:'подключение…',question:'Вопрос {n}',pressed:'нажали: {n}',next:'Сбросить кнопки (без вопроса)',sendFail:'Не получилось отправить, попробуйте ещё раз',scores:'Очки команд',step:'Шаг:',addTeamPh:'Добавить команду вручную',add:'Добавить',resetScores:'Обнулить все очки',sure:'Точно обнулить? Нажмите ещё раз',gameCode:'Код игры:',linkFor:'Ссылка для игроков:',copy:'Скопировать ссылку',copied:'Скопировано!',copyFail:'Выделите ссылку выше',game:'Игра {c}',yourName:'Как называется ваша команда?',namePh:'Имя или команда',ready:'Готово',rename:'Сменить имя',press:'ЖМИ!',youFirst:'ТЫ ПЕРВЫЙ!',answer:'Отвечай!',place:'{n}-й',firstWas:'Первой была команда {name}',sending:'Отправляю',already:'Уже нажали: {n}',wait:'Жди вопрос и жми первым',noNet:'Нет связи, нажми ещё раз',nobody:'Пока никто не нажал',noTeams:'Команды появятся, когда игроки войдут',noName:'Без имени',sec:'с'},
- uk:{tabGame:'Гра',tabQs:'Питання',tabLink:'Підключення',editText:'Редагувати списком (текст)',genFew:'Додано {n} з {m}: у вибраних темах більше немає нових питань. Оберіть ще теми.',modeSelf:'Свій темп',qzStart:'Почати тест: {n} питань з варіантами',qzNoOpts:'Немає питань з варіантами відповідей',qzRunning:'Триває тест: {n} питань. Гравці проходять його на телефонах.',qzRating:'Рейтинг тесту',qzNobody:'Поки ніхто не відповів',qzProg:'{i}/{n} · правильно {c}',qzFinished:'завершили: {n}',qzAward:'Додати до балів команд (правильні × крок)',qzHelp:'Кожен гравець проходить тест сам на своєму телефоні. За правильну відповідь 500–1000 очок: що швидше, то більше. Таймер — на кожне питання.',qzLoading:'Завантажую тест…',qzGo:'Почати тест',qzOf:'Питання {i} з {n}',qzRight:'Правильно! +{p}',qzWrong:'Неправильно',qzFinal:'Готово! Правильно {c} з {n} · {s} очок',genLangsL:'Мови:',genHelp:'Оберіть теми й мови. Питання додадуться з відповіддю та варіантами — підходять для всіх режимів.',qHelp:'Рядок — одне питання. Відповідь після |. Варіанти через ; і * перед правильною. Кілька мов: ru: … || uk: … — кожен гравець бачить свою мову.',qPh:'uk: Столиця Франції? | *Париж; Ліон; Ніцца || en: Capital of France? | *Paris; Lyon; Nice',mode:'Режим:',modeBuzz:'Кнопка',modeWrite:'Письмово',timer:'Таймер:',secShort:'с',writeHelp:'Відповіді йдуть за швидкістю. Позначте правильні ✓. Найшвидша правильна отримає 3 × крок, друга 2 × крок, решта правильних 1 × крок.',showAnswers:'Показати відповіді всім',awardSpeed:'Нарахувати бали за швидкість',awarded:'Бали вже нараховано',typeAns:'Ваша відповідь',sendAns:'Надіслати',ansSent:'Відповідь надіслано: {a}',answers:'Відповіді',noAns:'Відповідей поки немає',answered:'Відповіли: {n}',timeUp:'Час вийшов',writeNow:'Пишіть відповідь!',hidden:'Відповіді з’являться, коли ведучий їх відкриє',gen:'Генератор питань',genCount:'Скільки:',genAdd:'Додати до списку',genDone:'Додано питань: {n}',genNone:'Усі питання цих тем уже в списку',genPick:'Спершу оберіть хоча б одну тему',clearQ:'Очистити список',fs:'На весь екран',fsHint:'Подвійний клік або клавіша F — повноекранний режим',showAns:'Показати відповідь усім',revealL:'Відповідь: {a}',closed:'Відповідь уже показано',knowIt:'Знаєш відповідь? Тисни!',questions:'Питання',showQ:'Показати питання {n} з {m}',noMoreQ:'Питання закінчилися',showAgain:'Показати',order:'Хто натиснув',openScreen:'Екран для залу',waitQ:'Чекаємо питання…',answerL:'Відповідь: {a}',joinAt:'Вхід: код {c}',title:'Хто перший — той відповідає',intro:'Ведучий створює гру й показує посилання або QR-код. Гравці відкривають його на телефоні, вводять назву команди й тиснуть велику кнопку.',create:'Я ведучий — створити гру',haveCode:'Маєте код гри?',codePh:'Наприклад, 7KQ2M',enter:'Увійти',hostTitle:'Пульт ведучого',online:'на зв’язку',offline:'немає зв’язку…',connecting:'підключення…',question:'Питання {n}',pressed:'натиснули: {n}',next:'Скинути кнопки (без питання)',sendFail:'Не вдалося надіслати, спробуйте ще раз',scores:'Бали команд',step:'Крок:',addTeamPh:'Додати команду вручну',add:'Додати',resetScores:'Обнулити всі бали',sure:'Точно обнулити? Натисніть ще раз',gameCode:'Код гри:',linkFor:'Посилання для гравців:',copy:'Скопіювати посилання',copied:'Скопійовано!',copyFail:'Виділіть посилання вище',game:'Гра {c}',yourName:'Як називається ваша команда?',namePh:'Ім’я або команда',ready:'Готово',rename:'Змінити ім’я',press:'ТИСНИ!',youFirst:'ТИ ПЕРШИЙ!',answer:'Відповідай!',place:'{n}-й',firstWas:'Першою була команда {name}',sending:'Надсилаю',already:'Вже натиснули: {n}',wait:'Чекай питання й тисни першим',noNet:'Немає зв’язку, натисни ще раз',nobody:'Поки ніхто не натиснув',noTeams:'Команди з’являться, коли гравці увійдуть',noName:'Без імені',sec:'с'},
- en:{tabGame:'Game',tabQs:'Questions',tabLink:'Connect',editText:'Edit as text',genFew:'Added {n} of {m}: the chosen topics have no more new questions. Pick more topics.',modeSelf:'Self-paced',qzStart:'Start quiz: {n} multiple-choice questions',qzNoOpts:'No multiple-choice questions yet',qzRunning:'Quiz in progress: {n} questions. Players answer on their phones.',qzRating:'Quiz ranking',qzNobody:'No answers yet',qzProg:'{i}/{n} · {c} correct',qzFinished:'finished: {n}',qzAward:'Add to team scores (correct × step)',qzHelp:'Each player takes the quiz alone on their phone. A correct answer gives 500–1000 points: the faster, the more. The timer is per question.',qzLoading:'Loading the quiz…',qzGo:'Start the quiz',qzOf:'Question {i} of {n}',qzRight:'Correct! +{p}',qzWrong:'Wrong',qzFinal:'Done! {c} of {n} correct · {s} points',genLangsL:'Languages:',genHelp:'Pick topics and languages. Questions are added with the answer and options, so they work in every mode.',qHelp:'One line per question. Answer after |. Options separated by ; with * before the right one. Several languages: en: … || cs: … — each player sees their own.',qPh:'en: Capital of France? | *Paris; Lyon; Nice || cs: Hlavní město Francie? | *Paříž; Lyon; Nice',mode:'Mode:',modeBuzz:'Buzzer',modeWrite:'Written',timer:'Timer:',secShort:'s',writeHelp:'Answers are listed by speed. Tick the correct ones ✓. The fastest correct gets 3 × step, the second 2 × step, other correct ones 1 × step.',showAnswers:'Show answers to everyone',awardSpeed:'Award speed points',awarded:'Points already awarded',typeAns:'Your answer',sendAns:'Send',ansSent:'Answer sent: {a}',answers:'Answers',noAns:'No answers yet',answered:'Answered: {n}',timeUp:'Time’s up',writeNow:'Write your answer!',hidden:'Answers appear when the host reveals them',gen:'Question generator',genCount:'How many:',genAdd:'Add to list',genDone:'Questions added: {n}',genNone:'All questions from these topics are already in the list',genPick:'Pick at least one topic first',clearQ:'Clear list',fs:'Full screen',fsHint:'Double-click or press F for full screen',showAns:'Show answer to everyone',revealL:'Answer: {a}',closed:'The answer is out',knowIt:'Know the answer? Buzz!',questions:'Questions',showQ:'Show question {n} of {m}',noMoreQ:'No more questions',showAgain:'Show',order:'Who buzzed',openScreen:'Screen for the room',waitQ:'Waiting for a question…',answerL:'Answer: {a}',joinAt:'Join: code {c}',title:'First to buzz answers',intro:'The host creates a game and shows the link or QR code. Players open it on their phones, enter a team name and hit the big button.',create:'I’m the host — create a game',haveCode:'Have a game code?',codePh:'For example, 7KQ2M',enter:'Join',hostTitle:'Host console',online:'online',offline:'offline…',connecting:'connecting…',question:'Question {n}',pressed:'buzzed: {n}',next:'Reset buzzers (no question)',sendFail:'Couldn’t send, please try again',scores:'Team scores',step:'Step:',addTeamPh:'Add a team manually',add:'Add',resetScores:'Reset all scores',sure:'Really reset? Tap again',gameCode:'Game code:',linkFor:'Link for players:',copy:'Copy link',copied:'Copied!',copyFail:'Select the link above',game:'Game {c}',yourName:'What’s your team called?',namePh:'Name or team',ready:'Done',rename:'Change name',press:'BUZZ!',youFirst:'YOU’RE FIRST!',answer:'Answer now!',place:'#{n}',firstWas:'{name} was first',sending:'Sending',already:'Already buzzed: {n}',wait:'Wait for the question and buzz first',noNet:'No connection, tap again',nobody:'Nobody has buzzed yet',noTeams:'Teams appear when players join',noName:'No name',sec:'s'},
- cs:{tabGame:'Hra',tabQs:'Otázky',tabLink:'Připojení',editText:'Upravit jako text',genFew:'Přidáno {n} z {m}: ve vybraných tématech už nejsou další nové otázky. Vyberte další témata.',modeSelf:'Vlastním tempem',qzStart:'Spustit test: {n} otázek s možnostmi',qzNoOpts:'Zatím žádné otázky s možnostmi',qzRunning:'Probíhá test: {n} otázek. Hráči odpovídají v telefonech.',qzRating:'Pořadí v testu',qzNobody:'Zatím nikdo neodpověděl',qzProg:'{i}/{n} · správně {c}',qzFinished:'dokončilo: {n}',qzAward:'Přičíst k bodům týmů (správné × krok)',qzHelp:'Každý hráč dělá test sám ve svém telefonu. Správná odpověď dává 500–1000 bodů: čím rychleji, tím víc. Časovač platí pro každou otázku.',qzLoading:'Načítám test…',qzGo:'Začít test',qzOf:'Otázka {i} z {n}',qzRight:'Správně! +{p}',qzWrong:'Špatně',qzFinal:'Hotovo! Správně {c} z {n} · {s} bodů',genLangsL:'Jazyky:',genHelp:'Vyberte témata a jazyky. Otázky se přidají s odpovědí a možnostmi, takže fungují ve všech režimech.',qHelp:'Jeden řádek = jedna otázka. Odpověď za |. Možnosti oddělte ; a před správnou dejte *. Víc jazyků: cs: … || en: … — každý hráč vidí svůj jazyk.',qPh:'cs: Hlavní město Francie? | *Paříž; Lyon; Nice || en: Capital of France? | *Paris; Lyon; Nice',mode:'Režim:',modeBuzz:'Tlačítko',modeWrite:'Písemně',timer:'Časovač:',secShort:'s',writeHelp:'Odpovědi jsou seřazené podle rychlosti. Označte správné ✓. Nejrychlejší správná dostane 3 × krok, druhá 2 × krok, ostatní správné 1 × krok.',showAnswers:'Ukázat odpovědi všem',awardSpeed:'Přidělit body za rychlost',awarded:'Body už byly přiděleny',typeAns:'Vaše odpověď',sendAns:'Odeslat',ansSent:'Odpověď odeslána: {a}',answers:'Odpovědi',noAns:'Zatím žádné odpovědi',answered:'Odpovědělo: {n}',timeUp:'Čas vypršel',writeNow:'Pište odpověď!',hidden:'Odpovědi se objeví, až je moderátor odkryje',gen:'Generátor otázek',genCount:'Kolik:',genAdd:'Přidat do seznamu',genDone:'Přidáno otázek: {n}',genNone:'Všechny otázky z těchto témat už v seznamu jsou',genPick:'Nejdřív vyberte aspoň jedno téma',clearQ:'Vymazat seznam',fs:'Celá obrazovka',fsHint:'Dvojklik nebo klávesa F — celá obrazovka',showAns:'Ukázat odpověď všem',revealL:'Odpověď: {a}',closed:'Odpověď už byla ukázána',knowIt:'Víš odpověď? Mačkej!',questions:'Otázky',showQ:'Ukázat otázku {n} z {m}',noMoreQ:'Otázky došly',showAgain:'Ukázat',order:'Kdo zmáčkl',openScreen:'Obrazovka pro sál',waitQ:'Čekáme na otázku…',answerL:'Odpověď: {a}',joinAt:'Vstup: kód {c}',title:'Kdo dřív zmáčkne, odpovídá',intro:'Moderátor vytvoří hru a ukáže odkaz nebo QR kód. Hráči ho otevřou v telefonu, zadají název týmu a mačkají velké tlačítko.',create:'Jsem moderátor — vytvořit hru',haveCode:'Máte kód hry?',codePh:'Například 7KQ2M',enter:'Vstoupit',hostTitle:'Pult moderátora',online:'připojeno',offline:'bez spojení…',connecting:'připojování…',question:'Otázka {n}',pressed:'zmáčkli: {n}',next:'Vynulovat tlačítka (bez otázky)',sendFail:'Nepodařilo se odeslat, zkuste to znovu',scores:'Body týmů',step:'Krok:',addTeamPh:'Přidat tým ručně',add:'Přidat',resetScores:'Vynulovat všechny body',sure:'Opravdu vynulovat? Klikněte znovu',gameCode:'Kód hry:',linkFor:'Odkaz pro hráče:',copy:'Kopírovat odkaz',copied:'Zkopírováno!',copyFail:'Označte odkaz výše',game:'Hra {c}',yourName:'Jak se jmenuje váš tým?',namePh:'Jméno nebo tým',ready:'Hotovo',rename:'Změnit jméno',press:'MAČKEJ!',youFirst:'JSI PRVNÍ!',answer:'Odpovídej!',place:'{n}.',firstWas:'První byl tým {name}',sending:'Odesílám',already:'Už zmáčkli: {n}',wait:'Čekej na otázku a mačkej první',noNet:'Bez spojení, zmáčkni znovu',nobody:'Zatím nikdo nezmáčkl',noTeams:'Týmy se objeví, až se hráči připojí',noName:'Bez jména',sec:'s'}
+ ru:{theme:"Оформление",themeHelp:"Тема меняется сразу у всех: у игроков и на экране зала.",thShow:"Телешоу",thNeon:"Неон",thSpace:"Космос",thSunset:"Закат",tabGame:'Игра',tabQs:'Вопросы',tabLink:'Подключение',editText:'Редактировать списком (текст)',genFew:'Добавлено {n} из {m}: в выбранных темах больше нет новых вопросов. Выберите ещё темы.',modeSelf:'Свой темп',qzStart:'Начать тест: {n} вопросов с вариантами',qzNoOpts:'Нет вопросов с вариантами ответов',qzRunning:'Идёт тест: {n} вопросов. Игроки проходят его на телефонах.',qzRating:'Рейтинг теста',qzNobody:'Пока никто не ответил',qzProg:'{i}/{n} · верно {c}',qzFinished:'закончили: {n}',qzAward:'Добавить в очки команд (верные × шаг)',qzHelp:'Каждый игрок проходит тест сам на своём телефоне. За верный ответ 500–1000 очков: чем быстрее, тем больше. Таймер — на каждый вопрос.',qzLoading:'Загружаю тест…',qzGo:'Начать тест',qzOf:'Вопрос {i} из {n}',qzRight:'Верно! +{p}',qzWrong:'Неверно',qzFinal:'Готово! Верно {c} из {n} · {s} очков',genLangsL:'Языки:',genHelp:'Выберите темы и языки. Вопросы добавятся с ответом и вариантами — подходят для всех режимов.',qHelp:'Строка — один вопрос. Ответ после |. Варианты через ; и * перед верным. Несколько языков: ru: … || en: … — каждый игрок видит свой язык.',qPh:'ru: Столица Франции? | *Париж; Лион; Ницца || en: Capital of France? | *Paris; Lyon; Nice',mode:'Режим:',modeBuzz:'Кнопка',modeWrite:'Письменно',timer:'Таймер:',secShort:'с',writeHelp:'Ответы идут по скорости. Отметьте правильные ✓. Самый быстрый правильный получит 3 × шаг, второй 2 × шаг, остальные правильные 1 × шаг.',showAnswers:'Показать ответы всем',awardSpeed:'Начислить баллы за скорость',awarded:'Баллы уже начислены',typeAns:'Ваш ответ',sendAns:'Отправить',ansSent:'Ответ отправлен: {a}',answers:'Ответы',noAns:'Ответов пока нет',answered:'Ответили: {n}',timeUp:'Время вышло',writeNow:'Пишите ответ!',hidden:'Ответы появятся, когда ведущий их откроет',gen:'Генератор вопросов',genCount:'Сколько:',genAdd:'Добавить в список',genDone:'Добавлено вопросов: {n}',genNone:'Все вопросы этих тем уже в списке',genPick:'Сначала выберите хотя бы одну тему',clearQ:'Очистить список',fs:'На весь экран',fsHint:'Двойной клик или клавиша F — полноэкранный режим',showAns:'Показать ответ всем',revealL:'Ответ: {a}',closed:'Ответ уже показан',knowIt:'Знаешь ответ? Жми!',questions:'Вопросы',showQ:'Показать вопрос {n} из {m}',noMoreQ:'Вопросы закончились',showAgain:'Показать',order:'Кто нажал',openScreen:'Экран для зала',waitQ:'Ждём вопрос…',answerL:'Ответ: {a}',joinAt:'Вход: код {c}',title:'Кто первый — тот отвечает',intro:'Ведущий создаёт игру и показывает ссылку или QR-код. Игроки открывают её на телефоне, вводят имя команды и жмут большую кнопку.',create:'Я ведущий — создать игру',haveCode:'Есть код игры?',codePh:'Например, 7KQ2M',enter:'Войти',hostTitle:'Пульт ведущего',online:'на связи',offline:'нет связи…',connecting:'подключение…',question:'Вопрос {n}',pressed:'нажали: {n}',next:'Сбросить кнопки (без вопроса)',sendFail:'Не получилось отправить, попробуйте ещё раз',scores:'Очки команд',step:'Шаг:',addTeamPh:'Добавить команду вручную',add:'Добавить',resetScores:'Обнулить все очки',sure:'Точно обнулить? Нажмите ещё раз',gameCode:'Код игры:',linkFor:'Ссылка для игроков:',copy:'Скопировать ссылку',copied:'Скопировано!',copyFail:'Выделите ссылку выше',game:'Игра {c}',yourName:'Как называется ваша команда?',namePh:'Имя или команда',ready:'Готово',rename:'Сменить имя',press:'ЖМИ!',youFirst:'ТЫ ПЕРВЫЙ!',answer:'Отвечай!',place:'{n}-й',firstWas:'Первой была команда {name}',sending:'Отправляю',already:'Уже нажали: {n}',wait:'Жди вопрос и жми первым',noNet:'Нет связи, нажми ещё раз',nobody:'Пока никто не нажал',noTeams:'Команды появятся, когда игроки войдут',noName:'Без имени',sec:'с'},
+ uk:{theme:"Оформлення",themeHelp:"Тема змінюється одразу в усіх: у гравців і на екрані залу.",thShow:"Телешоу",thNeon:"Неон",thSpace:"Космос",thSunset:"Захід сонця",tabGame:'Гра',tabQs:'Питання',tabLink:'Підключення',editText:'Редагувати списком (текст)',genFew:'Додано {n} з {m}: у вибраних темах більше немає нових питань. Оберіть ще теми.',modeSelf:'Свій темп',qzStart:'Почати тест: {n} питань з варіантами',qzNoOpts:'Немає питань з варіантами відповідей',qzRunning:'Триває тест: {n} питань. Гравці проходять його на телефонах.',qzRating:'Рейтинг тесту',qzNobody:'Поки ніхто не відповів',qzProg:'{i}/{n} · правильно {c}',qzFinished:'завершили: {n}',qzAward:'Додати до балів команд (правильні × крок)',qzHelp:'Кожен гравець проходить тест сам на своєму телефоні. За правильну відповідь 500–1000 очок: що швидше, то більше. Таймер — на кожне питання.',qzLoading:'Завантажую тест…',qzGo:'Почати тест',qzOf:'Питання {i} з {n}',qzRight:'Правильно! +{p}',qzWrong:'Неправильно',qzFinal:'Готово! Правильно {c} з {n} · {s} очок',genLangsL:'Мови:',genHelp:'Оберіть теми й мови. Питання додадуться з відповіддю та варіантами — підходять для всіх режимів.',qHelp:'Рядок — одне питання. Відповідь після |. Варіанти через ; і * перед правильною. Кілька мов: ru: … || uk: … — кожен гравець бачить свою мову.',qPh:'uk: Столиця Франції? | *Париж; Ліон; Ніцца || en: Capital of France? | *Paris; Lyon; Nice',mode:'Режим:',modeBuzz:'Кнопка',modeWrite:'Письмово',timer:'Таймер:',secShort:'с',writeHelp:'Відповіді йдуть за швидкістю. Позначте правильні ✓. Найшвидша правильна отримає 3 × крок, друга 2 × крок, решта правильних 1 × крок.',showAnswers:'Показати відповіді всім',awardSpeed:'Нарахувати бали за швидкість',awarded:'Бали вже нараховано',typeAns:'Ваша відповідь',sendAns:'Надіслати',ansSent:'Відповідь надіслано: {a}',answers:'Відповіді',noAns:'Відповідей поки немає',answered:'Відповіли: {n}',timeUp:'Час вийшов',writeNow:'Пишіть відповідь!',hidden:'Відповіді з’являться, коли ведучий їх відкриє',gen:'Генератор питань',genCount:'Скільки:',genAdd:'Додати до списку',genDone:'Додано питань: {n}',genNone:'Усі питання цих тем уже в списку',genPick:'Спершу оберіть хоча б одну тему',clearQ:'Очистити список',fs:'На весь екран',fsHint:'Подвійний клік або клавіша F — повноекранний режим',showAns:'Показати відповідь усім',revealL:'Відповідь: {a}',closed:'Відповідь уже показано',knowIt:'Знаєш відповідь? Тисни!',questions:'Питання',showQ:'Показати питання {n} з {m}',noMoreQ:'Питання закінчилися',showAgain:'Показати',order:'Хто натиснув',openScreen:'Екран для залу',waitQ:'Чекаємо питання…',answerL:'Відповідь: {a}',joinAt:'Вхід: код {c}',title:'Хто перший — той відповідає',intro:'Ведучий створює гру й показує посилання або QR-код. Гравці відкривають його на телефоні, вводять назву команди й тиснуть велику кнопку.',create:'Я ведучий — створити гру',haveCode:'Маєте код гри?',codePh:'Наприклад, 7KQ2M',enter:'Увійти',hostTitle:'Пульт ведучого',online:'на зв’язку',offline:'немає зв’язку…',connecting:'підключення…',question:'Питання {n}',pressed:'натиснули: {n}',next:'Скинути кнопки (без питання)',sendFail:'Не вдалося надіслати, спробуйте ще раз',scores:'Бали команд',step:'Крок:',addTeamPh:'Додати команду вручну',add:'Додати',resetScores:'Обнулити всі бали',sure:'Точно обнулити? Натисніть ще раз',gameCode:'Код гри:',linkFor:'Посилання для гравців:',copy:'Скопіювати посилання',copied:'Скопійовано!',copyFail:'Виділіть посилання вище',game:'Гра {c}',yourName:'Як називається ваша команда?',namePh:'Ім’я або команда',ready:'Готово',rename:'Змінити ім’я',press:'ТИСНИ!',youFirst:'ТИ ПЕРШИЙ!',answer:'Відповідай!',place:'{n}-й',firstWas:'Першою була команда {name}',sending:'Надсилаю',already:'Вже натиснули: {n}',wait:'Чекай питання й тисни першим',noNet:'Немає зв’язку, натисни ще раз',nobody:'Поки ніхто не натиснув',noTeams:'Команди з’являться, коли гравці увійдуть',noName:'Без імені',sec:'с'},
+ en:{theme:"Look",themeHelp:"The theme changes for everyone at once: players and the room screen.",thShow:"TV show",thNeon:"Neon",thSpace:"Space",thSunset:"Sunset",tabGame:'Game',tabQs:'Questions',tabLink:'Connect',editText:'Edit as text',genFew:'Added {n} of {m}: the chosen topics have no more new questions. Pick more topics.',modeSelf:'Self-paced',qzStart:'Start quiz: {n} multiple-choice questions',qzNoOpts:'No multiple-choice questions yet',qzRunning:'Quiz in progress: {n} questions. Players answer on their phones.',qzRating:'Quiz ranking',qzNobody:'No answers yet',qzProg:'{i}/{n} · {c} correct',qzFinished:'finished: {n}',qzAward:'Add to team scores (correct × step)',qzHelp:'Each player takes the quiz alone on their phone. A correct answer gives 500–1000 points: the faster, the more. The timer is per question.',qzLoading:'Loading the quiz…',qzGo:'Start the quiz',qzOf:'Question {i} of {n}',qzRight:'Correct! +{p}',qzWrong:'Wrong',qzFinal:'Done! {c} of {n} correct · {s} points',genLangsL:'Languages:',genHelp:'Pick topics and languages. Questions are added with the answer and options, so they work in every mode.',qHelp:'One line per question. Answer after |. Options separated by ; with * before the right one. Several languages: en: … || cs: … — each player sees their own.',qPh:'en: Capital of France? | *Paris; Lyon; Nice || cs: Hlavní město Francie? | *Paříž; Lyon; Nice',mode:'Mode:',modeBuzz:'Buzzer',modeWrite:'Written',timer:'Timer:',secShort:'s',writeHelp:'Answers are listed by speed. Tick the correct ones ✓. The fastest correct gets 3 × step, the second 2 × step, other correct ones 1 × step.',showAnswers:'Show answers to everyone',awardSpeed:'Award speed points',awarded:'Points already awarded',typeAns:'Your answer',sendAns:'Send',ansSent:'Answer sent: {a}',answers:'Answers',noAns:'No answers yet',answered:'Answered: {n}',timeUp:'Time’s up',writeNow:'Write your answer!',hidden:'Answers appear when the host reveals them',gen:'Question generator',genCount:'How many:',genAdd:'Add to list',genDone:'Questions added: {n}',genNone:'All questions from these topics are already in the list',genPick:'Pick at least one topic first',clearQ:'Clear list',fs:'Full screen',fsHint:'Double-click or press F for full screen',showAns:'Show answer to everyone',revealL:'Answer: {a}',closed:'The answer is out',knowIt:'Know the answer? Buzz!',questions:'Questions',showQ:'Show question {n} of {m}',noMoreQ:'No more questions',showAgain:'Show',order:'Who buzzed',openScreen:'Screen for the room',waitQ:'Waiting for a question…',answerL:'Answer: {a}',joinAt:'Join: code {c}',title:'First to buzz answers',intro:'The host creates a game and shows the link or QR code. Players open it on their phones, enter a team name and hit the big button.',create:'I’m the host — create a game',haveCode:'Have a game code?',codePh:'For example, 7KQ2M',enter:'Join',hostTitle:'Host console',online:'online',offline:'offline…',connecting:'connecting…',question:'Question {n}',pressed:'buzzed: {n}',next:'Reset buzzers (no question)',sendFail:'Couldn’t send, please try again',scores:'Team scores',step:'Step:',addTeamPh:'Add a team manually',add:'Add',resetScores:'Reset all scores',sure:'Really reset? Tap again',gameCode:'Game code:',linkFor:'Link for players:',copy:'Copy link',copied:'Copied!',copyFail:'Select the link above',game:'Game {c}',yourName:'What’s your team called?',namePh:'Name or team',ready:'Done',rename:'Change name',press:'BUZZ!',youFirst:'YOU’RE FIRST!',answer:'Answer now!',place:'#{n}',firstWas:'{name} was first',sending:'Sending',already:'Already buzzed: {n}',wait:'Wait for the question and buzz first',noNet:'No connection, tap again',nobody:'Nobody has buzzed yet',noTeams:'Teams appear when players join',noName:'No name',sec:'s'},
+ cs:{theme:"Vzhled",themeHelp:"Motiv se změní všem najednou: hráčům i na obrazovce v sále.",thShow:"Televizní show",thNeon:"Neon",thSpace:"Vesmír",thSunset:"Západ slunce",tabGame:'Hra',tabQs:'Otázky',tabLink:'Připojení',editText:'Upravit jako text',genFew:'Přidáno {n} z {m}: ve vybraných tématech už nejsou další nové otázky. Vyberte další témata.',modeSelf:'Vlastním tempem',qzStart:'Spustit test: {n} otázek s možnostmi',qzNoOpts:'Zatím žádné otázky s možnostmi',qzRunning:'Probíhá test: {n} otázek. Hráči odpovídají v telefonech.',qzRating:'Pořadí v testu',qzNobody:'Zatím nikdo neodpověděl',qzProg:'{i}/{n} · správně {c}',qzFinished:'dokončilo: {n}',qzAward:'Přičíst k bodům týmů (správné × krok)',qzHelp:'Každý hráč dělá test sám ve svém telefonu. Správná odpověď dává 500–1000 bodů: čím rychleji, tím víc. Časovač platí pro každou otázku.',qzLoading:'Načítám test…',qzGo:'Začít test',qzOf:'Otázka {i} z {n}',qzRight:'Správně! +{p}',qzWrong:'Špatně',qzFinal:'Hotovo! Správně {c} z {n} · {s} bodů',genLangsL:'Jazyky:',genHelp:'Vyberte témata a jazyky. Otázky se přidají s odpovědí a možnostmi, takže fungují ve všech režimech.',qHelp:'Jeden řádek = jedna otázka. Odpověď za |. Možnosti oddělte ; a před správnou dejte *. Víc jazyků: cs: … || en: … — každý hráč vidí svůj jazyk.',qPh:'cs: Hlavní město Francie? | *Paříž; Lyon; Nice || en: Capital of France? | *Paris; Lyon; Nice',mode:'Režim:',modeBuzz:'Tlačítko',modeWrite:'Písemně',timer:'Časovač:',secShort:'s',writeHelp:'Odpovědi jsou seřazené podle rychlosti. Označte správné ✓. Nejrychlejší správná dostane 3 × krok, druhá 2 × krok, ostatní správné 1 × krok.',showAnswers:'Ukázat odpovědi všem',awardSpeed:'Přidělit body za rychlost',awarded:'Body už byly přiděleny',typeAns:'Vaše odpověď',sendAns:'Odeslat',ansSent:'Odpověď odeslána: {a}',answers:'Odpovědi',noAns:'Zatím žádné odpovědi',answered:'Odpovědělo: {n}',timeUp:'Čas vypršel',writeNow:'Pište odpověď!',hidden:'Odpovědi se objeví, až je moderátor odkryje',gen:'Generátor otázek',genCount:'Kolik:',genAdd:'Přidat do seznamu',genDone:'Přidáno otázek: {n}',genNone:'Všechny otázky z těchto témat už v seznamu jsou',genPick:'Nejdřív vyberte aspoň jedno téma',clearQ:'Vymazat seznam',fs:'Celá obrazovka',fsHint:'Dvojklik nebo klávesa F — celá obrazovka',showAns:'Ukázat odpověď všem',revealL:'Odpověď: {a}',closed:'Odpověď už byla ukázána',knowIt:'Víš odpověď? Mačkej!',questions:'Otázky',showQ:'Ukázat otázku {n} z {m}',noMoreQ:'Otázky došly',showAgain:'Ukázat',order:'Kdo zmáčkl',openScreen:'Obrazovka pro sál',waitQ:'Čekáme na otázku…',answerL:'Odpověď: {a}',joinAt:'Vstup: kód {c}',title:'Kdo dřív zmáčkne, odpovídá',intro:'Moderátor vytvoří hru a ukáže odkaz nebo QR kód. Hráči ho otevřou v telefonu, zadají název týmu a mačkají velké tlačítko.',create:'Jsem moderátor — vytvořit hru',haveCode:'Máte kód hry?',codePh:'Například 7KQ2M',enter:'Vstoupit',hostTitle:'Pult moderátora',online:'připojeno',offline:'bez spojení…',connecting:'připojování…',question:'Otázka {n}',pressed:'zmáčkli: {n}',next:'Vynulovat tlačítka (bez otázky)',sendFail:'Nepodařilo se odeslat, zkuste to znovu',scores:'Body týmů',step:'Krok:',addTeamPh:'Přidat tým ručně',add:'Přidat',resetScores:'Vynulovat všechny body',sure:'Opravdu vynulovat? Klikněte znovu',gameCode:'Kód hry:',linkFor:'Odkaz pro hráče:',copy:'Kopírovat odkaz',copied:'Zkopírováno!',copyFail:'Označte odkaz výše',game:'Hra {c}',yourName:'Jak se jmenuje váš tým?',namePh:'Jméno nebo tým',ready:'Hotovo',rename:'Změnit jméno',press:'MAČKEJ!',youFirst:'JSI PRVNÍ!',answer:'Odpovídej!',place:'{n}.',firstWas:'První byl tým {name}',sending:'Odesílám',already:'Už zmáčkli: {n}',wait:'Čekej na otázku a mačkej první',noNet:'Bez spojení, zmáčkni znovu',nobody:'Zatím nikdo nezmáčkl',noTeams:'Týmy se objeví, až se hráči připojí',noName:'Bez jména',sec:'s'}
 };
 const NAMES={ru:'RU',uk:'UA',en:'EN',cs:'CZ'};
 const $=id=>document.getElementById(id);
@@ -376,6 +457,7 @@ function handle(m){
  }
  else if(d.t==='qp'&&d.r===round&&mode==='q'&&typeof d.id==='string'){const name=clean(d.name)||t('noName');const n=x=>Number.isFinite(x)?Math.max(0,Math.round(x)):0;qres[d.id]={name,i:Math.min(n(d.i),quizN),correct:Math.min(n(d.correct),quizN),score:Math.min(n(d.score),1000*quizN)};ensureTeam(name)}
  else if(d.t==='qaward'&&d.r===round){qAwarded=true}
+ else if(d.t==='theme'&&THEMES.includes(d.v)){applyTheme(d.v);ls.set('kv_theme',d.v)}
  else if(d.t==='join'){ if(!ensureTeam(d.name))return }
  else if(d.t==='scores'&&d.s&&typeof d.s==='object'){
   if(scoresLocked())return;
@@ -412,10 +494,11 @@ function li(cls){const x=document.createElement('li');if(cls)x.className=cls;ret
 function span(cls,txt){const x=document.createElement('span');x.className=cls;x.textContent=txt;return x}
 function btn(txt,fn){const b=document.createElement('button');b.className='btn alt sm';b.type='button';b.textContent=txt;b.onclick=fn;return b}
 function renderBoard(el,mark,award){
+ const seen=el._n===undefined?buzzes.length:el._n; el._n=buzzes.length;
  if(!buzzes.length){el.replaceChildren(span('empty',t('nobody')));return}
  const t0=buzzes[0].at;
  el.replaceChildren(...buzzes.map((b,i)=>{
-  const x=li(i===0?'first':''); if(mark&&b.id===me)x.classList.add('me');
+  const x=li(i===0?'first':''); if(mark&&b.id===me)x.classList.add('me'); if(i>=seen)x.classList.add('fx-slam');
   x.append(span('n',i+1),span('nm',b.name));
   if(i>0)x.append(span('t','+'+((b.at-t0)/1000).toFixed(2)+' '+t('sec')));
   if(award){const c=document.createElement('span');c.className='ctl';c.append(btn('+'+award(),()=>award(b.name,1)));x.append(c)}
@@ -424,10 +507,11 @@ function renderBoard(el,mark,award){
 }
 function sorted(){return Object.values(scores).sort((a,b)=>b.p-a.p||a.name.localeCompare(b.name))}
 function renderScores(el,myName,award){
- const list=sorted();
+ const list=sorted(); const prev=el._prev; el._prev={}; for(const s of list)el._prev[key(s.name)]=s.p;
  if(!list.length){el.replaceChildren(span('empty',t('noTeams')));return}
  el.replaceChildren(...list.map((s,i)=>{
   const x=li(); if(myName&&key(myName)===key(s.name))x.classList.add('me');
+  const pv=prev&&prev[key(s.name)]; if(pv!==undefined&&pv!==s.p)x.classList.add('fx-bump');
   x.append(span('n',i+1),span('nm',s.name),span('pts',s.p));
   if(award){const c=document.createElement('span');c.className='ctl';c.append(btn('−',()=>award(s.name,-1)),btn('+',()=>award(s.name,1)));x.append(c)}
   return x;
@@ -451,6 +535,26 @@ let toastT=null, drawTopicsHook=()=>{};
 function toast(deltas){const el=$('toast');el.textContent=deltas.map(x=>(x.d>0?'+':'')+x.d+' '+x.name).join(' · ');el.classList.toggle('neg',deltas.every(x=>x.d<0));el.classList.remove('hidden');void el.offsetWidth;clearTimeout(toastT);toastT=setTimeout(()=>el.classList.add('hidden'),3500)}
 let actx=null;
 function beep(){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=660;g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.5);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.5)}catch(e){}}
+// ---------- эффекты ----------
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fxClass(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+function setFx(el,txt,c){if(el.textContent===txt)return false;el.textContent=txt;if(txt)fxClass(el,c||'fx-in');return !!txt}
+function flash(kind){if(RM)return;const f=$('flash');f.className='';void f.offsetWidth;f.className=kind}
+function floatPts(txt,el){const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const s=document.createElement('div');s.className='floatPts';s.textContent=txt;s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';document.body.append(s);setTimeout(()=>s.remove(),1500)}
+let parts=[],raf=0;
+function confetti(n,x,y,spread){if(RM)return;n=n||120;x=x==null?.5:x;y=y==null?.35:y;spread=spread||1;const c=$('fxc'),dpr=Math.min(2,devicePixelRatio||1);if(!raf){c.width=innerWidth*dpr;c.height=innerHeight*dpr}
+ const cs=getComputedStyle(document.body),cols=['--c1','--c2','--c3','--c4'].map(v=>cs.getPropertyValue(v).trim()||'#fff');
+ for(let i=0;i<n&&parts.length<500;i++){const a=Math.random()*Math.PI*2,v=(3+Math.random()*9)*spread;parts.push({x:x*innerWidth,y:y*innerHeight,vx:Math.cos(a)*v,vy:Math.sin(a)*v-7,r:Math.random()*6,vr:(Math.random()-.5)*.4,w:6+Math.random()*7,h:4+Math.random()*6,c:cols[i%4],life:0,round:Math.random()<.3})}
+ if(!raf)raf=requestAnimationFrame(stepFx)}
+function stepFx(){const c=$('fxc'),g=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,innerWidth,innerHeight);
+ parts=parts.filter(p=>p.life<170&&p.y<innerHeight+40);
+ for(const p of parts){p.life++;p.vy+=.28;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.globalAlpha=Math.min(1,(170-p.life)/40);g.fillStyle=p.c;if(p.round){g.beginPath();g.arc(0,0,p.w/2,0,7);g.fill()}else g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()}
+ raf=parts.length?requestAnimationFrame(stepFx):0}
+function confettiAt(el,n){const r=el.getBoundingClientRect();confetti(n||60,(r.left+r.width/2)/innerWidth,(r.top+r.height/2)/innerHeight,.7)}
+function tone(seq,type,vol){try{actx=actx||new AudioContext();let t0=actx.currentTime;for(const [f,d] of seq){const o=actx.createOscillator(),g=actx.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(vol||.12,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+d);t0+=d*.75}}catch(e){}}
+const sfx={win:()=>tone([[523,.14],[659,.14],[784,.14],[1047,.4]]),ok:()=>tone([[660,.12],[990,.28]]),bad:()=>tone([[220,.2],[165,.4]],'sawtooth',.07),pop:()=>tone([[880,.09]],'sine',.1)};
+const THEMES=['show','neon','space','sunset'];let theme='show';
+function applyTheme(v){theme=THEMES.includes(v)?v:'show';document.body.dataset.theme=theme;for(const b of $('themes').children)b.setAttribute('aria-pressed',String(b.dataset.v===theme))}
 
 // ---------- экраны ----------
 function show(v){for(const s of['vStart','vHost','vPlayer','vScreen'])$(s).classList.toggle('hidden',s!==v)}
@@ -462,6 +566,7 @@ function startHost(code){
  const setTab=tb=>{ls.set('kv_tab',tb);for(const b of $('hTabs').children)b.setAttribute('aria-selected',b.dataset.t===tb);for(const c of document.querySelectorAll('#vHost [data-tab]'))c.classList.toggle('off',c.dataset.tab!==tb);window.scrollTo({top:0})};
  for(const b of $('hTabs').children){b.setAttribute('role','tab');b.onclick=()=>setTab(b.dataset.t)}
  setTab(['game','qs','link'].includes(ls.get('kv_tab'))?ls.get('kv_tab'):'game');
+ for(const b of $('themes').children)b.onclick=()=>{applyTheme(b.dataset.v);ls.set('kv_theme',b.dataset.v);send(code,{t:'theme',v:b.dataset.v})};
  const link=base()+'#'+code;
  $('hCode').textContent=code;$('hLink').textContent=link;
  try{new QRCode($('qr'),{text:link,width:360,height:360,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qr').classList.add('hidden')}
@@ -552,7 +657,7 @@ function startHost(code){
   b.classList.toggle('hidden',!list.length);
   if(hostMode==='q'){const n=quizItems().length;b.classList.remove('hidden');b.disabled=!n;b.textContent=n?t('qzStart',{n}):t('qzNoOpts')}
   else if(nextN<=list.length){b.disabled=false;b.textContent=t('showQ',{n:nextN,m:list.length})}else{b.disabled=true;b.textContent=t('noMoreQ')}
-  $('hQ').textContent=mode==='q'?t('qzRunning',{n:quizN}):pickL(curQ);
+  setFx($('hQ'),mode==='q'?t('qzRunning',{n:quizN}):pickL(curQ));
   const it=list[curQn-1], ans=(it&&curQ&&mode!=='q'&&it.a)?it.a:'';
   $('hA').textContent=ans?t('answerL',{a:ans}):'';
   const sa=$('showAns'); sa.textContent=t('showAns'); sa.classList.toggle('hidden',!ans||!!curAns);
@@ -619,7 +724,7 @@ function startHost(code){
 
 function startPlayer(code){
  show('vPlayer');
- let name=clean(ls.get('kv_name')), pending=-1, pendingAns=-1, wasOpen=false;
+ let name=clean(ls.get('kv_name')), pending=-1, pendingAns=-1, wasOpen=false, lastBs='';
  const setName=n=>{name=n;ls.set('kv_name',n);$('nameForm').classList.add('hidden');$('pGame').classList.remove('hidden');send(code,{t:'join',id:me,name:n});onChange()};
  $('nameIn').value=name||'';
  $('nameForm').onsubmit=e=>{e.preventDefault();const n=clean($('nameIn').value);if(n)setName(n);else $('nameIn').focus()};
@@ -627,7 +732,7 @@ function startPlayer(code){
  onChange=()=>{
   $('pTitle').textContent=t('game',{c:code});
   $('pRound').textContent=t('question',{n:qNum()});
-  $('pQ').textContent=pickL(curQ); $('pR').textContent=curAns?t('revealL',{a:pickL(curAns)}):'';
+  setFx($('pQ'),pickL(curQ)); if(setFx($('pR'),curAns?t('revealL',{a:pickL(curAns)}):'','fx-flip')&&live)sfx.pop();
   const w=mode==='w', qz=mode==='q'; $('pStage').classList.toggle('hidden',w||qz); drawTimer($('pT'));
   $('pBoard').parentElement.classList.toggle('hidden',w||qz); $('pQz').classList.toggle('hidden',!qz);
   $('pAnsH').textContent=t(qz?'qzRating':'answers');
@@ -640,16 +745,17 @@ function startPlayer(code){
   $('pW').classList.add('hidden');
   const pos=buzzes.findIndex(b=>b.id===me);
   const b=$('buzz'), msg=$('pMsg');
-  if(pos===0){b.disabled=true;b.className='buzz done';b.textContent=t('youFirst');msg.textContent=t('answer')}
-  else if(pos>0){b.disabled=true;b.className='buzz';b.textContent=t('place',{n:pos+1});msg.textContent=t('firstWas',{name:buzzes[0].name})}
+  const bs=round+':'+pos; const fresh=bs!==lastBs; lastBs=bs;
+  if(pos===0){b.disabled=true;b.className='buzz done';b.textContent=t('youFirst');msg.textContent=t('answer');if(fresh&&live){confettiAt(b,160);flash('ok');sfx.win()}}
+  else if(pos>0){b.disabled=true;b.className='buzz';b.textContent=t('place',{n:pos+1});msg.textContent=t('firstWas',{name:buzzes[0].name});if(fresh&&live)fxClass(b,'fx-shake')}
   else if(curAns){b.disabled=true;b.className='buzz';b.textContent='—';msg.textContent=t('closed')}
   else if(pending===round){b.disabled=true;b.className='buzz';b.textContent='…';msg.textContent=t('sending')}
-  else{b.disabled=false;b.className='buzz';b.textContent=t('press');msg.textContent=buzzes.length?t('already',{n:buzzes.length}):t(curQ?'knowIt':'wait')}
+  else{b.disabled=false;b.className='buzz live';b.textContent=t('press');msg.textContent=buzzes.length?t('already',{n:buzzes.length}):t(curQ?'knowIt':'wait')}
   renderBoard($('pBoard'),true);
   renderScores($('pScore'),name);
  };
  refresh=()=>{onChange();statusText($('pStatus'))};
- onPoints=toast;
+ onPoints=d=>{toast(d);if(d.some(x=>x.d>0&&key(x.name)===key(name||''))){confetti(120,.5,.2);sfx.ok()}};
  $('buzz').onclick=async()=>{
   if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
   const r=round; pending=r; onChange();
@@ -664,9 +770,10 @@ function startPlayer(code){
  const qzKey=()=>'kv_qz_'+code+'_'+round;
  const qzState=()=>{try{const x=JSON.parse(ls.get(qzKey())||'null');if(x&&Number.isFinite(x.i))return x}catch(e){}return {i:0,score:0,correct:0,started:false}};
  const qzSave=x=>ls.set(qzKey(),JSON.stringify(x));
- let qzShown='', qzStartT=0, qzLocked=false;
+ let qzShown='', qzStartT=0, qzLocked=false, qzHold=0;
  const qzReady=()=>quizN>0&&quizQs.filter(Boolean).length===quizN;
  function quizView(){
+  if(Date.now()<qzHold)return;
   const st=qzState(), go=$('qzGo');
   $('qzS').textContent=st.started?st.score:'';
   const key=round+':'+(qzReady()?1:0)+':'+st.started+':'+st.i+':'+lang;
@@ -674,26 +781,27 @@ function startPlayer(code){
   $('qzO').replaceChildren(); $('qzQ').textContent=''; $('qzT').textContent=''; go.classList.add('hidden');
   if(!qzReady()){$('qzH').textContent=t('qzLoading');$('qzM').textContent='';return}
   if(!st.started){$('qzH').textContent=t('qzRunning',{n:quizN});$('qzM').textContent=t('qzHelp');go.classList.remove('hidden');return}
-  if(st.i>=quizN){$('qzH').textContent=t('qzRating');$('qzM').textContent=t('qzFinal',{c:st.correct,n:quizN,s:st.score});return}
+  if(st.i>=quizN){$('qzH').textContent=t('qzRating');$('qzM').textContent=t('qzFinal',{c:st.correct,n:quizN,s:st.score});fxClass($('qzM'),'fx-bounce');if(st.correct>0){confetti(220,.5,.3,1.2);setTimeout(()=>confetti(120,.2,.5),350);setTimeout(()=>confetti(120,.8,.5),650);sfx.win()}return}
   const q=quizQs[st.i], p=pickV(q.v);
-  $('qzH').textContent=t('qzOf',{i:st.i+1,n:quizN}); $('qzQ').textContent=p.q; $('qzM').textContent='';
+  $('qzH').textContent=t('qzOf',{i:st.i+1,n:quizN}); $('qzQ').textContent=p.q; fxClass($('qzQ'),'fx-in'); $('qzM').textContent='';
   qzStartT=Date.now();
-  $('qzO').replaceChildren(...p.o.map((o,x)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.onclick=()=>quizAnswer(x);return b}));
+  $('qzO').replaceChildren(...p.o.map((o,x)=>{const b=document.createElement('button');b.type='button';b.className='opt fx-in';b.style.animationDelay=(.15+x*.08)+'s';b.textContent=o;b.onclick=()=>quizAnswer(x);return b}));
   quizTick();
  }
  const qzDur=()=>dur||30;
  function quizTick(){const st=qzState();if(!qzReady()||!st.started||st.i>=quizN||qzLocked)return;
   const l=Math.max(0,Math.ceil(qzDur()-(Date.now()-qzStartT)/1000));const el=$('qzT');el.textContent=l;el.classList.toggle('low',l<=5);if(l<=0)quizAnswer(-1)}
  function quizAnswer(x){
-  if(qzLocked)return; qzLocked=true;
+  if(qzLocked)return; qzLocked=true; qzHold=Date.now()+1600;
   const st=qzState(), q=quizQs[st.i]; if(!q)return;
   const el=(Date.now()-qzStartT)/1000, ok=x===q.c, pts=ok?Math.round(500+500*Math.max(0,1-el/qzDur())):0;
-  [...$('qzO').children].forEach((b,k)=>{b.disabled=true;if(k===q.c)b.classList.add('right');if(k===x)b.classList.add('picked')});
-  $('qzM').textContent=ok?t('qzRight',{p:pts}):t('qzWrong');
+  [...$('qzO').children].forEach((b,k)=>{b.disabled=true;b.classList.remove('fx-in');b.style.animationDelay='';if(k===q.c)b.classList.add('right');if(k===x)b.classList.add('picked')});
+  $('qzM').textContent=ok?t('qzRight',{p:pts}):t('qzWrong'); fxClass($('qzM'),ok?'fx-bounce':'fx-shake');
+  const rb=$('qzO').children[q.c]; if(ok){flash('ok');sfx.ok();if(rb){confettiAt(rb,70);floatPts('+'+pts,rb)}}else{flash('bad');sfx.bad()}
   if(navigator.vibrate)try{navigator.vibrate(ok?60:[60,60,60])}catch(e){}
   const ns={...st,i:st.i+1,score:st.score+pts,correct:st.correct+(ok?1:0)}; qzSave(ns); $('qzS').textContent=ns.score;
   send(code,{t:'qp',r:round,id:me,name,i:ns.i,correct:ns.correct,score:ns.score});
-  setTimeout(()=>onChange(),1600);
+  setTimeout(()=>onChange(),1650);
  }
  $('qzGo').onclick=()=>{const st=qzState();qzSave({...st,started:true});send(code,{t:'qp',r:round,id:me,name,i:st.i,correct:st.correct,score:st.score});onChange()};
  connect(code,$('pStatus'));
@@ -709,7 +817,7 @@ function startScreen(code){
   $('sRound').textContent=mode==='q'?t('modeSelf'):t('question',{n:qNum()});
   $('sCode').textContent=t('joinAt',{c:code}); $('fsBtn').textContent=t('fs'); $('fsBtn').title=t('fsHint');
   const qz=mode==='q';
-  $('sQ').textContent=qz?t('qzRunning',{n:quizN}):pickL(curQ); $('sR').textContent=curAns?t('revealL',{a:pickL(curAns)}):''; $('sWait').textContent=(curQ||qz)?'':t('waitQ');
+  setFx($('sQ'),qz?t('qzRunning',{n:quizN}):pickL(curQ)); if(setFx($('sR'),curAns?t('revealL',{a:pickL(curAns)}):'','fx-flip')&&live){confetti(160,.5,.3);sfx.win()} $('sWait').textContent=(curQ||qz)?'':t('waitQ');
   if(buzzes.length&&!seen)beep(); seen=buzzes.length;
   const w=mode==='w'; $('sLeftH').textContent=t(qz?'qzRating':(w?'answers':'order')); drawTimer($('sT'));
   $('sBoard').classList.toggle('hidden',w||qz); $('sAns').classList.toggle('hidden',!(w||qz));
@@ -718,7 +826,7 @@ function startScreen(code){
   renderBoard($('sBoard'),false); renderScores($('sScore'),null);
   const top=$('sScore').firstElementChild; if(top&&sorted()[0]&&sorted()[0].p>0)top.classList.add('lead');
  };
- onPoints=d=>{toast(d);beep()};
+ onPoints=d=>{toast(d);if(d.some(x=>x.d>0)){confetti(200,.5,.25,1.2);sfx.win()}else beep()};
  tickF=()=>drawTimer($('sT'));
  const fs=$('fsBtn'); fs.title=t('fsHint');
  const toggleFs=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch(e){}};
@@ -738,7 +846,7 @@ $('create').onclick=()=>{const code=rnd(5);location.hash='host-'+code.toLowerCas
 $('joinForm').onsubmit=e=>{e.preventDefault();const c=$('joinCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length>=3){location.hash=c.toLowerCase();location.reload()}};
 window.addEventListener('hashchange',()=>location.reload());
 route();
-applyLang();
+applyLang();applyTheme(ls.get('kv_theme'));
 }
 </script>
 </body>
