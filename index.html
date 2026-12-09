@@ -225,6 +225,8 @@ input[type=checkbox]{width:22px;height:22px;padding:0;accent-color:var(--ok)}
 #vScreen .pic{max-width:1000px}
 .pic img{display:block;max-width:100%;max-height:52vh;object-fit:contain;transition:filter .3s linear,transform .3s linear}
 #vPlayer .pic img{max-height:34vh}
+.pic img.ytf{width:min(100%,92vh);max-height:none;aspect-ratio:16/9;object-fit:cover}
+#vPlayer .pic img.ytf{width:min(100%,60vh)}
 .pic .perr{color:var(--mute);padding:20px}
 .oshow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
 .oshow>div{padding:16px 18px;border-radius:16px;color:#fff;font:600 clamp(18px,2.4vw,32px)/1.2 "Golos Text",sans-serif;overflow-wrap:anywhere;transition:opacity .4s}
@@ -1127,6 +1129,9 @@ const ORD=[
   toonc:mk('Мультфильмы (трейлеры)','Мультфільми (трейлери)','Animated films (trailers)','Animáky (trailery)','film',['7TavVZMewpY','wmiIUN-7qhE','LKFuXETZUsI','eisKxhjBnZ0','TbQm5doF_Uc','yRUAzGQ3nSY','jWM0ct-OLsM','g4Hbz2jLxvQ','shW9i6k8cB0','TnGl01FkMMo'])});
 }
 // новые картинки
+// кадры из трейлеров фильмов и сериалов (автокадры YouTube из середины видео)
+{const seen=new Set(),its=[];for(const k in CLIPS){const C=CLIPS[k];if(C.kind!=='film'&&C.kind!=='series')continue;for(const it of C.items){if(seen.has(it[0])||typeof it[2]!=='object')continue;seen.add(it[0]);const a=it[2];its.push([it[0],a.ru||a.en,a.uk||a.en,a.en,a.cs||a.en])}}
+ PICS.frames={name:{ru:'Кадры из фильмов и сериалов',uk:'Кадри з фільмів і серіалів',en:'Film & series stills',cs:'Záběry z filmů a seriálů'},q:{ru:'Из какого фильма или сериала этот кадр?',uk:'З якого фільму чи серіалу цей кадр?',en:'Which film or series is this still from?',cs:'Z jakého filmu nebo seriálu je tento záběr?'},src:'ytf',items:its}}
 Object.assign(PICS,{
  art:{name:{ru:'Знаменитые картины',uk:'Відомі картини',en:'Famous paintings',cs:'Slavné obrazy'},q:{ru:'Как называется эта картина?',uk:'Як називається ця картина?',en:'What is this painting called?',cs:'Jak se jmenuje tento obraz?'},items:[
   ['Mona_Lisa','Мона Лиза','Мона Ліза','Mona Lisa','Mona Lisa'],['The_Starry_Night','Звёздная ночь','Зоряна ніч','The Starry Night','Hvězdná noc'],['The_Scream','Крик','Крик','The Scream','Výkřik'],
@@ -1313,16 +1318,18 @@ function syncClip(clip,st,on){
 }
 // картинка: «img: ссылка | wiki:Статья | file:имя +секунд»
 function parseImg(str){let d=20;const rest=[];for(const tk of String(str).trim().split(/\s+/)){if(/^\+\d+$/.test(tk))d=Math.min(120,Math.max(3,+tk.slice(1)));else rest.push(tk)}
- const s=rest.join(' ');if(/^wiki:/i.test(s)){const w=s.slice(5).trim();return w?{k:'wiki',t:w.slice(0,150),d}:null}
+ const s=rest.join(' ');{const y=s.match(/^ytf:([\w-]{11})$/i);if(y)return {k:'ytf',id:y[1],d}}if(/^wiki:/i.test(s)){const w=s.slice(5).trim();return w?{k:'wiki',t:w.slice(0,150),d}:null}
  if(/^file:/i.test(s)){const n=s.slice(5).trim();return n?{k:'file',n:n.slice(0,120),d}:null}
  if(/^https?:\/\//i.test(s))return {k:'url',src:s.slice(0,600),d};return null}
-const imgLine=i=>'img: '+(i.k==='wiki'?'wiki:'+i.t:(i.k==='file'?'file:'+i.n:i.src))+' +'+i.d;
+const imgLine=i=>'img: '+(i.k==='ytf'?'ytf:'+i.id:i.k==='wiki'?'wiki:'+i.t:(i.k==='file'?'file:'+i.n:i.src))+' +'+i.d;
 function cleanImg(x){if(!x||typeof x!=='object')return null;const d=Number.isFinite(x.d)?Math.min(120,Math.max(3,x.d)):20;
+ if(x.k==='ytf'&&typeof x.id==='string'&&/^[\w-]{11}$/.test(x.id))return {k:'ytf',id:x.id,n:[1,2,3].includes(x.n)?x.n:2,d};
  if(x.k==='wiki'&&typeof x.t==='string'&&x.t)return {k:'wiki',t:x.t.slice(0,150),d};if(x.k==='file'&&typeof x.n==='string'&&x.n)return {k:'file',n:x.n.slice(0,120),d};
  if(x.k==='url'&&typeof x.src==='string'&&/^https?:\/\//i.test(x.src))return {k:'url',src:x.src.slice(0,600),d};return null}
 const wikiCache={};
 async function imgSrc(i){
  if(i.k==='url')return i.src;
+ if(i.k==='ytf')return 'https://i.ytimg.com/vi/'+i.id+'/hq'+(i.n||2)+'.jpg';
  if(i.k==='file'){const b=await idb.get(i.n);if(!b)throw 0;return URL.createObjectURL(b)}
  if(wikiCache[i.t])return wikiCache[i.t];
  const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(i.t));if(!r.ok)throw 0;const j=await r.json();
@@ -1336,8 +1343,8 @@ function makePic(box,clear){
  let key='',img=null;
  return {sync(){const i=(curImg&&mode!=='q')?curImg:null;const k=i?round+':'+JSON.stringify(i):'';
    if(k!==key){key=k;box.replaceChildren();img=null;box.classList.toggle('hidden',!i);if(!i)return;
-    img=document.createElement('img');img.alt='';box.append(img);const kk=k;
-    imgSrc(i).then(u=>{if(key===kk)img.src=u}).catch(()=>{if(key===kk){box.replaceChildren(span('perr',t('imgErr')))}});img.onerror=()=>{if(key===kk)box.replaceChildren(span('perr',t('imgErr')))}}
+    img=document.createElement('img');img.alt='';if(i.k==='ytf')img.className='ytf';box.append(img);const kk=k;let fb=i.k==='ytf';
+    imgSrc(i).then(u=>{if(key===kk)img.src=u}).catch(()=>{if(key===kk){box.replaceChildren(span('perr',t('imgErr')))}});img.onerror=()=>{if(key!==kk)return;if(fb){fb=false;img.src='https://i.ytimg.com/vi/'+i.id+'/'+(i.n||2)+'.jpg';return}box.replaceChildren(span('perr',t('imgErr')))}}
    this.tick()},
   tick(){if(!img)return;const p=clear?1:imgProg();const b=Math.round(34*Math.pow(1-p,1.4)*10)/10;img.style.filter=b>0?'blur('+b+'px) saturate('+(0.4+0.6*p)+')':'none';img.style.transform='scale('+(1+0.12*(1-p))+')'}};
 }
@@ -1754,7 +1761,7 @@ function startHost(code){
   if(hostMode!=='s')msg.q=mapOf(it.v,'q');
   if(hostMode==='o')Object.assign(msg,oPayload(it,r));
   if(it.m&&hostMode!=='q'){msg.m={...it.m,on:where};if(it.m.rnd&&!Number.isFinite(it.m.r))msg.m.r=Math.round(Math.random()*1000)/1000}
-  if(it.img)msg.img=it.img;
+  if(it.img){msg.img={...it.img};if(it.img.k==='ytf')msg.img.n=1+Math.floor(Math.random()*3)}
   const ok=await send(code,msg);
   $('showQ').disabled=false; if(!ok)$('hCount').textContent=t('sendFail');
  };
@@ -1799,7 +1806,7 @@ function startHost(code){
    if(k==='tf')for(const r of TF)cand.push(langs.map(L=>{const j=LK.indexOf(L);return pre(L)+r[j]+' | '+TFW[L].map((w,x)=>((x===0)===!!r[4]?'*':'')+w).join('; ')}).join(' || '));
    if(k==='num')for(const r of NUM)cand.push(langs.map(L=>pre(L)+r[LK.indexOf(L)]+' | ~'+r[4]).join(' || '));
    if(k==='ord')for(const [q,items] of ORD)cand.push(langs.map(L=>{const j=LK.indexOf(L);return pre(L)+q[L]+' | >'+items.map(x=>x[j]+(x[4]?'='+x[4]:'')).join('; ')}).join(' || '));
-   if(SETS[k].p){const P=PICS[SETS[k].p];for(const r of P.items)cand.push(langs.map(L=>pre(L)+P.q[L]+' | '+r[1+LK.indexOf(L)]).concat(imgLine({k:'wiki',t:r[0],d:20})).join(' || '))}
+   if(SETS[k].p){const P=PICS[SETS[k].p];for(const r of P.items)cand.push(langs.map(L=>pre(L)+P.q[L]+' | '+r[1+LK.indexOf(L)]).concat(imgLine(P.src==='ytf'?{k:'ytf',id:r[0],d:25}:{k:'wiki',t:r[0],d:20})).join(' || '))}
   }
   let rows=shuffle(cand.filter(x=>!have.has(x))).slice(0,Number($('setN').value)||10);
   if(!rows.length){$('setMsg').textContent=t('setNone');return}
