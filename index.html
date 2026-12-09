@@ -377,6 +377,7 @@ ol.qs li.sec{background:transparent;border:2px dashed var(--line);font-weight:60
    <button class="btn" id="showAns" style="background:var(--ok);color:#06240f"></button>
    <button class="btn" id="showQ"></button>
    <button class="btn alt" id="next" data-i="next"></button>
+   <button class="btn alt" id="restartQ" data-i="restartQ"></button>
   </div>
   <div class="row" style="margin-top:10px"><button class="btn alt" id="finBtn" data-i="finBtn"></button><button class="btn alt" id="podBtn" data-i="podBtn"></button></div>
   <div class="mute" id="hMsg" style="margin-top:8px;min-height:1.2em" role="status"></div>
@@ -562,6 +563,10 @@ const L2={
  en:{race:'🏁 Race',modeAll:'All at once',modeBet:'Bets',modeFinal:'Final',modePod:'Podium',finBtn:'⭐ Final round',podBtn:'🏆 Podium',oHelp:'Everyone answers at the same time on their phones. “Show answer to everyone” reveals the results. Right option: 1 × step. Order: all right 2 × step, one swap 1 × step. Number: closest 2 × step, next 1 × step.',oHelpT:'This question has no options, number or order: players type an answer and you award points by hand.',oAward:'Award points',results:'Results',picked:'Answer received',yourPick:'Your answer: {a}',orderHelp:'Drag the cards into the right order and tap Done',done:'Done',numPh:'Your number',closest:'closest',posOk:'{k} of {n} in place',betsOpen:'Place your bets!',betRules:'First each team bets part of its points, then the question opens. Right answer: the bet is doubled. Wrong: the bet is lost.',betBtn:'Bet {v}',betSent:'Your bet: {v}. You can change it until the question opens.',betNo:'Your team has no points yet, so the bet is 0. You can still answer.',bets:'Bets',betMade:'bet placed',sqBtn:'Close bets and show the question',betAward:'Settle bets',noBets:'No bets yet',betQ:'Question (only you see it): {q}',finTitle:'⭐ Final round',finRules:'The leader picks a topic and answers one question. Right: their points double. Wrong: they lose them.',finLeader:'Leader playing: {n}',finPick:'{n}, pick a topic!',finWait:'{n} is picking a topic…',finAnswering:'{n} is answering',finOk:'✓ Right: points ×2',finNo:'✗ Wrong: points lost',finWin:'{n}: points doubled!',finLose:'{n}: points lost',finNoTeams:'You need at least one team first',finAns:'Leader’s answer: {a}',podTitle:'🏆 Winners',ptsW:'{p} points',packsH:'🧩 Sets for the new modes',packsHelp:'Play True or false, Closest number and Put in order in “All at once” mode (set the timer to 5–10 s for true or false). Pictures work best in Buzzer mode: the picture slowly comes into focus, and the earlier you buzz, the more points.',setTF:'True or false',setNum:'Closest number',setOrd:'Put in order',addSets:'Add from sets',setDone:'Added: {n}',setNone:'Everything from these sets is already in the list',setPick:'Pick a set first',imgOwn:'🖼️ Your own picture',imgSrcPh:'Picture link (jpg, png…)',imgSec:'Comes into focus in:',imgQPh:'Question, e.g. Who is this?',imgAnsPh:'Answer',imgAdd:'Add',imgErr:'The picture didn’t load',imgBad:'Add a picture link or file',sum:'Answered: {n}',qOst:'Which film is this song from?',qSeries:'Guess the TV series',packsL:'Ready-made sets:',packAdd:'Add clips from sets',packOr:'Or your own clip:',packDone:'Clips added: {n}. If a video won’t open on the screen, just show the next question.',packNone:'All clips from these sets are already in the list',packPick:'Pick a set first',skipHint:'Skip it with “Show question” below.',secH:'🎬 Rounds',secHelp:'Build a game from several rounds in different modes. Add a round, then its questions, clips or generated questions. When a round starts everyone sees a title card and the mode switches by itself.',secPh:'Round name, e.g. Guess the song',secAdd:'Add round',nextStage:'🎬 Start round: {s}',stageK:'Next round',stageN:'Round {n}',secEmpty:'(round with no questions)',clipH:'🎵 Guess the song or film',clipHelp:'Paste a YouTube link (or a direct link to an mp3/mp4) or pick your own file, then set where the clip starts and how long it plays. The clip plays on the room screen and the answer stays hidden until “Show answer to everyone”, when the clip plays again with the video. Works in Buzzer and Written modes. In Buzzer mode the clip pauses as soon as someone buzzes.',kSong:'Song',kFilm:'Film',kOther:'Other',qSong:'Guess the song',qFilm:'Guess the film',qOther:'What is this clip?',clipSrcPh:'YouTube link or mp3/mp4 link',clipFile:'Or pick a file…',clipFileNote:'The file stays in this browser only. Open the room screen in this same browser, or choose “Sound: this console”.',clipStart:'Start:',clipLen:'Length:',clipVid:'Show the video right away',clipQPh:'Your own question (optional)',clipAnsPh:'Answer, e.g. Queen — Bohemian Rhapsody',clipTry:'▶ Preview',clipAdd:'Add to list',clipAdded:'Added: question {n}',clipBad:'Couldn’t read that link. Use a YouTube link, a direct mp3/mp4 link or a file.',clipNoAns:'Type the answer',clipWhere:'Sound:',onScreen:'Room screen',onHost:'This console',cPlay:'▶ Play',cPause:'⏸ Pause',cReplay:'↺ From the start',stScreen:'Room screen: {s}',stHost:'Console: {s}',stPlaying:'playing',stPaused:'paused',stDone:'clip finished',stLoading:'loading…',stReady:'ready',stWait:'waiting for the room screen… (is it open?)',stBlocked:'the browser blocked the sound. Click the room screen once, then Play',stNofile:'this browser doesn’t have the file. Open the room screen in the same browser as the console, or choose “Sound: this console”',stYtEmbed:'the owner doesn’t allow this video on other sites. Pick another one',stYtGone:'video not found',stMedia:'the file or link won’t open',stYtapi:'YouTube didn’t load',listen:'🎵 Listen to the clip!',watch:'🎬 Watch the clip!',sound:'🔊 Turn sound on',clipTag:'Clip · {d} s'},
  cs:{race:'🏁 Závod',modeAll:'Všichni najednou',modeBet:'Sázky',modeFinal:'Superhra',modePod:'Stupně vítězů',finBtn:'⭐ Superhra',podBtn:'🏆 Stupně vítězů',oHelp:'Všichni odpovídají najednou v telefonech. „Ukázat odpověď všem“ odkryje výsledky. Správná možnost: 1 × krok. Pořadí: vše správně 2 × krok, jedna záměna 1 × krok. Číslo: nejblíž 2 × krok, další 1 × krok.',oHelpT:'Tahle otázka nemá možnosti, číslo ani pořadí: hráči napíšou odpověď a body přidělíte ručně.',oAward:'Přidělit body',results:'Výsledky',picked:'Odpověď přijata',yourPick:'Vaše odpověď: {a}',orderHelp:'Přetáhněte karty do správného pořadí a stiskněte Hotovo',done:'Hotovo',numPh:'Vaše číslo',closest:'nejblíž',posOk:'{k} z {n} na místě',betsOpen:'Sázejte!',betRules:'Nejdřív každý tým vsadí část svých bodů, pak se otevře otázka. Správná odpověď: sázka se zdvojnásobí. Špatná: sázka propadne.',betBtn:'Vsadit {v}',betSent:'Vaše sázka: {v}. Můžete ji změnit, dokud se neotevře otázka.',betNo:'Tým zatím nemá body, sázka je 0. Odpovědět můžete i tak.',bets:'Sázky',betMade:'vsazeno',sqBtn:'Uzavřít sázky a ukázat otázku',betAward:'Vyhodnotit sázky',noBets:'Zatím žádné sázky',betQ:'Otázka (vidíte jen vy): {q}',finTitle:'⭐ Superhra',finRules:'Vedoucí tým vybere téma a odpoví na jednu otázku. Správně: body se zdvojnásobí. Špatně: propadnou.',finLeader:'Hraje vedoucí tým: {n}',finPick:'{n}, vyberte téma!',finWait:'{n} vybírá téma…',finAnswering:'Odpovídá {n}',finOk:'✓ Správně: body ×2',finNo:'✗ Špatně: body propadají',finWin:'{n}: body zdvojnásobeny!',finLose:'{n}: body propadly',finNoTeams:'Nejdřív je potřeba aspoň jeden tým',finAns:'Odpověď vedoucího týmu: {a}',podTitle:'🏆 Vítězové',ptsW:'{p} bodů',packsH:'🧩 Sady pro nové režimy',packsHelp:'„Pravda, nebo lež“, „Nejblíž“ a „Seřaď“ hrajte v režimu „Všichni najednou“ (pro pravdu, nebo lež nastavte časovač 5–10 s). Obrázky se nejlépe hodí do režimu Tlačítko: obrázek se na obrazovce postupně zaostřuje a kdo zmáčkne dřív, dostane víc bodů.',setTF:'Pravda, nebo lež',setNum:'Nejblíž (číslo)',setOrd:'Seřaď podle pořadí',addSets:'Přidat ze sad',setDone:'Přidáno: {n}',setNone:'Všechno z těchto sad už v seznamu je',setPick:'Nejdřív vyberte sadu',imgOwn:'🖼️ Vlastní obrázek',imgSrcPh:'Odkaz na obrázek (jpg, png…)',imgSec:'Zaostří se za:',imgQPh:'Otázka, např. Kdo to je?',imgAnsPh:'Odpověď',imgAdd:'Přidat',imgErr:'Obrázek se nenačetl',imgBad:'Přidejte odkaz na obrázek nebo soubor',sum:'Odpovědělo: {n}',qOst:'Z jakého filmu je tahle písnička?',qSeries:'Uhodněte seriál',packsL:'Hotové sady:',packAdd:'Přidat ukázky ze sad',packOr:'Nebo vlastní ukázka:',packDone:'Přidáno ukázek: {n}. Když se některé video na obrazovce neotevře, prostě ukažte další otázku.',packNone:'Všechny ukázky z těchto sad už v seznamu jsou',packPick:'Nejdřív vyberte sadu',skipHint:'Přeskočte ji tlačítkem „Ukázat otázku“ níže.',secH:'🎬 Kola',secHelp:'Hru můžete složit z několika kol v různých režimech. Přidejte kolo a za něj otázky, ukázky nebo generátor. Když kolo začne, všem se ukáže úvodní obrazovka a režim se přepne sám.',secPh:'Název kola, např. Uhodni písničku',secAdd:'Přidat kolo',nextStage:'🎬 Začít kolo: {s}',stageK:'Další kolo',stageN:'Kolo {n}',secEmpty:'(kolo bez otázek)',clipH:'🎵 Uhodni písničku nebo film',clipHelp:'Vložte odkaz na YouTube (nebo přímý odkaz na mp3/mp4) či vyberte vlastní soubor a nastavte začátek a délku ukázky. Ukázka hraje na obrazovce v sále a odpověď je skrytá do „Ukázat odpověď všem“: pak ukázka hraje znovu i s videem. Hodí se pro režimy Tlačítko a Písemně. V režimu Tlačítko se ukázka zastaví, jakmile někdo zmáčkne.',kSong:'Písnička',kFilm:'Film',kOther:'Jiné',qSong:'Uhodněte písničku',qFilm:'Uhodněte film',qOther:'Co je to za ukázku?',clipSrcPh:'Odkaz na YouTube nebo na mp3/mp4',clipFile:'Nebo vybrat soubor…',clipFileNote:'Soubor zůstává jen v tomto prohlížeči. Obrazovku pro sál otevřete ve stejném prohlížeči, nebo zvolte „Zvuk: tento pult“.',clipStart:'Začátek:',clipLen:'Délka:',clipVid:'Ukázat video hned',clipQPh:'Vlastní otázka (nepovinné)',clipAnsPh:'Odpověď, např. Queen — Bohemian Rhapsody',clipTry:'▶ Přehrát na zkoušku',clipAdd:'Přidat do seznamu',clipAdded:'Přidáno: otázka {n}',clipBad:'Odkazu nerozumím. Použijte odkaz na YouTube, přímý odkaz na mp3/mp4 nebo soubor.',clipNoAns:'Napište odpověď',clipWhere:'Zvuk:',onScreen:'Obrazovka v sále',onHost:'Tento pult',cPlay:'▶ Přehrát',cPause:'⏸ Pauza',cReplay:'↺ Od začátku',stScreen:'Obrazovka v sále: {s}',stHost:'Pult: {s}',stPlaying:'hraje',stPaused:'pauza',stDone:'ukázka skončila',stLoading:'načítání…',stReady:'připraveno',stWait:'čekáme na obrazovku v sále… (je otevřená?)',stBlocked:'prohlížeč nepovolil zvuk. Klikněte jednou na obrazovku v sále a pak Přehrát',stNofile:'tento prohlížeč soubor nemá. Otevřete obrazovku pro sál ve stejném prohlížeči jako pult, nebo zvolte „Zvuk: tento pult“',stYtEmbed:'vlastník nepovolil přehrávání videa na jiných webech. Vyberte jiné',stYtGone:'video nenalezeno',stMedia:'soubor nebo odkaz nejde otevřít',stYtapi:'YouTube se nenačetl',listen:'🎵 Poslouchejte ukázku!',watch:'🎬 Sledujte ukázku!',sound:'🔊 Zapnout zvuk',clipTag:'Ukázka · {d} s'}};
 for(const k in L2)Object.assign(L[k],L2[k]);
+Object.assign(L.ru,{next:'Сбросить кнопки',restartQ:'⟲ С 1-го вопроса',restarted:'Начинаем с 1-го вопроса'});
+Object.assign(L.uk,{next:'Скинути кнопки',restartQ:'⟲ З 1-го питання',restarted:'Починаємо з 1-го питання'});
+Object.assign(L.en,{next:'Reset buttons',restartQ:'⟲ From question 1',restarted:'Starting from question 1'});
+Object.assign(L.cs,{next:'Resetovat tlačítka',restartQ:'⟲ Od 1. otázky',restarted:'Začínáme od 1. otázky'});
 const NAMES={ru:'RU',uk:'UA',en:'EN',cs:'CZ'};
 const $=id=>document.getElementById(id);
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1297,13 +1302,14 @@ const timed=()=>endAt>0&&['w','o','s','f'].includes(mode);
 const left=()=>timed()?Math.max(0,Math.ceil((endAt-Date.now())/1000)):0; // scores: ключ -> {name, p}
 let mState='';
 let onChange=()=>{}, scoresLocked=()=>false, onPoints=()=>{}, live=false;
-const qNum=()=>(curQ||mode==='s')&&curQn?curQn:round;
+const qNum=()=>curQn?curQn:round;
+let qWait=false;const qLab=()=>qWait?t('waitQ'):t('question',{n:qNum()});
 const stagePre=()=>stage?t('stageN',{n:stage.n+1})+' · '+stage.title+' · ':'';
 function ensureTeam(name){const k=key(name);if(k&&!scores[k])scores[k]={name:clean(name),p:0};return k}
 function handle(m){
  let d; try{d=JSON.parse(m.message)}catch(e){return}
  if(!d||typeof d!=='object')return;
- if(d.t==='round'&&Number.isFinite(d.r)){ if(d.r>round){round=d.r;buzzes=[];curAns='';answers=[];wShow=false;wMarks={};wAwarded=false;quizQs=[];qres={};qAwarded=false;quizN=Number.isInteger(d.n)?Math.min(60,Math.max(0,d.n)):0;mode=['w','q','o','s','f'].includes(d.mode)?d.mode:'b';picks={};oAwarded=false;oRev=null;bets={};fpick=-1;fres=null;rLocal=live?Date.now():(Number.isFinite(m.time)?m.time*1000:Date.now());curImg=mode==='q'?null:cleanImg(d.img);
+ if(d.t==='round'&&Number.isFinite(d.r)){ if(d.r>round){round=d.r;qWait=d.rs===1;buzzes=[];curAns='';answers=[];wShow=false;wMarks={};wAwarded=false;quizQs=[];qres={};qAwarded=false;quizN=Number.isInteger(d.n)?Math.min(60,Math.max(0,d.n)):0;mode=['w','q','o','s','f'].includes(d.mode)?d.mode:'b';picks={};oAwarded=false;oRev=null;bets={};fpick=-1;fres=null;rLocal=live?Date.now():(Number.isFinite(m.time)?m.time*1000:Date.now());curImg=mode==='q'?null:cleanImg(d.img);
   oKind=mode==='o'&&['c','r','n','t'].includes(d.ok)?d.ok:'';oOpts=null;if(oKind==='c'||oKind==='r'){const o={};if(d.o&&typeof d.o==='object')for(const k of ['_',...LK])if(Array.isArray(d.o[k]))o[k]=d.o[k].slice(0,8).map(x=>String(x).slice(0,100));oOpts=Object.keys(o).length?o:null;if(!oOpts)oKind='t'}
   finLeader=mode==='f'?clean(d.leader):'';finTopics=mode==='f'&&Array.isArray(d.tp)?d.tp.slice(0,6).map(x=>cleanMap(x,40)||'?'):[];dur=Number.isFinite(d.dur)?Math.min(600,Math.max(5,d.dur)):0;rStart=(Number.isFinite(m.time)?m.time*1000:Date.now());endAt=(mode==='w'||mode==='o')?rStart+dur*1000:0;curQ=cleanMap(d.q,600)||'';curQn=Number.isFinite(d.qn)?d.qn:0;curM=mode==='q'?null:cleanM(d.m);mState=''} else return }
  else if(d.t==='stage'&&Number.isInteger(d.n)&&d.n>=0&&typeof d.title==='string'){stage={n:d.n,title:d.title.replace(/[\u0000-\u001f]/g,' ').trim().slice(0,60)||'…',mode:MODE_K[d.mode]?d.mode:'b'};if(live)showStage()}
@@ -1475,7 +1481,7 @@ function startHost(code){
  let seen=0, hostMode=['w','q','o','s'].includes(ls.get('kv_mode'))?ls.get('kv_mode'):'b';
  const hPic=makePic($('hPic'),true); let finSent=-1, finA=null, actDone=-1;
  onChange=()=>{
-  $('hRound').textContent=t('question',{n:qNum()});
+  $('hRound').textContent=qLab();
   $('hCount').textContent=buzzes.length?t('pressed',{n:buzzes.length}):'';
   if(buzzes.length&&!seen)beep();
   seen=buzzes.length;
@@ -1597,6 +1603,12 @@ function startHost(code){
  const parseAll=()=>{const qs=[],secs=[];for(const raw of qa.value.split('\n')){const l=raw.trim();if(!l)continue;const h=l.match(/^#+\s*(.*?)\s*(?:\|\s*([bwqosfp]))?\s*$/i);if(h){secs.push({title:h[1]||'…',mode:(h[2]||'b').toLowerCase(),first:qs.length+1});continue}
   const x=parseLine(l);if(!x)continue;const p=pickV(x.v);qs.push({...x,q:p.q,a:p.a,o:p.o,sec:secs.length-1})}return {qs,secs}};
  const parseQs=()=>parseAll().qs;
+ // «подпись» уже пройденной части списка: если её поменяли или удалили, игра начинается с 1-го вопроса
+ let qSigN=-1,qSigV='';
+ const qSig=n=>{const {qs,secs}=parseAll();return JSON.stringify([qs.length>=n,qs.slice(0,n).map(x=>x.v),secs.filter(s=>s.first<=n).map(s=>[s.title,s.mode,s.first])])};
+ const restartQs=async()=>{curQn=0;curQ='';curAns='';curM=null;stage=null;actDone=-1;finSent=-1;qSigN=0;qSigV=qSig(0);onChange();
+  $('hMsg').textContent=t('restarted');setTimeout(()=>{if($('hMsg').textContent===t('restarted'))$('hMsg').textContent=''},4000);
+  const ok=await send(code,{t:'round',r:round+1,qn:0,rs:1});if(!ok)$('hCount').textContent=t('sendFail')};
  // раздел следующего вопроса; тест «Свой темп» берёт вопросы только своего раунда
  const nextSec=()=>{const {qs}=parseAll();const it=qs[curQn];return it?it.sec:-1};
  const mapOf=(v,f)=>{const o={};for(const k in v)if(v[k][f])o[k]=v[k][f];return o};
@@ -1620,9 +1632,9 @@ function startHost(code){
   qAwarded=true; lockUntil=Date.now()+5000; onChange(); clearTimeout(timer); flush();
   await send(code,{t:'qaward',r:round});
  };
- const showQ=async n=>{
+ const showQ=async (n,again)=>{
   const list=parseQs(); const it=list[n-1]; if(!it)return;
-  beep(); $('showQ').disabled=true;
+  if(!again)beep(); $('showQ').disabled=true;
   const r=round+1, msg={t:'round',r,qn:n,...modeExtra()};
   if(hostMode!=='s')msg.q=mapOf(it.v,'q');
   if(hostMode==='o')Object.assign(msg,oPayload(it,r));
@@ -1633,6 +1645,8 @@ function startHost(code){
  };
  function renderQs(){
   const {qs:list,secs}=parseAll(), b=$('showQ');
+  if(qSigN!==curQn){qSigN=curQn;qSigV=qSig(curQn)}
+  $('restartQ').classList.toggle('hidden',!curQn&&!stage);
   const nextN=curQn+1, nx=list[nextN-1];
   b.classList.toggle('hidden',!list.length);
   const pend=secs.findIndex((s,k)=>k>(stage?stage.n:-1)&&s.first<=nextN), cur=stage&&secs[stage.n], act=cur&&(cur.mode==='f'||cur.mode==='p')&&actDone!==stage.n;
@@ -1650,7 +1664,7 @@ function startHost(code){
   $('qList').replaceChildren(...rows);
  }
  function qRow(x,i){const e=li(i+1===curQn?'cur':(i+1<curQn?'done':''));e.append(span('n',i+1),span('nm',(x.m?(x.m.v?'🎬 ':'🎵 '):'')+(x.img?'🖼️ ':'')+x.q+(x.a?'  →  '+x.a:'')+(x.o?'  ['+x.o.length+']':'')));if(hostMode!=='q')e.append(btn(t('showAgain'),()=>showQ(i+1)));return e}
- qa.oninput=()=>{ls.set(qKey,qa.value);ls.set('kv_q_last',qa.value);renderQs()};
+ qa.oninput=()=>{ls.set(qKey,qa.value);ls.set('kv_q_last',qa.value);if(curQn&&qSigN===curQn&&qSig(curQn)!==qSigV)restartQs();renderQs()};
  // генератор из встроенного набора (questions.js)
  const bank=window.QBANK||{}, LI={ru:0,uk:2,en:4,cs:6};
  let picked=new Set((ls.get('kv_topics')||'').split(',').filter(k=>bank[k]));
@@ -1746,6 +1760,7 @@ function startHost(code){
   const n=secs.findIndex((s,k)=>k>(stage?stage.n:-1)&&s.first<=curQn+1);if(n<0)return false;
   const s=secs[n];if(['b','w','q','o','s'].includes(s.mode)){hostMode=s.mode;ls.set('kv_mode',s.mode)}stage={n,title:s.title,mode:s.mode};onChange();
   const ok=await send(code,{t:'stage',n,title:s.title,mode:s.mode});if(!ok)$('hCount').textContent=t('sendFail');return true};
+ $('restartQ').onclick=()=>restartQs();
  $('showQ').onclick=async()=>{if(await startStage())return;hostMode==='q'?startQuiz():showQ(curQn+1)};
  $('secAdd').onclick=()=>{const tt=$('secT').value.replace(/[|#\n]/g,' ').trim()||t('stageN',{n:parseAll().secs.length+1});qa.value=(qa.value.trim()?qa.value.replace(/\s+$/,'')+'\n':'')+'# '+tt+' | '+$('secM').value;qa.oninput();$('secT').value=''};
  $('showAns').onclick=async()=>{if(mode==='f'){if(finA)send(code,{t:'reveal',r:round,a:finA});return}const it=parseQs()[curQn-1];if(!it)return;const a=mapOf(it.v,'a');if(!Object.keys(a).length)return;$('showAns').disabled=true;const ok=await send(code,{t:'reveal',r:round,a,...(mode==='o'?oReveal(it,round):{})});$('showAns').disabled=false;if(!ok)$('hCount').textContent=t('sendFail')};
@@ -1753,6 +1768,7 @@ function startHost(code){
  refresh=()=>{onChange();statusText($('hStatus'));if(window.QBANK)drawTopicsHook();drawPacks();drawSets()};
  $('next').onclick=async()=>{
   beep(); // разблокирует звук в браузере
+  if(!curM&&curQ&&curQn&&!['q','f','s'].includes(mode)&&parseQs()[curQn-1]){$('next').disabled=true;await showQ(curQn,true);$('next').disabled=false;return}
   $('next').disabled=true;
   // для отрывка оставляем вопрос и отрывок (без перезапуска), чтобы можно было продолжить после неверного ответа
   const ok=await send(code,{t:'round',r:round+1,qn:curQn,...modeExtra(),...(curM?{q:curQ||undefined,m:{...curM,keep:1}}:{})});
@@ -1780,7 +1796,7 @@ function startPlayer(code){
  $('rename').onclick=()=>{$('nameForm').classList.remove('hidden');$('pGame').classList.add('hidden');$('nameIn').focus()};
  onChange=()=>{
   $('pTitle').textContent=t('game',{c:code});
-  $('pRound').textContent=stagePre()+t('question',{n:qNum()});
+  $('pRound').textContent=stagePre()+qLab();
   setFx($('pQ'),pickL(curQ)); $('pClip').textContent=curM&&mode!=='q'&&!curAns?t(curM.v?'watch':'listen'):''; if(setFx($('pR'),curAns?t('revealL',{a:pickL(curAns)}):'','fx-flip')&&live)sfx.pop();
   pPic.sync();
   const pre=(mode==='s'||mode==='f')&&!endAt;
@@ -1918,7 +1934,7 @@ function startScreen(code){
  try{new QRCode($('sQr'),{text:link,width:260,height:260,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('sQr').classList.add('hidden')}
  let seen=0;
  onChange=()=>{
-  $('sRound').textContent=stagePre()+(mode==='q'?t('modeSelf'):t('question',{n:qNum()}));
+  $('sRound').textContent=stagePre()+(mode==='q'?t('modeSelf'):qLab());
   $('sCode').textContent=t('joinAt',{c:code}); $('fsBtn').textContent=t('fs'); $('fsBtn').title=t('fsHint');
   const qz=mode==='q';
   setFx($('sQ'),qz?t('qzRunning',{n:quizN}):pickL(curQ)); if(setFx($('sR'),curAns?t('revealL',{a:pickL(curAns)}):'','fx-flip')&&live){confetti(160,.5,.3);sfx.win()} $('sWait').textContent=(curQ||qz)?'':t('waitQ');
