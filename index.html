@@ -1978,6 +1978,112 @@ const ORD=[
   [['Как зовут главного героя «Побега», сбежавшего из тюрьмы с братом?','Як звати головного героя «Втечі», що втік із в’язниці з братом?','Who is the hero of Prison Break who breaks out with his brother?','Jak se jmenuje hrdina seriálu Útěk z vězení?'],G('Майкл Скофилд','Майкл Скофілд','Michael Scofield','Michael Scofield'),'tvchar']]);
  add('tvobj',[['В ракушке','У мушлі','A seashell','V mušli'],['В бочке','У бочці','A barrel','V sudu'],['В камне','У камені','A rock','V kameni']]);
 }
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const P=(k,rows)=>{if(B[k])B[k].q.push(...rows.map(x=>R(x[0],x[1],x[2])))};
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ const W=(k,rows)=>P(k,rows.map(([ru,uk,en,cs,a])=>[['Кто написал «'+ru+'»?','Хто написав «'+uk+'»?','Who wrote '+en+'?','Kdo napsal '+cs+'?'],a,'writer']));
+ const X=window.QEXTRA=window.QEXTRA||{},add=(t,a)=>{X[t]=(X[t]||[]).concat(a)};
+ add('vessel',[['Капилляры','Капіляри','Capillaries','Vlásečnice'],['Лимфатические сосуды','Лімфатичні судини','Lymph vessels','Mízní cévy']]);
+ P('games',[
+  [['Какого дракона нужно победить в Краю в Minecraft?','Якого дракона треба перемогти в Енді в Minecraft?','Which dragon do you fight in the End in Minecraft?','Kterého draka porazíš v Endu v Minecraftu?'],G('Дракон Края','Дракон Енду','Ender Dragon','Ender Dragon'),'gchar'],
+  [['Кто создал Minecraft?','Хто створив Minecraft?','Who created Minecraft?','Kdo vytvořil Minecraft?'],G('Маркус Перссон (Notch)','Маркус Перссон (Notch)','Markus “Notch” Persson','Markus „Notch“ Persson'),'person'],
+  [['Как называются тайные враги экипажа в Among Us?','Як називаються таємні вороги екіпажу в Among Us?','What are the hidden traitors in Among Us called?','Jak se jmenují skrytí zrádci v Among Us?'],G('Предатели (импостеры)','Зрадники (імпостери)','Impostors','Impostoři'),'term'],
+  [['Как называется жанр, где 100 игроков сражаются до последнего выжившего?','Як називається жанр, де 100 гравців б’ються до останнього?','What is the genre where 100 players fight until one is left?','Jak se jmenuje žánr, kde 100 hráčů bojuje, dokud nezůstane jeden?'],G('Королевская битва','Королівська битва','Battle royale','Battle royale'),'term'],
+  [['Какого цвета Кирби?','Якого кольору Кірбі?','What colour is Kirby?','Jakou barvu má Kirby?'],G('Розовый','Рожевий','Pink','Růžovou'),'colour'],
+  [['В каком году вышел Pac-Man?','У якому році вийшов Pac-Man?','In what year was Pac-Man released?','Ve kterém roce vyšel Pac-Man?'],'1980','num'],
+  [['Как зовут главного злодея игр про Соника?','Як звати головного лиходія ігор про Соніка?','Who is Sonic’s main villain?','Jak se jmenuje Sonicův hlavní padouch?'],G('Доктор Эггман','Доктор Еґман','Dr. Eggman','Dr. Eggman'),'gchar'],
+  [['В кого эволюционирует Пикачу?','У кого еволюціонує Пікачу?','What does Pikachu evolve into?','V co se vyvine Pikachu?'],G('Райчу','Райчу','Raichu','Raichu'),'gchar'],
+  [['Какое оружие стало символом Гордона Фримена?','Яка зброя стала символом Ґордона Фрімена?','Which weapon became Gordon Freeman’s symbol?','Která zbraň se stala symbolem Gordona Freemana?'],G('Монтировка','Ломик','Crowbar','Páčidlo'),'gobj'],
+  [['Какая студия создала Doom (1993)?','Яка студія створила Doom (1993)?','Which studio made Doom (1993)?','Které studio vytvořilo Doom (1993)?'],'id Software','company'],
+  [['Какая компания создала World of Warcraft?','Яка компанія створила World of Warcraft?','Which company made World of Warcraft?','Která firma vytvořila World of Warcraft?'],'Blizzard','company'],
+  [['Какая студия создала Elden Ring?','Яка студія створила Elden Ring?','Which studio made Elden Ring?','Které studio vytvořilo Elden Ring?'],'FromSoftware','company'],
+  [['Какая бельгийская студия создала Baldur’s Gate 3?','Яка бельгійська студія створила Baldur’s Gate 3?','Which Belgian studio made Baldur’s Gate 3?','Které belgické studio vytvořilo Baldur’s Gate 3?'],'Larian Studios','company'],
+  [['Как называется выдуманный язык персонажей The Sims?','Як називається вигадана мова персонажів The Sims?','What is the made-up language of The Sims called?','Jak se jmenuje vymyšlený jazyk v The Sims?'],G('Симлиш','Сімліш','Simlish','Simlish'),'term'],
+  [['На какой народной песне основана мелодия «Тетриса»?','На якій народній пісні заснована мелодія «Тетрісу»?','Which folk song is the Tetris theme based on?','Na které lidové písni je založena hudba z Tetrisu?'],G('Коробейники','Коробейники','Korobeiniki','Korobějnikové'),'song'],
+  [['Как зовут героя GTA: San Andreas?','Як звати героя GTA: San Andreas?','Who is the hero of GTA: San Andreas?','Jak se jmenuje hrdina GTA: San Andreas?'],G('Си-Джей (Карл Джонсон)','Сі-Джей (Карл Джонсон)','CJ (Carl Johnson)','CJ (Carl Johnson)'),'gchar'],
+  [['С какого реального города списан Вайс-Сити?','З якого реального міста списано Вайс-Сіті?','Which real city is Vice City based on?','Podle kterého skutečného města vzniklo Vice City?'],G('Майами','Маямі','Miami','Miami'),'city']]);
+ P('hp',[
+  [['Как зовут феникса Дамблдора?','Як звати фенікса Дамблдора?','What is Dumbledore’s phoenix called?','Jak se jmenuje Brumbálův fénix?'],G('Фоукс','Фоукс','Fawkes','Fawkes'),'hpchar'],
+  [['Как зовут гиппогрифа, которого спасли Гарри и Гермиона?','Як звати гіпогрифа, якого врятували Гаррі й Герміона?','What is the hippogriff Harry and Hermione rescue called?','Jak se jmenuje hipogryf, kterého zachránili Harry a Hermiona?'],G('Клювокрыл','Бакбік','Buckbeak','Klofan'),'hpchar'],
+  [['Как фамилия дяди и тёти Гарри?','Яке прізвище дядька й тітки Гаррі?','What is the surname of Harry’s aunt and uncle?','Jak se jmenují Harryho teta a strýc příjmením?'],G('Дурсль','Дурслі','Dursley','Dursleyovi'),'hpchar'],
+  [['Как зовут призрака Гриффиндора?','Як звати привида Ґрифіндору?','What is the Gryffindor ghost called?','Jak se jmenuje duch Nebelvíru?'],G('Почти Безголовый Ник','Майже Безголовий Нік','Nearly Headless Nick','Skoro bezhlavý Nick'),'hpchar'],
+  [['Какой предмет даёт бессмертие в первой книге?','Який предмет дає безсмертя в першій книжці?','Which object grants immortality in the first book?','Který předmět dává nesmrtelnost v první knize?'],G('Философский камень','Філософський камінь','Philosopher’s Stone','Kámen mudrců'),'hpobj'],
+  [['Как называется главная газета волшебников?','Як називається головна газета чарівників?','What is the main wizarding newspaper called?','Jak se jmenují hlavní kouzelnické noviny?'],G('Ежедневный пророк','Щоденний віщун','Daily Prophet','Denní věštec'),'hpobj'],
+  [['Как зовут кота Гермионы?','Як звати кота Герміони?','What is Hermione’s cat called?','Jak se jmenuje Hermionin kocour?'],G('Живоглот','Криволап','Crookshanks','Křivonožka'),'hpchar'],
+  [['Кем был профессор Люпин?','Ким був професор Люпин?','What was Professor Lupin?','Čím byl profesor Lupin?'],G('Оборотнем','Вовкулакою','A werewolf','Vlkodlakem'),'creature'],
+  [['Какого числа июля родился Гарри Поттер?','Якого числа липня народився Гаррі Поттер?','On which day of July was Harry Potter born?','Kterého července se narodil Harry Potter?'],'31','num'],
+  [['Как называется турнир в «Кубке огня»?','Як називається турнір у «Келиху вогню»?','What is the tournament in the Goblet of Fire called?','Jak se jmenuje turnaj v Ohnivém poháru?'],G('Турнир Трёх Волшебников','Тричаклунський турнір','Triwizard Tournament','Turnaj tří kouzelníků'),'term'],
+  [['Кто был министром магии в первых книгах?','Хто був міністром магії в перших книжках?','Who was Minister for Magic in the early books?','Kdo byl ministrem kouzel v prvních knihách?'],G('Корнелиус Фадж','Корнеліус Фадж','Cornelius Fudge','Kornelius Popletal'),'hpchar'],
+  [['Как зовут отца Драко Малфоя?','Як звати батька Драко Мелфоя?','What is Draco Malfoy’s father called?','Jak se jmenuje otec Draca Malfoye?'],G('Люциус','Луціус','Lucius','Lucius'),'hpchar'],
+  [['Кто сыграла Беллатрису Лестрейндж?','Хто зіграла Белатрису Лестрейндж?','Who played Bellatrix Lestrange?','Kdo hrál Belatrix Lestrangeovou?'],'Helena Bonham Carter','actor'],
+  [['Кто сыграл Дамблдора начиная с третьего фильма?','Хто зіграв Дамблдора починаючи з третього фільму?','Who played Dumbledore from the third film on?','Kdo hrál Brumbála od třetího filmu?'],'Michael Gambon','actor']]);
+ const g=(q,a)=>[q,a,'god'];
+ P('myth',[
+  g(['Греческая богиня охоты?','Грецька богиня полювання?','Greek goddess of the hunt?','Řecká bohyně lovu?'],G('Артемида','Артеміда','Artemis','Artemis')),
+  g(['Греческий бог музыки и света?','Грецький бог музики і світла?','Greek god of music and light?','Řecký bůh hudby a světla?'],G('Аполлон','Аполлон','Apollo','Apollón')),
+  g(['Греческий бог вина?','Грецький бог вина?','Greek god of wine?','Řecký bůh vína?'],G('Дионис','Діоніс','Dionysus','Dionýsos')),
+  g(['Жена Зевса, царица богов?','Дружина Зевса, цариця богів?','Zeus’s wife, queen of the gods?','Diova manželka, královna bohů?'],G('Гера','Гера','Hera','Héra')),
+  g(['Греческий бог-кузнец?','Грецький бог-коваль?','Greek blacksmith god?','Řecký bůh kovář?'],G('Гефест','Гефест','Hephaestus','Héfaistos')),
+  g(['Египетский бог с головой сокола?','Єгипетський бог із головою сокола?','Egyptian falcon-headed god?','Egyptský bůh se sokolí hlavou?'],G('Гор','Гор','Horus','Hor')),
+  g(['Египетская богиня-кошка?','Єгипетська богиня-кішка?','Egyptian cat goddess?','Egyptská bohyně v podobě kočky?'],G('Бастет','Бастет','Bastet','Bastet')),
+  g(['В честь какой богини победы назван бренд Nike?','На честь якої богині перемоги названо бренд Nike?','Which goddess of victory is Nike named after?','Po které bohyni vítězství je pojmenována značka Nike?'],G('Ника','Ніка','Nike','Niké')),
+  [['Как называется конец света в скандинавской мифологии?','Як називається кінець світу в скандинавській міфології?','What is the end of the world in Norse myth called?','Jak se jmenuje konec světa v severské mytologii?'],G('Рагнарёк','Раґнарок','Ragnarök','Ragnarök'),'term'],
+  [['Как зовут верную жену Одиссея?','Як звати вірну дружину Одіссея?','What is Odysseus’s faithful wife called?','Jak se jmenuje Odysseova věrná žena?'],G('Пенелопа','Пенелопа','Penelope','Pénelopé'),'hero'],
+  [['Кто привязал себя к мачте, чтобы услышать сирен?','Хто прив’язав себе до щогли, щоб почути сирен?','Who tied himself to the mast to hear the Sirens?','Kdo se dal přivázat ke stěžni, aby slyšel Sirény?'],G('Одиссей','Одіссей','Odysseus','Odysseus'),'hero'],
+  [['Кто влюбился в своё отражение?','Хто закохався у своє відображення?','Who fell in love with his own reflection?','Kdo se zamiloval do vlastního odrazu?'],G('Нарцисс','Нарцис','Narcissus','Narkissos'),'hero'],
+  [['Какой царь превращал всё в золото прикосновением?','Який цар перетворював усе на золото дотиком?','Which king turned everything he touched into gold?','Který král proměňoval vše, čeho se dotkl, ve zlato?'],G('Мидас','Мідас','Midas','Midas'),'hero']]);
+ W('lit',[['Великий Гэтсби','Великий Гетсбі','The Great Gatsby','Velkého Gatsbyho',G('Фрэнсис Скотт Фицджеральд','Френсіс Скотт Фіцджеральд','F. Scott Fitzgerald','F. Scott Fitzgerald')],
+  ['Убить пересмешника','Убити пересмішника','To Kill a Mockingbird','Jako zabít ptáčka',G('Харпер Ли','Гарпер Лі','Harper Lee','Harper Leeová')],
+  ['Мастер и Маргарита','Майстер і Маргарита','The Master and Margarita','Mistra a Markétku',G('Михаил Булгаков','Михайло Булгаков','Mikhail Bulgakov','Michail Bulgakov')],
+  ['Евгений Онегин','Євгеній Онєгін','Eugene Onegin','Evžena Oněgina',G('Александр Пушкин','Олександр Пушкін','Alexander Pushkin','Alexandr Puškin')],
+  ['Над пропастью во ржи','Ловець у житі','The Catcher in the Rye','Kdo chytá v žitě',G('Джером Сэлинджер','Джером Селінджер','J. D. Salinger','J. D. Salinger')],
+  ['О дивный новый мир','Прекрасний новий світ','Brave New World','Konec civilizace',G('Олдос Хаксли','Олдос Гакслі','Aldous Huxley','Aldous Huxley')],
+  ['451 градус по Фаренгейту','451 градус за Фаренгейтом','Fahrenheit 451','451 stupňů Fahrenheita',G('Рэй Брэдбери','Рей Бредбері','Ray Bradbury','Ray Bradbury')],
+  ['Одиссею','Одіссею','The Odyssey','Odysseu',G('Гомер','Гомер','Homer','Homér')],
+  ['Джейн Эйр','Джейн Ейр','Jane Eyre','Jana Eyrová',G('Шарлотта Бронте','Шарлотта Бронте','Charlotte Brontë','Charlotte Brontëová')],
+  ['Грозовой перевал','Буремний перевал','Wuthering Heights','Na Větrné hůrce',G('Эмили Бронте','Емілі Бронте','Emily Brontë','Emily Brontëová')],
+  ['Портрет Дориана Грея','Портрет Доріана Ґрея','The Picture of Dorian Gray','Obraz Doriana Graye',G('Оскар Уайльд','Оскар Вайлд','Oscar Wilde','Oscar Wilde')],
+  ['Имя розы','Ім’я рози','The Name of the Rose','Jméno růže',G('Умберто Эко','Умберто Еко','Umberto Eco','Umberto Eco')],
+  ['Алхимика','Алхіміка','The Alchemist','Alchymistu',G('Пауло Коэльо','Пауло Коельйо','Paulo Coelho','Paulo Coelho')],
+  ['Вечера на хуторе близ Диканьки','Вечори на хуторі біля Диканьки','Evenings on a Farm Near Dikanka','Večery na samotě u Dikaňky',G('Николай Гоголь','Микола Гоголь','Nikolai Gogol','Nikolaj Vasiljevič Gogol')]]);
+ P('brands',[
+  [['Как с 2023 года называется Twitter?','Як із 2023 року називається Twitter?','What has Twitter been called since 2023?','Jak se od roku 2023 jmenuje Twitter?'],'X','brand'],
+  [['Какой компании принадлежит Instagram?','Якій компанії належить Instagram?','Which company owns Instagram?','Které firmě patří Instagram?'],'Meta','company'],
+  [['Какой компании принадлежит TikTok?','Якій компанії належить TikTok?','Which company owns TikTok?','Které firmě patří TikTok?'],'ByteDance','company'],
+  [['В каком немецком городке братья Дасслер основали Adidas и Puma?','У якому німецькому містечку брати Дасслери заснували Adidas і Puma?','In which German town did the Dassler brothers found Adidas and Puma?','Ve kterém německém městě založili bratři Dasslerové Adidas a Pumu?'],G('Херцогенаурах','Герцогенаурах','Herzogenaurach','Herzogenaurach'),'city'],
+  [['Из какой страны Volvo?','З якої країни Volvo?','Which country is Volvo from?','Ze které země je Volvo?'],G('Швеция','Швеція','Sweden','Švédsko'),'country'],
+  [['Из какой страны Huawei?','З якої країни Huawei?','Which country is Huawei from?','Ze které země je Huawei?'],G('Китай','Китай','China','Čína'),'country'],
+  [['Из какой страны бренд Zara?','З якої країни бренд Zara?','Which country is Zara from?','Ze které země je Zara?'],G('Испания','Іспанія','Spain','Španělsko'),'country'],
+  [['Из какой страны пиво Heineken?','З якої країни пиво Heineken?','Which country is Heineken from?','Ze které země je Heineken?'],G('Нидерланды','Нідерланди','Netherlands','Nizozemsko'),'country'],
+  [['В какой концерн входит Škoda Auto?','До якого концерну входить Škoda Auto?','Which group owns Škoda Auto?','Do kterého koncernu patří Škoda Auto?'],'Volkswagen','company'],
+  [['В каком итальянском городке завод Ferrari?','У якому італійському містечку завод Ferrari?','In which Italian town is Ferrari based?','Ve kterém italském městě sídlí Ferrari?'],G('Маранелло','Маранелло','Maranello','Maranello'),'city']]);
+ const I=(q,a)=>[q,a,'person'];
+ P('inv',[
+  I(['Кто получил Нобелевскую премию за радио в 1909 году?','Хто отримав Нобелівську премію за радіо 1909 року?','Who won the 1909 Nobel Prize for radio?','Kdo dostal Nobelovu cenu za rádio v roce 1909?'],G('Гульельмо Маркони','Гульєльмо Марконі','Guglielmo Marconi','Guglielmo Marconi')),
+  I(['Кто открыл рентгеновские лучи?','Хто відкрив рентгенівські промені?','Who discovered X-rays?','Kdo objevil rentgenové záření?'],G('Вильгельм Рентген','Вільгельм Рентген','Wilhelm Röntgen','Wilhelm Röntgen')),
+  I(['Кто построил первый автомобиль с бензиновым двигателем (1886)?','Хто збудував перший автомобіль із бензиновим двигуном (1886)?','Who built the first petrol car (1886)?','Kdo sestrojil první automobil se spalovacím motorem (1886)?'],G('Карл Бенц','Карл Бенц','Karl Benz','Karl Benz')),
+  I(['Кто запустил конвейер для «Модели T»?','Хто запустив конвеєр для «Моделі T»?','Who introduced the assembly line for the Model T?','Kdo zavedl pásovou výrobu pro Model T?'],G('Генри Форд','Генрі Форд','Henry Ford','Henry Ford')),
+  I(['Кто изобрёл дизельный двигатель?','Хто винайшов дизельний двигун?','Who invented the diesel engine?','Kdo vynalezl dieselový motor?'],G('Рудольф Дизель','Рудольф Дізель','Rudolf Diesel','Rudolf Diesel')),
+  I(['Кто создал первую электрическую батарею?','Хто створив першу електричну батарею?','Who created the first electric battery?','Kdo sestrojil první elektrickou baterii?'],G('Алессандро Вольта','Алессандро Вольта','Alessandro Volta','Alessandro Volta')),
+  I(['Кто придумал дагерротип — раннюю фотографию?','Хто придумав дагеротип — ранню фотографію?','Who invented the daguerreotype, an early photograph?','Kdo vynalezl daguerrotypii?'],G('Луи Дагер','Луї Даґер','Louis Daguerre','Louis Daguerre')),
+  I(['Кто устроил первый платный киносеанс в 1895 году?','Хто влаштував перший платний кіносеанс 1895 року?','Who held the first paid film screening in 1895?','Kdo uspořádal první placené promítání filmu v roce 1895?'],G('Братья Люмьер','Брати Люм’єр','The Lumière brothers','Bratři Lumièrové')),
+  I(['Кто изобрёл компьютерную мышь?','Хто винайшов комп’ютерну мишу?','Who invented the computer mouse?','Kdo vynalezl počítačovou myš?'],G('Дуглас Энгельбарт','Дуглас Енгельбарт','Douglas Engelbart','Douglas Engelbart')),
+  I(['Чья формула E = mc²?','Чия формула E = mc²?','Whose formula is E = mc²?','Čí je vzorec E = mc²?'],G('Альберт Эйнштейн','Альберт Ейнштейн','Albert Einstein','Albert Einstein')),
+  [['Что, по легенде, крикнул Архимед в ванне?','Що, за легендою, вигукнув Архімед у ванні?','What did Archimedes supposedly shout in the bath?','Co údajně zvolal Archimédés ve vaně?'],G('Эврика!','Еврика!','Eureka!','Heuréka!'),'term']]);
+ P('body',[
+  [['Сколько костей в одной кисти руки человека?','Скільки кісток в одній кисті руки людини?','How many bones are in one human hand?','Kolik kostí má jedna lidská ruka (od zápěstí)?'],'27','num'],
+  [['Самая большая артерия человека?','Найбільша артерія людини?','The largest artery in the human body?','Největší tepna lidského těla?'],G('Аорта','Аорта','Aorta','Aorta'),'organ'],
+  [['Какой орган хранит желчь?','Який орган зберігає жовч?','Which organ stores bile?','Který orgán uchovává žluč?'],G('Желчный пузырь','Жовчний міхур','Gallbladder','Žlučník'),'organ'],
+  [['Сколько пар хромосом у человека?','Скільки пар хромосом у людини?','How many pairs of chromosomes do humans have?','Kolik párů chromozomů má člověk?'],'23','num'],
+  [['Как по-научному называется дыхательное горло?','Як по-науковому називається дихальне горло?','What is the scientific name for the windpipe?','Jak se odborně nazývá průdušnice?'],G('Трахея','Трахея','Trachea','Trachea'),'organ'],
+  [['В каком органе находятся альвеолы?','У якому органі містяться альвеоли?','Which organ contains alveoli?','Ve kterém orgánu jsou plicní sklípky?'],G('Лёгкие','Легені','Lungs','Plíce'),'organ'],
+  [['Какие сосуды несут кровь от сердца?','Які судини несуть кров від серця?','Which vessels carry blood away from the heart?','Které cévy vedou krev ze srdce?'],G('Артерии','Артерії','Arteries','Tepny'),'vessel'],
+  [['Какие сосуды несут кровь к сердцу?','Які судини несуть кров до серця?','Which vessels carry blood to the heart?','Které cévy vedou krev do srdce?'],G('Вены','Вени','Veins','Žíly'),'vessel'],
+  [['Самый длинный нерв человека?','Найдовший нерв людини?','The longest nerve in the human body?','Nejdelší nerv lidského těla?'],G('Седалищный','Сідничний','Sciatic nerve','Sedací nerv'),'term']]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
