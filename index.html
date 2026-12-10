@@ -289,11 +289,55 @@ input[type=range]{padding:0;height:36px;accent-color:var(--yel);background:trans
 @keyframes sfSweep{from{transform:translateX(-120%) rotate(-8deg)}to{transform:translateX(0) rotate(-8deg)}}
 ol.qs li.sec{background:transparent;border:2px dashed var(--line);font-weight:600;color:var(--yel)}
 @media(prefers-reduced-motion:reduce){#stageFx,#stageFx::before,#stageFx::after,.sf-k,.sf-t,.sf-m{animation:none!important}}
+/* фон body прозрачный, иначе он закрывает #bgfx (z-index:-1); цвет даёт html */
+body{background:transparent}
+/* экран зала: живой фон телешоу (прожекторы, гирлянды, летающие знаки) */
+#bgfx .stage{position:absolute;inset:0;display:none}
+body.wide #bgfx .stage{display:block}
+.stage .beam{position:absolute;bottom:-6vh;width:90vmax;height:125vh;margin-left:-45vmax;transform-origin:50% 100%;background:conic-gradient(from -11deg at 50% 100%,transparent 0deg,color-mix(in srgb,var(--bc) 70%,transparent) 11deg,transparent 22deg,transparent);-webkit-mask:linear-gradient(to top,#000 5%,transparent 92%);mask:linear-gradient(to top,#000 5%,transparent 92%);opacity:.28;mix-blend-mode:screen;animation:sweep var(--d) ease-in-out infinite alternate;will-change:transform}
+.stage .beam:nth-child(1){left:6%;--bc:var(--c2);--a:-34deg;--b:14deg;--d:9s}
+.stage .beam:nth-child(2){left:30%;--bc:var(--c1);--a:22deg;--b:-26deg;--d:12s;animation-delay:-4s}
+.stage .beam:nth-child(3){left:70%;--bc:var(--c3);--a:-20deg;--b:28deg;--d:11s;animation-delay:-7s}
+.stage .beam:nth-child(4){left:94%;--bc:var(--c4);--a:34deg;--b:-14deg;--d:8s;animation-delay:-2s}
+@keyframes sweep{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+.stage .glow{position:absolute;left:50%;bottom:-30vh;width:120vw;height:60vh;margin-left:-60vw;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 60%,transparent),transparent);opacity:.35;animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:.55;transform:scale(1.08)}}
+.stage .bulbs{position:absolute;left:0;right:0;height:22px;opacity:.85}
+.stage .bulbs.t{top:4px}.stage .bulbs.b{bottom:4px}
+.stage .bulbs::before,.stage .bulbs::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0 2px,var(--yel) 3px 5px,color-mix(in srgb,var(--yel) 35%,transparent) 6px,transparent 11px) 0 50%/44px 22px repeat-x;animation:chase 1s steps(1) infinite}
+.stage .bulbs::after{background-position:22px 50%;animation-delay:-.5s}
+.stage .bulbs::before{filter:hue-rotate(0deg)}
+@keyframes chase{0%{opacity:1}50%{opacity:.15}}
+.stage .sym{position:absolute;bottom:-14vh;font:800 var(--z) Unbounded,system-ui,sans-serif;color:var(--sc);opacity:0;animation:rise2 var(--d) linear infinite;animation-delay:var(--dl);text-shadow:0 0 24px var(--sc)}
+@keyframes rise2{0%{transform:translate(0,0) rotate(-20deg);opacity:0}10%{opacity:.16}50%{transform:translate(var(--x),-60vh) rotate(10deg)}90%{opacity:.16}100%{transform:translate(0,-128vh) rotate(25deg);opacity:0}}
+.stage .floor{position:absolute;left:-40%;right:-40%;bottom:0;height:42vh;overflow:hidden;transform:perspective(320px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(to top,#000 10%,transparent 95%);mask:linear-gradient(to top,#000 10%,transparent 95%);opacity:0}
+.stage .floor::before{content:"";position:absolute;left:0;right:0;top:-90px;bottom:0;background-image:linear-gradient(var(--c1) 2px,transparent 2px),linear-gradient(90deg,var(--c1) 2px,transparent 2px);background-size:90px 90px;animation:floorRun 1.6s linear infinite}
+@keyframes floorRun{to{transform:translateY(90px)}}
+.stage .sun{position:absolute;left:50%;bottom:14vh;width:44vmin;height:44vmin;margin-left:-22vmin;border-radius:50%;background:linear-gradient(var(--c2),var(--c1) 70%);-webkit-mask:repeating-linear-gradient(to bottom,#000 0 58%,transparent 58% 61%,#000 61% 66%,transparent 66% 70%,#000 70% 76%,transparent 76% 81%,#000 81% 87%,transparent 87% 93%,#000 93%);mask:repeating-linear-gradient(to bottom,#000 0 58%,transparent 58% 61%,#000 61% 66%,transparent 66% 70%,#000 70% 76%,transparent 76% 81%,#000 81% 87%,transparent 87% 93%,#000 93%);opacity:0;filter:drop-shadow(0 0 40px var(--c1))}
+body[data-theme=neon] .stage .floor{opacity:.45}
+body[data-theme=sunset] .stage .floor{opacity:.3}
+body[data-theme=sunset] .stage .sun,body[data-theme=neon] .stage .sun{opacity:.3}
+body[data-theme=neon] .stage .sun{opacity:.22}
+body[data-theme=space] .stage .beam{opacity:.13}
+body[data-theme=space] .stage .bulbs{opacity:.35}
+body.wide #bgfx i{opacity:.45}
+/* кнопка музыки на экране зала */
+.bgmw{position:fixed;left:14px;bottom:34px;z-index:20;display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:99px;background:color-mix(in srgb,var(--panel) 80%,transparent);opacity:.3;transition:opacity .3s}
+.bgmw:hover,.bgmw:focus-within{opacity:1}
+.bgmw button{width:44px;height:44px;border-radius:50%;border:0;background:var(--alt);color:var(--ink);font-size:22px;cursor:pointer}
+.bgmw button[aria-pressed=true]{background:var(--yel);color:#1a1400}
+.bgmw input{width:120px}
+.bgmRow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.bgmRow label{display:flex;gap:10px;align-items:center;flex:1 1 220px}.bgmRow input{flex:1}
+.bgms{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.bgms button{min-height:52px;background:var(--alt);color:var(--ink)}
+.bgms button[aria-pressed=true]{background:var(--yel);color:#1a1400;text-shadow:none}
+@media(prefers-reduced-motion:reduce){.stage *,.stage .bulbs::before,.stage .bulbs::after{animation:none!important}.stage .sym{display:none}}
 @media(prefers-reduced-motion:reduce){#bgfx i,#bgfx b,.card,.fx-in,.fx-flip,.fx-shake,.fx-bounce,.fx-bump,.fx-slam,.buzz.live,.buzz.live::after,.buzz.done,.timer.low,.opt.right,.opt.picked,.toast,.floatPts,#vScreen #sScore li.lead .nm::before{animation:none!important}#fxc{display:none}}
 </style>
 </head>
 <body>
-<div id="bgfx" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<div id="bgfx" aria-hidden="true"><i></i><i></i><i></i><b></b><div class="stage"><div class="sun"></div><div class="floor"></div><s class="beam"></s><s class="beam"></s><s class="beam"></s><s class="beam"></s><em class="glow"></em><u class="bulbs t"></u><u class="bulbs b"></u></div></div>
 <main class="wrap">
 <nav class="top" id="langs" aria-label="Language"></nav>
 
@@ -470,6 +514,12 @@ ol.qs li.sec{background:transparent;border:2px dashed var(--line);font-weight:60
   <p class="mute" style="margin:6px 0 0" data-i="themeHelp"></p>
   <div class="themes" id="themes"><button type="button" data-v="show" data-i="thShow"></button><button type="button" data-v="neon" data-i="thNeon"></button><button type="button" data-v="space" data-i="thSpace"></button><button type="button" data-v="sunset" data-i="thSunset"></button></div>
  </div>
+ <div data-tab="link" class="card">
+  <h2 data-i="bgmH"></h2>
+  <p class="mute" style="margin:6px 0 0" data-i="bgmHelp"></p>
+  <div class="bgmRow"><button class="btn" id="bgmOn" type="button"></button><label><span data-i="bgmVol"></span><input type="range" id="bgmVol" min="0" max="100" step="5"></label></div>
+  <div class="themes bgms" id="bgmSt"><button type="button" data-v="auto" data-i="mAuto"></button><button type="button" data-v="show" data-i="mShow"></button><button type="button" data-v="neon" data-i="mNeon"></button><button type="button" data-v="space" data-i="mSpace"></button><button type="button" data-v="sunset" data-i="mSunset"></button></div>
+ </div>
  <div data-tab="link" class="card qrow">
   <div>
    <h2><span data-i="gameCode"></span> <span id="hCode" class="big" style="color:var(--yel)"></span></h2>
@@ -534,6 +584,7 @@ ol.qs li.sec{background:transparent;border:2px dashed var(--line);font-weight:60
 
 <!-- Экран для зала -->
 <section id="vScreen" class="hidden">
+ <div class="bgmw" id="sBgm"><button type="button" id="sBgmB" aria-pressed="false">🎵</button><input type="range" id="sBgmV" min="0" max="100" step="5"></div>
  <div class="row" style="justify-content:space-between;align-items:flex-start">
   <h2 id="sRound" style="flex:1 1 30%"></h2>
   <button class="btn" id="fsBtn" style="flex:0 0 auto"></button>
@@ -569,6 +620,10 @@ const L2={
  en:{race:'🏁 Race',modeAll:'All at once',modeBet:'Bets',modeFinal:'Final',modePod:'Podium',finBtn:'⭐ Final round',podBtn:'🏆 Podium',oHelp:'Everyone answers at the same time on their phones. “Show answer to everyone” reveals the results. Right option: 1 × step. Order: all right 2 × step, one swap 1 × step. Number: closest 2 × step, next 1 × step.',oHelpT:'This question has no options, number or order: players type an answer and you award points by hand.',oAward:'Award points',results:'Results',picked:'Answer received',yourPick:'Your answer: {a}',orderHelp:'Drag the cards into the right order and tap Done',done:'Done',numPh:'Your number',closest:'closest',posOk:'{k} of {n} in place',betsOpen:'Place your bets!',betRules:'First each team bets part of its points, then the question opens. Right answer: the bet is doubled. Wrong: the bet is lost.',betBtn:'Bet {v}',betSent:'Your bet: {v}. You can change it until the question opens.',betNo:'Your team has no points yet, so the bet is 0. You can still answer.',bets:'Bets',betMade:'bet placed',sqBtn:'Close bets and show the question',betAward:'Settle bets',noBets:'No bets yet',betQ:'Question (only you see it): {q}',finTitle:'⭐ Final round',finRules:'The leader picks a topic and answers one question. Right: their points double. Wrong: they lose them.',finLeader:'Leader playing: {n}',finPick:'{n}, pick a topic!',finWait:'{n} is picking a topic…',finAnswering:'{n} is answering',finOk:'✓ Right: points ×2',finNo:'✗ Wrong: points lost',finWin:'{n}: points doubled!',finLose:'{n}: points lost',finNoTeams:'You need at least one team first',finAns:'Leader’s answer: {a}',podTitle:'🏆 Winners',ptsW:'{p} points',packsH:'🧩 Sets for the new modes',packsHelp:'Play True or false, Closest number and Put in order in “All at once” mode (set the timer to 5–10 s for true or false). Pictures work best in Buzzer mode: the picture slowly comes into focus, and the earlier you buzz, the more points.',setTF:'True or false',setNum:'Closest number',setOrd:'Put in order',addSets:'Add from sets',setDone:'Added: {n}',setNone:'Everything from these sets is already in the list',setPick:'Pick a set first',imgOwn:'🖼️ Your own picture',imgSrcPh:'Picture link (jpg, png…)',imgSec:'Comes into focus in:',imgQPh:'Question, e.g. Who is this?',imgAnsPh:'Answer',imgAdd:'Add',imgErr:'The picture didn’t load',imgBad:'Add a picture link or file',sum:'Answered: {n}',qOst:'Which film is this song from?',qSeries:'Guess the TV series',packsL:'Ready-made sets:',packAdd:'Add clips from sets',packOr:'Or your own clip:',packDone:'Clips added: {n}. If a video won’t open on the screen, just show the next question.',packNone:'All clips from these sets are already in the list',packPick:'Pick a set first',skipHint:'Skip it with “Show question” below.',secH:'🎬 Rounds',secHelp:'Build a game from several rounds in different modes. Add a round, then its questions, clips or generated questions. When a round starts everyone sees a title card and the mode switches by itself.',secPh:'Round name, e.g. Guess the song',secAdd:'Add round',nextStage:'🎬 Start round: {s}',stageK:'Next round',stageN:'Round {n}',secEmpty:'(round with no questions)',clipH:'🎵 Guess the song or film',clipHelp:'Paste a YouTube link (or a direct link to an mp3/mp4) or pick your own file, then set where the clip starts and how long it plays. The clip plays on the room screen and the answer stays hidden until “Show answer to everyone”, when the clip plays again with the video. Works in Buzzer and Written modes. In Buzzer mode the clip pauses as soon as someone buzzes.',kSong:'Song',kFilm:'Film',kOther:'Other',qSong:'Guess the song',qFilm:'Guess the film',qOther:'What is this clip?',clipSrcPh:'YouTube link or mp3/mp4 link',clipFile:'Or pick a file…',clipFileNote:'The file stays in this browser only. Open the room screen in this same browser, or choose “Sound: this console”.',clipStart:'Start:',clipLen:'Length:',clipVid:'Show the video right away',clipQPh:'Your own question (optional)',clipAnsPh:'Answer, e.g. Queen — Bohemian Rhapsody',clipTry:'▶ Preview',clipAdd:'Add to list',clipAdded:'Added: question {n}',clipBad:'Couldn’t read that link. Use a YouTube link, a direct mp3/mp4 link or a file.',clipNoAns:'Type the answer',clipWhere:'Sound:',onScreen:'Room screen',onHost:'This console',cPlay:'▶ Play',cPause:'⏸ Pause',cReplay:'↺ From the start',stScreen:'Room screen: {s}',stHost:'Console: {s}',stPlaying:'playing',stPaused:'paused',stDone:'clip finished',stLoading:'loading…',stReady:'ready',stWait:'waiting for the room screen… (is it open?)',stBlocked:'the browser blocked the sound. Click the room screen once, then Play',stNofile:'this browser doesn’t have the file. Open the room screen in the same browser as the console, or choose “Sound: this console”',stYtEmbed:'the owner doesn’t allow this video on other sites. Pick another one',stYtGone:'video not found',stMedia:'the file or link won’t open',stYtapi:'YouTube didn’t load',listen:'🎵 Listen to the clip!',watch:'🎬 Watch the clip!',sound:'🔊 Turn sound on',clipTag:'Clip · {d} s'},
  cs:{race:'🏁 Závod',modeAll:'Všichni najednou',modeBet:'Sázky',modeFinal:'Superhra',modePod:'Stupně vítězů',finBtn:'⭐ Superhra',podBtn:'🏆 Stupně vítězů',oHelp:'Všichni odpovídají najednou v telefonech. „Ukázat odpověď všem“ odkryje výsledky. Správná možnost: 1 × krok. Pořadí: vše správně 2 × krok, jedna záměna 1 × krok. Číslo: nejblíž 2 × krok, další 1 × krok.',oHelpT:'Tahle otázka nemá možnosti, číslo ani pořadí: hráči napíšou odpověď a body přidělíte ručně.',oAward:'Přidělit body',results:'Výsledky',picked:'Odpověď přijata',yourPick:'Vaše odpověď: {a}',orderHelp:'Přetáhněte karty do správného pořadí a stiskněte Hotovo',done:'Hotovo',numPh:'Vaše číslo',closest:'nejblíž',posOk:'{k} z {n} na místě',betsOpen:'Sázejte!',betRules:'Nejdřív každý tým vsadí část svých bodů, pak se otevře otázka. Správná odpověď: sázka se zdvojnásobí. Špatná: sázka propadne.',betBtn:'Vsadit {v}',betSent:'Vaše sázka: {v}. Můžete ji změnit, dokud se neotevře otázka.',betNo:'Tým zatím nemá body, sázka je 0. Odpovědět můžete i tak.',bets:'Sázky',betMade:'vsazeno',sqBtn:'Uzavřít sázky a ukázat otázku',betAward:'Vyhodnotit sázky',noBets:'Zatím žádné sázky',betQ:'Otázka (vidíte jen vy): {q}',finTitle:'⭐ Superhra',finRules:'Vedoucí tým vybere téma a odpoví na jednu otázku. Správně: body se zdvojnásobí. Špatně: propadnou.',finLeader:'Hraje vedoucí tým: {n}',finPick:'{n}, vyberte téma!',finWait:'{n} vybírá téma…',finAnswering:'Odpovídá {n}',finOk:'✓ Správně: body ×2',finNo:'✗ Špatně: body propadají',finWin:'{n}: body zdvojnásobeny!',finLose:'{n}: body propadly',finNoTeams:'Nejdřív je potřeba aspoň jeden tým',finAns:'Odpověď vedoucího týmu: {a}',podTitle:'🏆 Vítězové',ptsW:'{p} bodů',packsH:'🧩 Sady pro nové režimy',packsHelp:'„Pravda, nebo lež“, „Nejblíž“ a „Seřaď“ hrajte v režimu „Všichni najednou“ (pro pravdu, nebo lež nastavte časovač 5–10 s). Obrázky se nejlépe hodí do režimu Tlačítko: obrázek se na obrazovce postupně zaostřuje a kdo zmáčkne dřív, dostane víc bodů.',setTF:'Pravda, nebo lež',setNum:'Nejblíž (číslo)',setOrd:'Seřaď podle pořadí',addSets:'Přidat ze sad',setDone:'Přidáno: {n}',setNone:'Všechno z těchto sad už v seznamu je',setPick:'Nejdřív vyberte sadu',imgOwn:'🖼️ Vlastní obrázek',imgSrcPh:'Odkaz na obrázek (jpg, png…)',imgSec:'Zaostří se za:',imgQPh:'Otázka, např. Kdo to je?',imgAnsPh:'Odpověď',imgAdd:'Přidat',imgErr:'Obrázek se nenačetl',imgBad:'Přidejte odkaz na obrázek nebo soubor',sum:'Odpovědělo: {n}',qOst:'Z jakého filmu je tahle písnička?',qSeries:'Uhodněte seriál',packsL:'Hotové sady:',packAdd:'Přidat ukázky ze sad',packOr:'Nebo vlastní ukázka:',packDone:'Přidáno ukázek: {n}. Když se některé video na obrazovce neotevře, prostě ukažte další otázku.',packNone:'Všechny ukázky z těchto sad už v seznamu jsou',packPick:'Nejdřív vyberte sadu',skipHint:'Přeskočte ji tlačítkem „Ukázat otázku“ níže.',secH:'🎬 Kola',secHelp:'Hru můžete složit z několika kol v různých režimech. Přidejte kolo a za něj otázky, ukázky nebo generátor. Když kolo začne, všem se ukáže úvodní obrazovka a režim se přepne sám.',secPh:'Název kola, např. Uhodni písničku',secAdd:'Přidat kolo',nextStage:'🎬 Začít kolo: {s}',stageK:'Další kolo',stageN:'Kolo {n}',secEmpty:'(kolo bez otázek)',clipH:'🎵 Uhodni písničku nebo film',clipHelp:'Vložte odkaz na YouTube (nebo přímý odkaz na mp3/mp4) či vyberte vlastní soubor a nastavte začátek a délku ukázky. Ukázka hraje na obrazovce v sále a odpověď je skrytá do „Ukázat odpověď všem“: pak ukázka hraje znovu i s videem. Hodí se pro režimy Tlačítko a Písemně. V režimu Tlačítko se ukázka zastaví, jakmile někdo zmáčkne.',kSong:'Písnička',kFilm:'Film',kOther:'Jiné',qSong:'Uhodněte písničku',qFilm:'Uhodněte film',qOther:'Co je to za ukázku?',clipSrcPh:'Odkaz na YouTube nebo na mp3/mp4',clipFile:'Nebo vybrat soubor…',clipFileNote:'Soubor zůstává jen v tomto prohlížeči. Obrazovku pro sál otevřete ve stejném prohlížeči, nebo zvolte „Zvuk: tento pult“.',clipStart:'Začátek:',clipLen:'Délka:',clipVid:'Ukázat video hned',clipQPh:'Vlastní otázka (nepovinné)',clipAnsPh:'Odpověď, např. Queen — Bohemian Rhapsody',clipTry:'▶ Přehrát na zkoušku',clipAdd:'Přidat do seznamu',clipAdded:'Přidáno: otázka {n}',clipBad:'Odkazu nerozumím. Použijte odkaz na YouTube, přímý odkaz na mp3/mp4 nebo soubor.',clipNoAns:'Napište odpověď',clipWhere:'Zvuk:',onScreen:'Obrazovka v sále',onHost:'Tento pult',cPlay:'▶ Přehrát',cPause:'⏸ Pauza',cReplay:'↺ Od začátku',stScreen:'Obrazovka v sále: {s}',stHost:'Pult: {s}',stPlaying:'hraje',stPaused:'pauza',stDone:'ukázka skončila',stLoading:'načítání…',stReady:'připraveno',stWait:'čekáme na obrazovku v sále… (je otevřená?)',stBlocked:'prohlížeč nepovolil zvuk. Klikněte jednou na obrazovku v sále a pak Přehrát',stNofile:'tento prohlížeč soubor nemá. Otevřete obrazovku pro sál ve stejném prohlížeči jako pult, nebo zvolte „Zvuk: tento pult“',stYtEmbed:'vlastník nepovolil přehrávání videa na jiných webech. Vyberte jiné',stYtGone:'video nenalezeno',stMedia:'soubor nebo odkaz nejde otevřít',stYtapi:'YouTube se nenačetl',listen:'🎵 Poslouchejte ukázku!',watch:'🎬 Sledujte ukázku!',sound:'🔊 Zapnout zvuk',clipTag:'Ukázka · {d} s'}};
 for(const k in L2)Object.assign(L[k],L2[k]);
+Object.assign(L.ru,{bgmH:'🎵 Фоновая музыка',bgmHelp:'Музыка звучит на экране зала, её сочиняет сам браузер (никаких авторских прав). Пока открыт вопрос, она спокойнее, а во время отрывков «Угадай мелодию» почти не слышна.',bgmOn:'▶ Включить музыку',bgmOff:'⏸ Выключить музыку',bgmVol:'Громкость',mAuto:'Как тема',mShow:'Телешоу',mNeon:'Синтвейв',mSpace:'Космос',mSunset:'Лаунж',bgmTip:'Фоновая музыка'});
+Object.assign(L.uk,{bgmH:'🎵 Фонова музика',bgmHelp:'Музика звучить на екрані залу, її складає сам браузер (жодних авторських прав). Поки відкрите питання, вона спокійніша, а під час уривків «Вгадай мелодію» її майже не чути.',bgmOn:'▶ Увімкнути музику',bgmOff:'⏸ Вимкнути музику',bgmVol:'Гучність',mAuto:'Як тема',mShow:'Телешоу',mNeon:'Синтвейв',mSpace:'Космос',mSunset:'Лаунж',bgmTip:'Фонова музика'});
+Object.assign(L.en,{bgmH:'🎵 Background music',bgmHelp:'The music plays on the room screen and is composed by the browser itself (no copyright issues). It calms down while a question is open and almost fades out during song and film clips.',bgmOn:'▶ Turn music on',bgmOff:'⏸ Turn music off',bgmVol:'Volume',mAuto:'Match theme',mShow:'TV show',mNeon:'Synthwave',mSpace:'Space',mSunset:'Lounge',bgmTip:'Background music'});
+Object.assign(L.cs,{bgmH:'🎵 Hudba v pozadí',bgmHelp:'Hudba hraje na obrazovce v sále a skládá ji sám prohlížeč (žádná autorská práva). Když je otevřená otázka, zklidní se, a během ukázek „Uhodni písničku“ skoro není slyšet.',bgmOn:'▶ Zapnout hudbu',bgmOff:'⏸ Vypnout hudbu',bgmVol:'Hlasitost',mAuto:'Podle motivu',mShow:'Televizní show',mNeon:'Synthwave',mSpace:'Vesmír',mSunset:'Lounge',bgmTip:'Hudba v pozadí'});
 Object.assign(L.ru,{next:'Сбросить кнопки',restartQ:'⟲ С 1-го вопроса',restarted:'Начинаем с 1-го вопроса'});
 Object.assign(L.uk,{next:'Скинути кнопки',restartQ:'⟲ З 1-го питання',restarted:'Починаємо з 1-го питання'});
 Object.assign(L.en,{next:'Reset buttons',restartQ:'⟲ From question 1',restarted:'Starting from question 1'});
@@ -2444,7 +2499,8 @@ function handle(m){
  }
  else if(d.t==='qp'&&d.r===round&&mode==='q'&&typeof d.id==='string'){const name=clean(d.name)||t('noName');const n=x=>Number.isFinite(x)?Math.max(0,Math.round(x)):0;qres[d.id]={name,i:Math.min(n(d.i),quizN),correct:Math.min(n(d.correct),quizN),score:Math.min(n(d.score),1000*quizN)};ensureTeam(name)}
  else if(d.t==='qaward'&&d.r===round){qAwarded=true}
- else if(d.t==='theme'&&THEMES.includes(d.v)){applyTheme(d.v);ls.set('kv_theme',d.v)}
+ else if(d.t==='theme'&&THEMES.includes(d.v)){applyTheme(d.v);ls.set('kv_theme',d.v);bgmHook()}
+ else if(d.t==='bgm'){bgmSet(d)}
  else if(d.t==='join'){ if(!ensureTeam(d.name))return }
  else if(d.t==='scores'&&d.s&&typeof d.s==='object'){
   if(scoresLocked())return;
@@ -2541,6 +2597,99 @@ function confettiAt(el,n){const r=el.getBoundingClientRect();confetti(n||60,(r.l
 function tone(seq,type,vol){try{actx=actx||new AudioContext();let t0=actx.currentTime;for(const [f,d] of seq){const o=actx.createOscillator(),g=actx.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(vol||.12,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+d);t0+=d*.75}}catch(e){}}
 const sfx={win:()=>tone([[523,.14],[659,.14],[784,.14],[1047,.4]]),ok:()=>tone([[660,.12],[990,.28]]),bad:()=>tone([[220,.2],[165,.4]],'sawtooth',.07),pop:()=>tone([[880,.09]],'sine',.1)};
 const THEMES=['show','neon','space','sunset'];let theme='show';
+// ---------- фоновая музыка: сочиняется в браузере (Web Audio), без файлов и авторских прав ----------
+const BGM_ST=['auto','show','neon','space','sunset'];
+let bgmS={on:false,v:50,s:'auto'}, bgmHook=()=>{};
+function bgmSet(d){if(!d||typeof d!=='object')return;bgmS={on:!!d.on,v:Number.isFinite(d.v)?Math.max(0,Math.min(100,Math.round(d.v))):50,s:BGM_ST.includes(d.s)?d.s:'auto'};bgmHook()}
+const bgm=(()=>{
+ let ctx=null,bus,dg,vg,wet,noise=null,iv=0,nextT=0,step=0,on=false,vol=.5,sty='auto',mood='groove',duck=false,beatFn=null,offT=0,stCb=()=>{};
+ const F=m=>440*Math.pow(2,(m-69)/12);
+ const S={
+  show:{bpm:116,sw:0,ch:[[60,64,67,71],[57,60,64,67],[62,65,69,72],[55,59,62,65],[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]]},
+  neon:{bpm:100,sw:0,ch:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]]},
+  space:{bpm:72,sw:0,ch:[[62,66,69,73,76],[59,62,66,69,73],[55,59,62,66,69],[57,61,64,67,71]]},
+  sunset:{bpm:84,sw:.2,ch:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]]}
+ };
+ const style=()=>sty==='auto'?(S[theme]?theme:'show'):sty;
+ function init(){
+  if(ctx)return true;
+  try{actx=actx||new AudioContext()}catch(e){return false}
+  ctx=actx;ctx.addEventListener('statechange',()=>stCb());
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.connect(ctx.destination);
+  vg=ctx.createGain();vg.gain.value=0;vg.connect(comp);
+  dg=ctx.createGain();dg.gain.value=1;dg.connect(vg);
+  bus=ctx.createGain();bus.gain.value=.8;bus.connect(dg);
+  // простое эхо-реверб из затухающего шума
+  const len=ctx.sampleRate*2.4|0,ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+  const cv=ctx.createConvolver();cv.buffer=ir;wet=ctx.createGain();wet.gain.value=.9;wet.connect(cv);cv.connect(dg);
+  noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  return true;
+ }
+ // один звук: осциллятор → фильтр → огибающая
+ function tn(type,m,t,d,g,o){o=o||{};
+  const os=ctx.createOscillator(),ga=ctx.createGain();os.type=type;os.frequency.setValueAtTime(F(m),t);if(o.det)os.detune.setValueAtTime(o.det,t);
+  let n=os;if(o.cut){const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(o.cut,t);if(o.cut2)f.frequency.exponentialRampToValueAtTime(o.cut2,t+d);f.Q.value=o.q||.8;os.connect(f);n=f}
+  n.connect(ga);
+  if(o.pad){const a=Math.min(o.att||.3,d/2);ga.gain.setValueAtTime(0,t);ga.gain.linearRampToValueAtTime(g,t+a);ga.gain.setValueAtTime(g,t+d*.75);ga.gain.linearRampToValueAtTime(0,t+d)}
+  else{ga.gain.setValueAtTime(0,t);ga.gain.linearRampToValueAtTime(g,t+(o.att||.004));ga.gain.exponentialRampToValueAtTime(.0001,t+d)}
+  ga.connect(bus);if(o.wet){const w=ctx.createGain();w.gain.value=o.wet;ga.connect(w);w.connect(wet)}
+  os.start(t);os.stop(t+d+.05);
+ }
+ function kick(t,g){const os=ctx.createOscillator(),ga=ctx.createGain();os.frequency.setValueAtTime(140,t);os.frequency.exponentialRampToValueAtTime(42,t+.12);ga.gain.setValueAtTime(g,t);ga.gain.exponentialRampToValueAtTime(.0001,t+.38);os.connect(ga);ga.connect(bus);os.start(t);os.stop(t+.4)}
+ function nz(t,g,d,ft,fr,w){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),ga=ctx.createGain();s.buffer=noise;f.type=ft;f.frequency.value=fr;f.Q.value=.7;ga.gain.setValueAtTime(g,t);ga.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(ga);ga.connect(bus);if(w){const x=ctx.createGain();x.gain.value=w;ga.connect(x);x.connect(wet)}s.start(t,Math.random()*.5);s.stop(t+d+.02)}
+ const snare=(t,g,w)=>{nz(t,g,.18,'bandpass',1900,w);tn('triangle',53,t,.08,g*.5)};
+ const hat=(t,g,open)=>nz(t,g,open?.22:.045,'highpass',7500);
+ // ноты по шагам (16 шагов на такт)
+ const P={
+  show(s,b,t,sd,c,th){const r=c[0]-24;
+   if(th){ // «думаем»: тикающие хэты, тихий пульс, арпеджио
+    hat(t,s%4===0?.07:.035);if(s===0)kick(t,.35);if(s%4===0)tn('triangle',r+12,t,sd*3,.12,{cut:900});
+    tn('triangle',c[(s+b)%c.length]+12,t,sd*.9,.035,{cut:2400,wet:.25});if(s===0)c.forEach(m=>tn('triangle',m,t,sd*16,.025,{pad:1,att:.6,cut:1400,wet:.3}));return}
+   if(s===0||s===8||s===10)kick(t,.8);if(s===4||s===12)snare(t,.32,.15);if(s%2===0)hat(t,.08,s===14);else if(s===7||s===15)hat(t,.04);
+   if([0,3,6,8,11,14].includes(s))tn('triangle',r+([3,11].includes(s)?12:0),t,sd*1.6,.3,{cut:700});
+   if(s===2||s===6&&b%2||s===14)c.forEach((m,i)=>tn('square',m+12,t,sd*.9,.035,{cut:2600,cut2:900,wet:.15,det:i*4}));
+   if(s===0)c.forEach(m=>tn('triangle',m,t,sd*16,.03,{pad:1,att:.2,cut:1600,wet:.25}));
+   if(b%4===3&&s>=12)tn('square',c[s%c.length]+24,t,sd*.8,.03,{cut:3000,wet:.3})},
+  neon(s,b,t,sd,c,th){const r=c[0]-24;
+   if(!th){if(s%4===0)kick(t,.75);if(s===4||s===12)snare(t,.3,.45);if(s%4===2)hat(t,.07)}else if(s%4===2)hat(t,.04);
+   if(s%2===0)tn('sawtooth',r+(s%4?12:0),t,sd*1.8,.13,{cut:th?500:900,cut2:250,q:4});
+   const ar=[0,1,2,1,2,0,2,1];tn('sawtooth',c[ar[s%8]%c.length]+12+(s>=8&&b%2?12:0),t,sd*.9,th?.025:.035,{cut:1800,cut2:600,wet:.4});
+   if(s===0)c.forEach((m,i)=>{tn('sawtooth',m,t,sd*16,.022,{pad:1,att:.8,cut:1100,det:-7,wet:.4});tn('sawtooth',m,t,sd*16,.022,{pad:1,att:.8,cut:1100,det:7})})},
+  space(s,b,t,sd,c,th){
+   if(s===0){tn('sine',c[0]-24,t,sd*16,.2,{pad:1,att:1.5});c.forEach(m=>tn('triangle',m,t,sd*16,.03,{pad:1,att:2,cut:1200,wet:.7}))}
+   if(s%2===0&&Math.random()<(th?.18:.32))tn('sine',c[(Math.random()*c.length)|0]+24,t,1.6,.06,{wet:.9});
+   if(!th){if(s===0||s===10)kick(t,.4);if(s%4===2)hat(t,.03)}},
+  sunset(s,b,t,sd,c,th){const r=c[0]-24;
+   if(!th){if(s===0||s===7||s===10)kick(t,.6);if(s===4||s===12)snare(t,.18,.2)}
+   if(s%2===0)hat(t,th?.03:.05);
+   if(!th&&(s===0||s===10))tn('triangle',r+(s===10?7:0),t,sd*5,.28,{cut:500});
+   if(s===0||(!th&&(s===6||s===11)))c.forEach((m,i)=>{tn('sine',m,t,s?sd*3:sd*8,.05,{wet:.35,det:i%2?6:-6});tn('triangle',m+12,t,sd*2,.012,{cut:2000})});
+   if(th&&s%4===0)tn('triangle',r+12,t,sd*3,.1,{cut:600})}
+ };
+ function tick(){
+  if(!ctx||!on)return;const st=S[style()],sd=60/st.bpm/4,ahead=document.hidden?1.5:.2;
+  if(nextT<ctx.currentTime-.05)nextT=ctx.currentTime+.05;
+  while(nextT<ctx.currentTime+ahead){const s=step%16,b=(step/16)|0,t=nextT+(s%2?st.sw*sd:0),c=st.ch[b%st.ch.length];
+   try{P[style()](s,b,t,sd,c,mood==='think')}catch(e){}
+   if(s%4===0&&beatFn&&!document.hidden){const ms=(t-ctx.currentTime)*1000;setTimeout(()=>{if(on)beatFn(s===0)},Math.max(0,ms))}
+   nextT+=sd;step++}
+ }
+ const level=()=>duck?.1:(mood==='think'?.65:1);
+ function apply(){if(!ctx)return;const n=ctx.currentTime;dg.gain.setTargetAtTime(level(),n,.25);vg.gain.setTargetAtTime(on?vol*vol*.9:0,n,on?.5:.2)}
+ return{
+  set(o){const was=on;if('v' in o)vol=Math.max(0,Math.min(1,o.v/100));if('s' in o)sty=o.s;if('on' in o)on=!!o.on;
+   if(on){if(!init())return;clearTimeout(offT);if(!was||!iv){step=0;nextT=ctx.currentTime+.1;clearInterval(iv);iv=setInterval(tick,40)}if(ctx.state!=='running')ctx.resume().catch(()=>{})}
+   else if(was){clearTimeout(offT);offT=setTimeout(()=>{if(!on){clearInterval(iv);iv=0}},800)}
+   apply()},
+  mood(m){if(m!==mood){mood=m;apply()}},
+  duck(d){d=!!d;if(d!==duck){duck=d;apply()}},
+  unlock(){if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})},
+  blocked(){return on&&(!ctx||ctx.state!=='running')},
+  onBeat(fn){beatFn=fn},onState(fn){stCb=fn},
+  get on(){return on}
+ };
+})();
 function applyTheme(v){theme=THEMES.includes(v)?v:'show';document.body.dataset.theme=theme;for(const b of $('themes').children)b.setAttribute('aria-pressed',String(b.dataset.v===theme))}
 
 // ---------- экраны ----------
@@ -2554,6 +2703,13 @@ function startHost(code){
  for(const b of $('hTabs').children){b.setAttribute('role','tab');b.onclick=()=>setTab(b.dataset.t)}
  setTab(['game','qs','link'].includes(ls.get('kv_tab'))?ls.get('kv_tab'):'game');
  for(const b of $('themes').children)b.onclick=()=>{applyTheme(b.dataset.v);ls.set('kv_theme',b.dataset.v);send(code,{t:'theme',v:b.dataset.v})};
+ // фоновая музыка: ведущий управляет, звучит на экране зала
+ const bgmUI=()=>{$('bgmOn').textContent=t(bgmS.on?'bgmOff':'bgmOn');$('bgmOn').classList.toggle('alt',bgmS.on);$('bgmVol').value=bgmS.v;for(const b of $('bgmSt').children)b.setAttribute('aria-pressed',String(b.dataset.v===bgmS.s))};
+ const bgmSend=o=>{bgmS={...bgmS,...o};bgmUI();send(code,{t:'bgm',...bgmS})};
+ bgmHook=bgmUI; bgmUI();
+ $('bgmOn').onclick=()=>bgmSend({on:!bgmS.on});
+ $('bgmVol').onchange=()=>bgmSend({v:+$('bgmVol').value});
+ for(const b of $('bgmSt').children)b.onclick=()=>bgmSend({s:b.dataset.v,on:true});
  const link=base()+'#'+code;
  $('hCode').textContent=code;$('hLink').textContent=link;
  try{new QRCode($('qr'),{text:link,width:360,height:360,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qr').classList.add('hidden')}
@@ -3056,7 +3212,8 @@ function startScreen(code){
   const top=$('sScore').firstElementChild; if(top&&sorted()[0]&&sorted()[0].p>0)top.classList.add('lead');
   syncClip(sClip,scSt,'screen');
   const ua=navigator.userActivation, needTap=sClip.state==='blocked'||(!!curM&&curM.on==='screen'&&sClip.state!=='playing'&&ua&&!ua.hasBeenActive);
-  $('sSound').classList.toggle('hidden',!needTap);
+  bgm.mood((curQ||qz)&&!curAns?'think':'groove'); bgm.duck(!!curM&&!qz);
+  $('sSound').classList.toggle('hidden',!(needTap||bgm.blocked()));
  };
  const scSt={round:-1,j:''}; let lastSent=''; const sPic=makePic($('sPic'),false);
  const sClip=makeClip($('sMedia'),s=>{
@@ -3064,7 +3221,19 @@ function startScreen(code){
   onChange();
  });
  mcHook=a=>{if(curM&&curM.on==='screen'){lastSent='';sClip[a]()}};
- $('sSound').onclick=e=>{e.stopPropagation();beep();if(sClip.m)sClip.play();$('sSound').classList.add('hidden')};
+ $('sSound').onclick=e=>{e.stopPropagation();bgm.unlock();if(!bgm.on)beep();if(sClip.m)sClip.play();$('sSound').classList.add('hidden')};
+ // музыка и «живой» фон
+ const bgmApply=()=>{bgm.set({on:bgmS.on,v:bgmS.v,s:bgmS.s});$('sBgmB').setAttribute('aria-pressed',String(bgmS.on));$('sBgmV').value=bgmS.v;$('sBgmB').title=t('bgmTip');onChange()};
+ bgmHook=bgmApply; bgm.onState(()=>onChange());
+ $('sBgmB').onclick=e=>{e.stopPropagation();bgmS={...bgmS,on:!bgmS.on};bgmApply()};
+ $('sBgmV').oninput=()=>{bgmS={...bgmS,v:+$('sBgmV').value};bgmApply()};
+ for(const ev of['pointerdown','keydown'])document.addEventListener(ev,()=>{if(bgm.blocked()){bgm.unlock();setTimeout(onChange,200)}});
+ $('sBgm').addEventListener('dblclick',e=>e.stopPropagation());
+ { const st=document.querySelector('#bgfx .stage'),SY=['?','?','?','!','★','?','♪','?','!','♫','?','★','?','?'];
+   SY.forEach((ch,i)=>{const e=document.createElement('span');e.className='sym';e.textContent=ch;e.style.cssText=`left:${4+i*92/SY.length+Math.random()*4}%;--z:${40+Math.random()*90|0}px;--d:${18+Math.random()*16}s;--dl:${-Math.random()*30}s;--x:${(Math.random()*16-8).toFixed(1)}vw;--sc:var(--c${1+i%4})`;st.append(e)});
+   const glow=st.querySelector('.glow'),bl=st.querySelectorAll('.bulbs');
+   bgm.onBeat(down=>{if(RM)return;glow.animate([{opacity:down?.85:.6,transform:'scale(1.12)'},{opacity:.35,transform:'scale(1)'}],{duration:down?650:420,easing:'ease-out'});if(down)for(const x of bl)x.animate([{filter:'brightness(1.8)'},{filter:'brightness(1)'}],{duration:400,easing:'ease-out'})}) }
+ bgmApply();
  onPoints=d=>{toast(d);if(d.some(x=>x.d>0)){confetti(200,.5,.25,1.2);sfx.win()}else beep()};
  tickF=()=>{drawTimer($('sT'));sClip.tick();sPic.tick()};
  const fs=$('fsBtn'); fs.title=t('fsHint');
