@@ -2190,6 +2190,32 @@ const ORD=[
   [['Как зовут пилота Евы-01 в «Евангелионе»?','Як звати пілота Єви-01 в «Євангеліоні»?','Who pilots Eva-01 in Evangelion?','Kdo pilotuje Evu-01 v Evangelionu?'],G('Синдзи Икари','Сінджі Ікарі','Shinji Ikari','Šindži Ikari'),'achar'],
   [['Как зовут героя «Блича»?','Як звати героя «Бліча»?','Who is the hero of Bleach?','Jak se jmenuje hrdina Bleache?'],G('Ичиго Куросаки','Ічіґо Куросакі','Ichigo Kurosaki','Ičigo Kurosaki'),'achar']]);
 }
+// ---------- смайлики 2026-12-10 (вечер) ----------
+{
+ const B=window.QBANK=window.QBANK||{};
+ if(B.emsong)B.emsong.q.push(...[
+  ['🤗🤗','Океан Ельзи — Обійми'],['👩‍👦💐🎶','Kalush Orchestra — Stefania'],['💃🐺🔥','Руслана — Дикі танці'],['🌿🔊','Go_A — Шум'],['🌺🌳🔴','Ой у лузі червона калина'],['🐦🎄🔔','Щедрик (Микола Леонтович)'],
+  ['☀️🔜','The Beatles — Here Comes the Sun'],['🌍🤝🎤','USA for Africa — We Are the World'],['🤪🚂','Ozzy Osbourne — Crazy Train'],['👨‍🚀🚀🌍','David Bowie — Space Oddity'],['📞🫵','Blondie — Call Me'],
+  ['🌍🌧️','Toto — Africa'],['1️⃣➕⏰','Daft Punk — One More Time'],['💰💰💰','ABBA — Money, Money, Money'],['🛏️🌹','Bon Jovi — Bed of Roses'],['⏰➕⏰','Cyndi Lauper — Time After Time'],
+  ['🌑☀️❤️','Bonnie Tyler — Total Eclipse of the Heart'],['📻📻','Queen — Radio Ga Ga'],['🍓🌾♾️','The Beatles — Strawberry Fields Forever'],['🤍👰','Billy Idol — White Wedding'],['💋🌹','Seal — Kiss from a Rose'],
+  ['🚫🎁⬆️','Rick Astley — Never Gonna Give You Up'],['🏙️💤🚫','Frank Sinatra — New York, New York'],['🧑‍🎤🧑‍🎤⏳','Queen — Don’t Stop Me Now']]
+  .map(([e,a])=>['Угадай песню по смайликам: '+e,a,'Вгадай пісню за смайликами: '+e,a,'Guess the song from emoji: '+e,a,'Uhodni písničku podle emoji: '+e,a,'emsong']));
+ const M=(qs,ty)=>([e,r,u,en,c])=>[qs[0]+e,r,qs[1]+e,u,qs[2]+e,en,qs[3]+e,c,ty];
+ B.emtv={name:{ru:'Сериалы по смайликам',uk:'Серіали за смайликами',en:'TV series by emoji',cs:'Seriály podle emoji'},q:[
+  ['🐉👑🗡️❄️','Игра престолов','Гра престолів','Game of Thrones','Hra o trůny'],['⚗️💎🧪👨‍🏫','Во все тяжкие','Пуститися берега','Breaking Bad','Perníkový táta'],
+  ['☕🛋️👫👫👫','Друзья','Друзі','Friends','Přátelé'],['🦑🟢🔺⭕','Игра в кальмара','Гра в кальмара','Squid Game','Hra na oliheň'],
+  ['🚲🔦👾🧇','Очень странные дела','Дивні дива','Stranger Things','Stranger Things'],['🖤✋🎻🏫','Уэнсдэй','Венздей','Wednesday','Wednesday'],
+  ['🎭🔴💰🏦','Бумажный дом','Паперовий будинок','Money Heist','Papírový dům'],['🔍🎻🏠','Шерлок','Шерлок','Sherlock','Sherlock'],
+  ['🟡👨‍👩‍👧‍👦🍩','Симпсоны','Сімпсони','The Simpsons','Simpsonovi'],['🧽⭐🍍','Губка Боб','Губка Боб','SpongeBob SquarePants','SpongeBob v kalhotách'],
+  ['👴🔬👦🛸','Рик и Морти','Рік і Морті','Rick and Morty','Rick a Morty'],['👑🇬🇧👸','Корона','Корона','The Crown','Koruna'],
+  ['🧟🧟‍♀️🔫','Ходячие мертвецы','Ходячі мерці','The Walking Dead','Živí mrtví'],['🐺⚔️🪙','Ведьмак','Відьмак','The Witcher','Zaklínač'],
+  ['🧢🔪🥃','Острые козырьки','Гострі картузи','Peaky Blinders','Peaky Blinders'],['🏝️✈️💥🔢','Остаться в живых','Загублені','Lost','Ztraceni'],
+  ['📎🏢😐','Офис','Офіс','The Office','Kancelář'],['🔬🤓🤓🚪','Теория большого взрыва','Теорія великого вибуху','The Big Bang Theory','Teorie velkého třesku'],
+  ['👨‍⚕️💊🦯','Доктор Хаус','Доктор Хаус','House','Dr. House'],['⏰🌀📦','Доктор Кто','Доктор Хто','Doctor Who','Doctor Who'],
+  ['👶🟢🚀🪖','Мандалорец','Мандалорець','The Mandalorian','Mandalorian'],['🍄🧟‍♂️🎒👧','Одни из нас','Одні з нас','The Last of Us','The Last of Us'],
+  ['🪓🛶🛡️','Викинги','Вікінги','Vikings','Vikingové'],['⛓️🏃‍♂️🗺️💪','Побег','Втеча','Prison Break','Útěk z vězení']]
+  .map(M(['Угадай сериал по смайликам: ','Вгадай серіал за смайликами: ','Guess the TV series from emoji: ','Uhodni seriál podle emoji: '],'emtv'))};
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
