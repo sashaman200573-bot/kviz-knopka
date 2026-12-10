@@ -1768,6 +1768,81 @@ const ORD=[
   ['🦍🛢️👨','Donkey Kong'],['🐸🚗🛣️','Frogger'],['👾🚀','Space Invaders'],['🧟🔫🏚️','Resident Evil'],['🎯🔫💣','Counter-Strike'],['🏎️🍌🐢','Mario Kart'],['🪖🔫🎖️','Call of Duty']]
   .map(([e,a])=>['Угадай игру по смайликам: '+e,a,'Вгадай гру за смайликами: '+e,a,'Guess the game from emoji: '+e,a,'Uhodni hru podle emoji: '+e,a,'emgame'])};
 }
+// ---------- новые темы 2026-12-10 (3) ----------
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const T=(ru,uk,en,cs,rows)=>({name:{ru,uk,en,cs},q:rows.map(x=>R(x[0],x[1],x[2]))});
+ const X=window.QEXTRA=window.QEXTRA||{},add=(t,a)=>{X[t]=(X[t]||[]).concat(a)};
+ add('bone',[['Ребро','Ребро','Rib','Žebro'],['Позвонок','Хребець','Vertebra','Obratel']]);
+ add('muscle',[['Бицепс','Біцепс','Biceps','Biceps'],['Квадрицепс','Квадрицепс','Quadriceps','Čtyřhlavý sval'],['Дельтовидная мышца','Дельтоподібний м’яз','Deltoid','Deltový sval']]);
+ add('eyepart',[['Сетчатка','Сітківка','Retina','Sítnice'],['Роговица','Рогівка','Cornea','Rohovka']]);
+ add('bloodtype',[['A(II) положительная','A(II) позитивна','A positive','A pozitivní'],['B(III) отрицательная','B(III) негативна','B negative','B negativní']]);
+ add('disease',[['Рахит','Рахіт','Rickets','Křivice'],['Анемия','Анемія','Anaemia','Chudokrevnost'],['Бери-бери','Бері-бері','Beriberi','Beri-beri']]);
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ B.inv=T('Изобретения и открытия','Винаходи і відкриття','Inventions & discoveries','Vynálezy a objevy',[
+  [['Кто запатентовал телефон в 1876 году?','Хто запатентував телефон 1876 року?','Who patented the telephone in 1876?','Kdo si v roce 1876 patentoval telefon?'],G('Александр Белл','Александр Белл','Alexander Graham Bell','Alexander Graham Bell'),'person'],
+  [['Кто сделал лампу накаливания массовой?','Хто зробив лампу розжарювання масовою?','Who made the light bulb a commercial success?','Kdo uvedl žárovku do masové výroby?'],G('Томас Эдисон','Томас Едісон','Thomas Edison','Thomas Edison'),'person'],
+  [['Кто изобрёл книгопечатание в Европе?','Хто винайшов книгодрукування в Європі?','Who invented the printing press in Europe?','Kdo vynalezl knihtisk v Evropě?'],G('Иоганн Гутенберг','Йоганн Гутенберг','Johannes Gutenberg','Johannes Gutenberg'),'person'],
+  [['Кто открыл пенициллин?','Хто відкрив пеніцилін?','Who discovered penicillin?','Kdo objevil penicilin?'],G('Александр Флеминг','Александер Флемінг','Alexander Fleming','Alexander Fleming'),'person'],
+  [['Кто создал Всемирную паутину (WWW)?','Хто створив Всесвітню павутину (WWW)?','Who invented the World Wide Web?','Kdo vynalezl World Wide Web?'],G('Тим Бернерс-Ли','Тім Бернерс-Лі','Tim Berners-Lee','Tim Berners-Lee'),'person'],
+  [['Кто изобрёл динамит?','Хто винайшов динаміт?','Who invented dynamite?','Kdo vynalezl dynamit?'],G('Альфред Нобель','Альфред Нобель','Alfred Nobel','Alfred Nobel'),'person'],
+  [['Кто совершил первый управляемый полёт на самолёте в 1903 году?','Хто здійснив перший керований політ на літаку 1903 року?','Who made the first powered aeroplane flight in 1903?','Kdo v roce 1903 uskutečnil první řízený motorový let?'],G('Братья Райт','Брати Райт','The Wright brothers','Bratři Wrightové'),'person'],
+  [['Кто создал периодическую таблицу элементов?','Хто створив періодичну таблицю елементів?','Who created the periodic table?','Kdo sestavil periodickou tabulku prvků?'],G('Дмитрий Менделеев','Дмитро Менделєєв','Dmitri Mendeleev','Dmitrij Mendělejev'),'person'],
+  [['Кто усовершенствовал паровую машину в XVIII веке?','Хто вдосконалив парову машину у XVIII столітті?','Who improved the steam engine in the 18th century?','Kdo zdokonalil parní stroj v 18. století?'],G('Джеймс Уатт','Джеймс Ватт','James Watt','James Watt'),'person'],
+  [['Кто создал первую вакцину — от оспы?','Хто створив першу вакцину — від віспи?','Who created the first vaccine, against smallpox?','Kdo vytvořil první vakcínu proti neštovicím?'],G('Эдвард Дженнер','Едвард Дженнер','Edward Jenner','Edward Jenner'),'person'],
+  [['В честь какого учёного назван процесс пастеризации?','На честь якого вченого назвали пастеризацію?','Which scientist is pasteurisation named after?','Po kterém vědci je pojmenována pasterizace?'],G('Луи Пастер','Луї Пастер','Louis Pasteur','Louis Pasteur'),'person'],
+  [['Кто сформулировал три закона движения?','Хто сформулював три закони руху?','Who formulated the three laws of motion?','Kdo formuloval tři pohybové zákony?'],G('Исаак Ньютон','Ісаак Ньютон','Isaac Newton','Isaac Newton'),'person'],
+  [['Кто создал вакцину от полиомиелита (1955)?','Хто створив вакцину від поліомієліту (1955)?','Who developed the polio vaccine (1955)?','Kdo vyvinul vakcínu proti dětské obrně (1955)?'],G('Джонас Солк','Джонас Солк','Jonas Salk','Jonas Salk'),'person'],
+  [['Кто открыл спутники Юпитера в телескоп в 1610 году?','Хто відкрив супутники Юпітера в телескоп 1610 року?','Who discovered Jupiter’s moons with a telescope in 1610?','Kdo v roce 1610 objevil dalekohledem Jupiterovy měsíce?'],G('Галилео Галилей','Галілео Галілей','Galileo Galilei','Galileo Galilei'),'person'],
+  [['Кто предложил гелиоцентрическую систему мира?','Хто запропонував геліоцентричну систему світу?','Who proposed the heliocentric model of the universe?','Kdo navrhl heliocentrický model světa?'],G('Николай Коперник','Микола Копернік','Nicolaus Copernicus','Mikuláš Koperník'),'person'],
+  [['Кто открыл двойную спираль ДНК вместе с Криком?','Хто відкрив подвійну спіраль ДНК разом із Кріком?','Who discovered the DNA double helix with Crick?','Kdo objevil dvoušroubovici DNA spolu s Crickem?'],G('Джеймс Уотсон','Джеймс Вотсон','James Watson','James Watson'),'person'],
+  [['Кто изобрёл громоотвод?','Хто винайшов громовідвід?','Who invented the lightning rod?','Kdo vynalezl hromosvod?'],G('Бенджамин Франклин','Бенджамін Франклін','Benjamin Franklin','Benjamin Franklin'),'person'],
+  [['Какой привычный предмет изобрели в чешском городе Дачице в 1843 году?','Який звичний предмет винайшли в чеському місті Дачіце 1843 року?','Which everyday item was invented in the Czech town of Dačice in 1843?','Jaká běžná věc byla vynalezena v Dačicích roku 1843?'],G('Сахар-рафинад (кубики)','Цукор-рафінад (кубики)','The sugar cube','Kostka cukru'),'item'],
+  [['Какой чешский изобретатель запатентовал гребной винт для кораблей?','Який чеський винахідник запатентував гребний гвинт для кораблів?','Which Czech-born inventor patented the ship’s propeller?','Který vynálezce z Čech si patentoval lodní šroub?'],G('Йозеф Рессель','Йозеф Рессель','Josef Ressel','Josef Ressel'),'person'],
+  [['Какой уроженец Киева создал первый серийный вертолёт?','Який уродженець Києва створив перший серійний гелікоптер?','Which Kyiv-born engineer built the first mass-produced helicopter?','Který rodák z Kyjeva sestrojil první sériový vrtulník?'],G('Игорь Сикорский','Ігор Сікорський','Igor Sikorsky','Igor Sikorskij'),'person'],
+  [['Какой уроженец Житомира был главным конструктором первых космических ракет?','Який уродженець Житомира був головним конструктором перших космічних ракет?','Which Zhytomyr-born engineer was chief designer of the first space rockets?','Který rodák ze Žytomyru byl hlavním konstruktérem prvních kosmických raket?'],G('Сергей Королёв','Сергій Корольов','Serhiy Korolyov','Sergej Koroljov'),'person'],
+  [['В какой стране изобрели бумагу?','У якій країні винайшли папір?','In which country was paper invented?','Ve které zemi byl vynalezen papír?'],G('Китай','Китай','China','Čína'),'country'],
+  [['Кто отправил первое электронное письмо (1971)?','Хто надіслав перший електронний лист (1971)?','Who sent the first email (1971)?','Kdo poslal první e-mail (1971)?'],G('Рэй Томлинсон','Рей Томлінсон','Ray Tomlinson','Ray Tomlinson'),'person'],
+  [['Чьё имя носят первые джинсы с заклёпками?','Чиє ім’я носять перші джинси із заклепками?','Whose name is on the first riveted jeans?','Čí jméno nesou první nýtované džíny?'],G('Леви Страусс','Леві Страусс','Levi Strauss','Levi Strauss'),'person'],
+  [['Кто придумал рельефный шрифт для слепых?','Хто придумав рельєфний шрифт для незрячих?','Who invented the raised writing system for blind people?','Kdo vymyslel slepecké písmo?'],G('Луи Брайль','Луї Брайль','Louis Braille','Louis Braille'),'person'],
+  [['Кто придумал азбуку из точек и тире для телеграфа?','Хто придумав абетку з крапок і тире для телеграфу?','Who created the dot-and-dash telegraph code?','Kdo vymyslel telegrafní abecedu z teček a čárek?'],G('Сэмюэл Морзе','Семюел Морзе','Samuel Morse','Samuel Morse'),'person'],
+  [['Кто изобрёл знаменитый кубик-головоломку в 1974 году?','Хто винайшов знаменитий кубик-головоломку 1974 року?','Who invented the famous puzzle cube in 1974?','Kdo vynalezl slavnou hlavolamovou kostku v roce 1974?'],G('Эрнё Рубик','Ерне Рубік','Ernő Rubik','Ernő Rubik'),'person'],
+  [['Какой учёный получил Нобелевские премии и по физике, и по химии?','Яка вчена отримала Нобелівські премії і з фізики, і з хімії?','Which scientist won Nobel Prizes in both physics and chemistry?','Která vědkyně získala Nobelovu cenu za fyziku i za chemii?'],G('Мария Склодовская-Кюри','Марія Склодовська-Кюрі','Marie Curie','Marie Curie-Skłodowská'),'person'],
+  [['В каком году братья Райт впервые полетели?','У якому році брати Райт уперше полетіли?','In what year did the Wright brothers first fly?','Ve kterém roce poprvé vzlétli bratři Wrightové?'],'1903','num']]);
+ B.body=T('Человек и тело','Людина і тіло','The human body','Lidské tělo',[
+  [['Самый большой орган человека?','Найбільший орган людини?','The largest organ of the human body?','Největší orgán lidského těla?'],G('Кожа','Шкіра','Skin','Kůže'),'organ'],
+  [['Самый большой внутренний орган?','Найбільший внутрішній орган?','The largest internal organ?','Největší vnitřní orgán?'],G('Печень','Печінка','Liver','Játra'),'organ'],
+  [['Какой орган вырабатывает инсулин?','Який орган виробляє інсулін?','Which organ produces insulin?','Který orgán vytváří inzulin?'],G('Поджелудочная железа','Підшлункова залоза','Pancreas','Slinivka břišní'),'organ'],
+  [['Какие органы фильтруют кровь и образуют мочу?','Які органи фільтрують кров і утворюють сечу?','Which organs filter blood and make urine?','Které orgány filtrují krev a tvoří moč?'],G('Почки','Нирки','Kidneys','Ledviny'),'organ'],
+  [['В каком органе находится гиппокамп?','У якому органі розташований гіпокамп?','Which organ contains the hippocampus?','Ve kterém orgánu je hipokampus?'],G('Мозг','Мозок','Brain','Mozek'),'organ'],
+  [['Самая длинная кость человека?','Найдовша кістка людини?','The longest bone in the human body?','Nejdelší kost lidského těla?'],G('Бедренная кость','Стегнова кістка','Femur','Stehenní kost'),'bone'],
+  [['Самая маленькая кость человека?','Найменша кістка людини?','The smallest bone in the human body?','Nejmenší kost lidského těla?'],G('Стремечко','Стремінце','Stapes','Třmínek'),'bone'],
+  [['В какой части тела находится самая маленькая кость?','У якій частині тіла розташована найменша кістка?','Where in the body is the smallest bone?','Kde v těle je nejmenší kost?'],G('В ухе','У вусі','In the ear','V uchu'),'bodypart'],
+  [['Как по-научному называется коленная чашечка?','Як по-науковому називається колінна чашечка?','What is the scientific name for the kneecap?','Jak se odborně nazývá čéška?'],G('Надколенник (патела)','Наколінок (патела)','Patella','Patella'),'bone'],
+  [['Как по-научному называется ключица?','Як по-науковому називається ключиця?','What is the scientific name for the collarbone?','Jak se odborně nazývá klíční kost?'],G('Клавикула','Клавікула','Clavicle','Klavikula'),'bone'],
+  [['Какая кость защищает мозг?','Яка кістка захищає мозок?','Which bone protects the brain?','Která kost chrání mozek?'],G('Череп','Череп','Skull','Lebka'),'bone'],
+  [['Самая большая мышца тела?','Найбільший м’яз тіла?','The largest muscle in the body?','Největší sval těla?'],G('Большая ягодичная','Великий сідничний','Gluteus maximus','Velký hýžďový sval'),'muscle'],
+  [['Сколько камер в сердце человека?','Скільки камер у серці людини?','How many chambers does the human heart have?','Kolik oddílů má lidské srdce?'],'4','num'],
+  [['Сколько молочных зубов у ребёнка?','Скільки молочних зубів у дитини?','How many baby teeth does a child have?','Kolik mléčných zubů má dítě?'],'20','num'],
+  [['Сколько примерно литров крови у взрослого?','Скільки приблизно літрів крові в дорослого?','About how many litres of blood does an adult have?','Kolik litrů krve má zhruba dospělý?'],'5','num'],
+  [['Какие клетки крови борются с инфекцией?','Які клітини крові борються з інфекцією?','Which blood cells fight infection?','Které krvinky bojují s infekcí?'],G('Лейкоциты','Лейкоцити','White blood cells','Bílé krvinky'),'bloodcell'],
+  [['Какие клетки крови переносят кислород?','Які клітини крові переносять кисень?','Which blood cells carry oxygen?','Které krvinky přenášejí kyslík?'],G('Эритроциты','Еритроцити','Red blood cells','Červené krvinky'),'bloodcell'],
+  [['Какой белок переносит кислород в эритроцитах?','Який білок переносить кисень в еритроцитах?','Which protein carries oxygen in red blood cells?','Která bílkovina přenáší kyslík v červených krvinkách?'],G('Гемоглобин','Гемоглобін','Haemoglobin','Hemoglobin'),'mol'],
+  [['Как называется цветная часть глаза?','Як називається кольорова частина ока?','What is the coloured part of the eye called?','Jak se jmenuje barevná část oka?'],G('Радужка','Райдужка','Iris','Duhovka'),'eyepart'],
+  [['Как называется чёрное отверстие в центре глаза?','Як називається чорний отвір у центрі ока?','What is the black opening in the centre of the eye called?','Jak se jmenuje černý otvor uprostřed oka?'],G('Зрачок','Зіниця','Pupil','Zornice'),'eyepart'],
+  [['Какая группа крови — универсальный донор?','Яка група крові — універсальний донор?','Which blood type is the universal donor?','Která krevní skupina je univerzální dárce?'],G('0(I) отрицательная','0(I) негативна','O negative','0 negativní'),'bloodtype'],
+  [['Какая группа крови — универсальный реципиент?','Яка група крові — універсальний реципієнт?','Which blood type is the universal recipient?','Která krevní skupina je univerzální příjemce?'],G('AB(IV) положительная','AB(IV) позитивна','AB positive','AB pozitivní'),'bloodtype'],
+  [['Какой витамин вырабатывается в коже на солнце?','Який вітамін виробляється в шкірі на сонці?','Which vitamin does skin make in sunlight?','Který vitamin se tvoří v kůži na slunci?'],G('Витамин D','Вітамін D','Vitamin D','Vitamin D'),'vitamin'],
+  [['Какая болезнь возникает от нехватки витамина C?','Яка хвороба виникає від нестачі вітаміну C?','Which disease is caused by lack of vitamin C?','Která nemoc vzniká z nedostatku vitaminu C?'],G('Цинга','Цинга','Scurvy','Kurděje'),'disease'],
+  [['Как называется пятый вкус, кроме сладкого, солёного, кислого и горького?','Як називається п’ятий смак, крім солодкого, солоного, кислого і гіркого?','What is the fifth taste besides sweet, salty, sour and bitter?','Jak se jmenuje pátá chuť vedle sladké, slané, kyselé a hořké?'],G('Умами','Умамі','Umami','Umami'),'term'],
+  [['Из какого белка состоят ногти и волосы?','З якого білка складаються нігті й волосся?','What protein are nails and hair made of?','Z jaké bílkoviny jsou nehty a vlasy?'],G('Кератин','Кератин','Keratin','Keratin'),'material'],
+  [['Нормальная температура тела человека, °C?','Нормальна температура тіла людини, °C?','Normal human body temperature, °C?','Normální teplota lidského těla ve °C?'],'36.6','num'],
+  [['Сколько чувств у человека по классической схеме?','Скільки чуттів у людини за класичною схемою?','How many senses do humans have in the classic list?','Kolik smyslů má člověk podle klasického dělení?'],'5','num'],
+  [['Какого цвета кровь в венах человека?','Якого кольору кров у венах людини?','What colour is the blood in human veins?','Jakou barvu má krev v lidských žilách?'],G('Тёмно-красная','Темно-червона','Dark red','Tmavě červenou'),'colour']]);
+ add('bodypart',[['В пальце ноги','У пальці ноги','In the toe','V prstu u nohy'],['В носу','У носі','In the nose','V nose'],['В запястье','У зап’ясті','In the wrist','V zápěstí']]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
