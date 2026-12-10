@@ -1898,6 +1898,86 @@ const ORD=[
   [['Какого цвета кровь в венах человека?','Якого кольору кров у венах людини?','What colour is the blood in human veins?','Jakou barvu má krev v lidských žilách?'],G('Тёмно-красная','Темно-червона','Dark red','Tmavě červenou'),'colour']]);
  add('bodypart',[['В пальце ноги','У пальці ноги','In the toe','V prstu u nohy'],['В носу','У носі','In the nose','V nose'],['В запястье','У зап’ясті','In the wrist','V zápěstí']]);
 }
+// ---------- пополнение 2026-12-10 (вечер) ----------
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const P=(k,rows)=>{if(B[k])B[k].q.push(...rows.map(x=>R(x[0],x[1],x[2])))};
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ const X=window.QEXTRA=window.QEXTRA||{},add=(t,a)=>{X[t]=(X[t]||[]).concat(a)};
+ add('instr',[['Скрипка','Скрипка','Violin','Housle'],['Аккордеон','Акордеон','Accordion','Akordeon']]);
+ P('ukraine',[
+  [['Второй по величине город Украины?','Друге за величиною місто України?','Ukraine’s second-largest city?','Druhé největší město Ukrajiny?'],G('Харьков','Харків','Kharkiv','Charkov'),'city'],
+  [['Какой многострунный инструмент считают символом Украины?','Який багатострунний інструмент вважають символом України?','Which many-stringed instrument is a symbol of Ukraine?','Který mnohostrunný nástroj je symbolem Ukrajiny?'],G('Бандура','Бандура','Bandura','Bandura'),'instr'],
+  [['Как называется длинная гуцульская пастушья труба?','Як називається довга гуцульська пастуша труба?','What is the long Hutsul shepherd’s horn called?','Jak se jmenuje dlouhý huculský pastýřský roh?'],G('Трембита','Трембіта','Trembita','Trembita'),'instr'],
+  [['Как называются расписанные пасхальные яйца?','Як називаються розписані великодні яйця?','What are Ukrainian decorated Easter eggs called?','Jak se jmenují ukrajinská zdobená velikonoční vejce?'],G('Писанки','Писанки','Pysanky','Pysanky'),'term'],
+  [['Какое главное блюдо Святого вечера из пшеницы, мака и мёда?','Яка головна страва Святвечора з пшениці, маку й меду?','Which Christmas Eve dish is made of wheat, poppy seeds and honey?','Které štědrovečerní jídlo se dělá z pšenice, máku a medu?'],G('Кутья','Кутя','Kutia','Kuťa'),'food'],
+  [['В каком году произошло крещение Руси?','У якому році відбулося хрещення Русі?','In what year was Kyivan Rus baptised?','Ve kterém roce byla pokřtěna Kyjevská Rus?'],'988','num'],
+  [['Какой князь крестил Русь?','Який князь хрестив Русь?','Which prince baptised Kyivan Rus?','Který kníže pokřtil Kyjevskou Rus?'],G('Владимир Великий','Володимир Великий','Volodymyr the Great','Vladimír I. Veliký'),'person'],
+  [['При каком князе построили Софийский собор в Киеве?','За якого князя збудували Софійський собор у Києві?','Under which prince was Kyiv’s St Sophia Cathedral built?','Za kterého knížete byl postaven chrám svaté Sofie v Kyjevě?'],G('Ярослав Мудрый','Ярослав Мудрий','Yaroslav the Wise','Jaroslav Moudrý'),'person'],
+  [['Кто возглавил казацкое восстание 1648 года?','Хто очолив козацьке повстання 1648 року?','Who led the Cossack uprising of 1648?','Kdo vedl kozácké povstání roku 1648?'],G('Богдан Хмельницкий','Богдан Хмельницький','Bohdan Khmelnytsky','Bohdan Chmelnyckyj'),'person'],
+  [['Какой гетман выступил вместе со шведами под Полтавой?','Який гетьман виступив разом зі шведами під Полтавою?','Which hetman sided with Sweden at Poltava?','Který hejtman se u Poltavy spojil se Švédy?'],G('Иван Мазепа','Іван Мазепа','Ivan Mazepa','Ivan Mazepa'),'person'],
+  [['В каком году была Полтавская битва?','У якому році була Полтавська битва?','In what year was the Battle of Poltava?','Ve kterém roce byla bitva u Poltavy?'],'1709','num'],
+  [['В каком году была Оранжевая революция?','У якому році була Помаранчева революція?','In what year was the Orange Revolution?','Ve kterém roce proběhla oranžová revoluce?'],'2004','num'],
+  [['В каком году начался Евромайдан (Революция достоинства)?','У якому році почався Євромайдан (Революція гідності)?','In what year did the Euromaidan (Revolution of Dignity) begin?','Ve kterém roce začal Euromajdan (revoluce důstojnosti)?'],'2013','num'],
+  [['Какая река частично отделяет Украину от Молдовы?','Яка річка частково відокремлює Україну від Молдови?','Which river partly forms the Ukraine–Moldova border?','Která řeka tvoří část hranice Ukrajiny a Moldavska?'],G('Днестр','Дністер','Dniester','Dněstr'),'river'],
+  [['Какая художница прославилась «народными» картинами с фантастическими зверями?','Яка художниця прославилася «народними» картинами з фантастичними звірами?','Which Ukrainian folk artist is famous for paintings of fantastic beasts?','Která ukrajinská lidová malířka proslula obrazy fantastických zvířat?'],G('Мария Приймаченко','Марія Приймаченко','Maria Prymachenko','Marija Prymačenko'),'person'],
+  [['Какой автор «Чёрного квадрата» родился в Киеве?','Який автор «Чорного квадрата» народився в Києві?','Which painter of the “Black Square” was born in Kyiv?','Který autor „Černého čtverce“ se narodil v Kyjevě?'],G('Казимир Малевич','Казимир Малевич','Kazimir Malevich','Kazimir Malevič'),'person'],
+  [['Кто написал оперу «Запорожец за Дунаем»?','Хто написав оперу «Запорожець за Дунаєм»?','Who composed the opera “A Zaporozhian Beyond the Danube”?','Kdo složil operu „Záporožec za Dunajem“?'],G('Семён Гулак-Артемовский','Семен Гулак-Артемовський','Semen Hulak-Artemovsky','Semen Hulak-Artemovskyj'),'person'],
+  [['Кто первый космонавт независимой Украины (1997)?','Хто перший космонавт незалежної України (1997)?','Who was the first astronaut of independent Ukraine (1997)?','Kdo byl prvním kosmonautem nezávislé Ukrajiny (1997)?'],G('Леонид Каденюк','Леонід Каденюк','Leonid Kadenyuk','Leonid Kadeňuk'),'person'],
+  [['Какой легендарный тренер построил великое «Динамо» (Киев)?','Який легендарний тренер збудував велике «Динамо» (Київ)?','Which legendary coach built the great Dynamo Kyiv?','Který legendární trenér vybudoval slavné Dynamo Kyjev?'],G('Валерий Лобановский','Валерій Лобановський','Valeriy Lobanovskyi','Valerij Lobanovskyj'),'person'],
+  [['Какая голливудская актриса родилась в Черновцах?','Яка голлівудська акторка народилася в Чернівцях?','Which Hollywood actress was born in Chernivtsi?','Která hollywoodská herečka se narodila v Černivcích?'],'Mila Kunis','actor'],
+  [['Какая актриса из «Пятого элемента» родилась в Киеве?','Яка акторка з «П’ятого елемента» народилася в Києві?','Which Fifth Element actress was born in Kyiv?','Která herečka z Pátého elementu se narodila v Kyjevě?'],'Milla Jovovich','actor']]);
+ P('czech',[
+  [['Какого святого сбросили в Влтаву с Карлова моста?','Якого святого скинули у Влтаву з Карлового мосту?','Which saint was thrown into the Vltava from Charles Bridge?','Který světec byl svržen do Vltavy z Karlova mostu?'],G('Ян Непомуцкий','Ян Непомуцький','John of Nepomuk','Jan Nepomucký'),'person'],
+  [['Кто покровитель Чехии?','Хто покровитель Чехії?','Who is the patron saint of Czechia?','Kdo je patronem české země?'],G('Святой Вацлав','Святий Вацлав','St Wenceslas','svatý Václav'),'person'],
+  [['Какой король и император основал Карлов университет?','Який король та імператор заснував Карлів університет?','Which king and emperor founded Charles University?','Který král a císař založil Univerzitu Karlovu?'],G('Карл IV','Карл IV','Charles IV','Karel IV.'),'person'],
+  [['Как называлась первая чешская княжеская династия?','Як називалася перша чеська князівська династія?','What was the first Czech ruling dynasty?','Jak se jmenovala první česká vládnoucí dynastie?'],G('Пржемысловичи','Пржемисловичі','Přemyslids','Přemyslovci'),'term'],
+  [['Какой режиссёр чешского происхождения снял «Пролетая над гнездом кукушки» и «Амадея»?','Який режисер чеського походження зняв «Політ над гніздом зозулі» і «Амадея»?','Which Czech-born director made One Flew Over the Cuckoo’s Nest and Amadeus?','Který režisér z Čech natočil Přelet nad kukaččím hnízdem a Amadea?'],G('Милош Форман','Мілош Форман','Miloš Forman','Miloš Forman'),'director'],
+  [['Какой танец родом из Богемии?','Який танець походить із Богемії?','Which dance originated in Bohemia?','Který tanec pochází z Čech?'],G('Полька','Полька','Polka','Polka'),'dance'],
+  [['Как называется плетёная пасхальная плётка в Чехии?','Як називається плетений великодній батіг у Чехії?','What is the braided Czech Easter whip called?','Jak se jmenuje velikonoční pletený proutek?'],G('Помлазка','Помлазка','Pomlázka','Pomlázka'),'term'],
+  [['В каком году Чехия выиграла чемпионат мира по хоккею дома, в Праге?','У якому році Чехія виграла чемпіонат світу з хокею вдома, у Празі?','In what year did Czechia win the Ice Hockey World Championship at home in Prague?','Ve kterém roce vyhrálo Česko mistrovství světa v hokeji doma v Praze?'],'2024','num'],
+  [['Сколько раз Петра Квитова выигрывала Уимблдон?','Скільки разів Петра Квітова вигравала Вімблдон?','How many times did Petra Kvitová win Wimbledon?','Kolikrát vyhrála Petra Kvitová Wimbledon?'],'2','num'],
+  [['Какой чешский футболист получил «Золотой мяч» в 2003 году?','Який чеський футболіст отримав «Золотий м’яч» 2003 року?','Which Czech footballer won the Ballon d’Or in 2003?','Který český fotbalista získal Zlatý míč v roce 2003?'],G('Павел Недвед','Павел Недвед','Pavel Nedvěd','Pavel Nedvěd'),'person'],
+  [['Какой чешский копьеметатель держит мировой рекорд?','Який чеський метальник списа тримає світовий рекорд?','Which Czech javelin thrower holds the world record?','Který český oštěpař drží světový rekord?'],G('Ян Железный','Ян Железний','Jan Železný','Jan Železný'),'person'],
+  [['Какая спортсменка выиграла олимпийское золото в 2018 году в двух разных видах спорта?','Яка спортсменка виграла олімпійське золото 2018 року у двох різних видах спорту?','Which athlete won Olympic gold in two different sports in 2018?','Která sportovkyně získala v roce 2018 olympijské zlato ve dvou různých sportech?'],G('Эстер Ледецка','Естер Ледецька','Ester Ledecká','Ester Ledecká'),'person'],
+  [['Как называются горы на границе Чехии и Польши со Снежкой?','Як називаються гори на кордоні Чехії й Польщі зі Снєжкою?','What are the mountains on the Czech–Polish border with Sněžka called?','Jak se jmenují hory na česko-polské hranici se Sněžkou?'],G('Крконоше','Крконоше','Krkonoše (Giant Mountains)','Krkonoše'),'range'],
+  [['Самое большое водохранилище Чехии?','Найбільше водосховище Чехії?','Czechia’s largest reservoir?','Největší vodní nádrž v Česku?'],G('Липно','Липно','Lipno','Lipno'),'lake'],
+  [['В каком моравском городе стоит Колонна Святой Троицы из списка ЮНЕСКО?','У якому моравському місті стоїть Колона Святої Трійці зі списку ЮНЕСКО?','Which Moravian city has the UNESCO-listed Holy Trinity Column?','Ve kterém moravském městě stojí sloup Nejsvětější Trojice zapsaný v UNESCO?'],G('Оломоуц','Оломоуць','Olomouc','Olomouc'),'city'],
+  [['В каком городе делают ликёр Becherovka?','У якому місті роблять лікер Becherovka?','In which town is Becherovka made?','Ve kterém městě se vyrábí Becherovka?'],G('Карловы Вары','Карлові Вари','Karlovy Vary','Karlovy Vary'),'city']]);
+ P('food',[
+  [['Из какой страны холодный суп гаспачо?','З якої країни холодний суп гаспачо?','Which country is gazpacho from?','Ze které země je gazpacho?'],G('Испания','Іспанія','Spain','Španělsko'),'country'],
+  [['Из какой страны мусака?','З якої країни мусака?','Which country is moussaka from?','Ze které země je musaka?'],G('Греция','Греція','Greece','Řecko'),'country'],
+  [['Из какой страны венский шницель?','З якої країни віденський шніцель?','Which country is Wiener schnitzel from?','Ze které země je vídeňský řízek?'],G('Австрия','Австрія','Austria','Rakousko'),'country'],
+  [['Из какой страны путин — картошка фри с сыром и соусом?','З якої країни путін — картопля фрі з сиром і соусом?','Which country is poutine from?','Ze které země je poutine?'],G('Канада','Канада','Canada','Kanada'),'country'],
+  [['Из какой страны фейжоада?','З якої країни фейжоада?','Which country is feijoada from?','Ze které země je feijoada?'],G('Бразилия','Бразилія','Brazil','Brazílie'),'country'],
+  [['Из какой страны сыр панир?','З якої країни сир панір?','Which country is paneer from?','Ze které země je sýr paneer?'],G('Индия','Індія','India','Indie'),'country'],
+  [['Из какой страны сыр халлуми?','З якої країни сир халумі?','Which country is halloumi from?','Ze které země je sýr halloumi?'],G('Кипр','Кіпр','Cyprus','Kypr'),'country'],
+  [['Из какой страны соус моле с шоколадом?','З якої країни соус моле з шоколадом?','Which country is mole sauce with chocolate from?','Ze které země je omáčka mole s čokoládou?'],G('Мексика','Мексика','Mexico','Mexiko'),'country'],
+  [['Из какой крупы делают ризотто?','З якої крупи роблять різото?','What is risotto made from?','Z čeho se dělá rizoto?'],G('Рис','Рис','Rice','Rýže'),'food'],
+  [['Из чего делают поленту?','З чого роблять поленту?','What is polenta made from?','Z čeho se dělá polenta?'],G('Кукурузная мука','Кукурудзяне борошно','Cornmeal','Kukuřičná mouka'),'food'],
+  [['Какая трава — основа соуса песто?','Яка трава — основа соусу песто?','Which herb is the base of pesto?','Která bylinka je základem pesta?'],G('Базилик','Базилік','Basil','Bazalka'),'spice'],
+  [['Из чего делают марципан?','З чого роблять марципан?','What is marzipan made from?','Z čeho se dělá marcipán?'],G('Миндаль','Мигдаль','Almonds','Mandle'),'food'],
+  [['Из какой страны рамен?','З якої країни рамен?','Which country is ramen associated with?','Se kterou zemí je spojen ramen?'],G('Япония','Японія','Japan','Japonsko'),'country']]);
+ P('series',[
+  [['Кто сыграл Чендлера в «Друзьях»?','Хто зіграв Чендлера в «Друзях»?','Who played Chandler in Friends?','Kdo hrál Chandlera v Přátelích?'],'Matthew Perry','actor'],
+  [['Кто сыграл Майкла Скотта в американском «Офисе»?','Хто зіграв Майкла Скотта в американському «Офісі»?','Who played Michael Scott in the US Office?','Kdo hrál Michaela Scotta v americké Kanceláři?'],'Steve Carell','actor'],
+  [['Кто сыграл Джесси Пинкмана?','Хто зіграв Джессі Пінкмана?','Who played Jesse Pinkman?','Kdo hrál Jesseho Pinkmana?'],'Aaron Paul','actor'],
+  [['Кто сыграл Джона Сноу?','Хто зіграв Джона Сноу?','Who played Jon Snow?','Kdo hrál Jona Sněha?'],'Kit Harington','actor'],
+  [['Кто сыграл Тони Сопрано?','Хто зіграв Тоні Сопрано?','Who played Tony Soprano?','Kdo hrál Tonyho Soprana?'],'James Gandolfini','actor'],
+  [['Из какой страны сериал «Тьма» (Dark)?','З якої країни серіал «Темрява» (Dark)?','Which country is the series Dark from?','Ze které země je seriál Dark?'],G('Германия','Німеччина','Germany','Německo'),'country'],
+  [['По какой игре снят мультсериал «Аркейн»?','За якою грою знято мультсеріал «Аркейн»?','Which game is the series Arcane based on?','Podle které hry vznikl seriál Arcane?'],'League of Legends','game'],
+  [['Какая студия создала игру, по которой снят сериал «Одни из нас»?','Яка студія створила гру, за якою знято серіал «Одні з нас»?','Which studio made the game behind the series The Last of Us?','Které studio vytvořilo hru, podle níž vznikl seriál The Last of Us?'],'Naughty Dog','company'],
+  [['Как зовут сына Гомера Симпсона?','Як звати сина Гомера Сімпсона?','What is Homer Simpson’s son called?','Jak se jmenuje syn Homera Simpsona?'],G('Барт','Барт','Bart','Bart'),'tvchar'],
+  [['Как зовут говорящего пса в «Гриффинах»?','Як звати пса, що говорить, у «Гріффінах»?','What is the talking dog in Family Guy called?','Jak se jmenuje mluvící pes v seriálu Griffinovi?'],G('Брайан','Браян','Brian','Brian'),'tvchar'],
+  [['В каком подводном городе живёт Губка Боб?','У якому підводному місті живе Губка Боб?','In which underwater town does SpongeBob live?','Ve kterém podmořském městě žije SpongeBob?'],G('Бикини Боттом','Бікіні Боттом','Bikini Bottom','Zátoka Bikin'),'tvplace'],
+  [['В чём живёт Губка Боб?','У чому живе Губка Боб?','What does SpongeBob live in?','V čem bydlí SpongeBob?'],G('В ананасе','В ананасі','A pineapple','V ananasu'),'tvobj'],
+  [['Какая фамилия у Рика из «Рика и Морти»?','Яке прізвище в Ріка з «Ріка і Морті»?','What is Rick’s surname in Rick and Morty?','Jaké příjmení má Rick z Ricka a Mortyho?'],G('Санчес','Санчес','Sanchez','Sanchez'),'tvchar'],
+  [['Какой номер у рейса Oceanic в сериале «Остаться в живых»?','Який номер рейсу Oceanic у серіалі «Загублені»?','What is the Oceanic flight number in Lost?','Jaké číslo má let Oceanic v seriálu Ztraceni?'],'815','num'],
+  [['Как зовут главного героя «Побега», сбежавшего из тюрьмы с братом?','Як звати головного героя «Втечі», що втік із в’язниці з братом?','Who is the hero of Prison Break who breaks out with his brother?','Jak se jmenuje hrdina seriálu Útěk z vězení?'],G('Майкл Скофилд','Майкл Скофілд','Michael Scofield','Michael Scofield'),'tvchar']]);
+ add('tvobj',[['В ракушке','У мушлі','A seashell','V mušli'],['В бочке','У бочці','A barrel','V sudu'],['В камне','У камені','A rock','V kameni']]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
