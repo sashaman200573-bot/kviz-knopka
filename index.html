@@ -2216,6 +2216,53 @@ const ORD=[
   ['🪓🛶🛡️','Викинги','Вікінги','Vikings','Vikingové'],['⛓️🏃‍♂️🗺️💪','Побег','Втеча','Prison Break','Útěk z vězení']]
   .map(M(['Угадай сериал по смайликам: ','Вгадай серіал за смайликами: ','Guess the TV series from emoji: ','Uhodni seriál podle emoji: '],'emtv'))};
 }
+// ---------- добивка жанров 2026-12-10 (вечер) ----------
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const P=(k,rows)=>{if(B[k])B[k].q.push(...rows.map(x=>R(x[0],x[1],x[2])))};
+ const S=(k,rows)=>P(k,rows.map(([s,a])=>[['Кто исполняет «'+s+'»?','Хто виконує «'+s+'»?','Who performs “'+s+'”?','Kdo zpívá „'+s+'“?'],a,'artist']));
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ const Who=(k,rows)=>P(k,rows.map(([ru,uk,en,cs,a])=>[['Кто сыграл '+ru+'?','Хто зіграв '+uk+'?','Who played '+en+'?','Kdo hrál '+cs+'?'],a,'actor']));
+ Who('marvel',[['Шури','Шурі','Shuri','Shuri','Letitia Wright'],['Окойе','Окоє','Okoye','Okoye','Danai Gurira'],['Небулу','Небулу','Nebula','Nebulu','Karen Gillan'],['Богомола','Богомола','Mantis','Mantis','Pom Klementieff'],
+  ['Дракса','Дракса','Drax','Draxe','Dave Bautista'],['Елену Белову','Олену Бєлову','Yelena Belova','Jelenu Bělovovou','Florence Pugh'],['Кейт Бишоп','Кейт Бішоп','Kate Bishop','Kate Bishopovou','Hailee Steinfeld'],['Лунного рыцаря','Місячного лицаря','Moon Knight','Moon Knighta','Oscar Isaac'],
+  ['Мисс Марвел','Міс Марвел','Ms. Marvel','Ms. Marvel','Iman Vellani'],['Стервятника','Стерв’ятника','the Vulture','Vultura','Michael Keaton'],['Мистерио','Містеріо','Mysterio','Mysteria','Jake Gyllenhaal'],['Хелу','Хелу','Hela','Helu','Cate Blanchett'],
+  ['Киллмонгера','Кіллмонгера','Killmonger','Killmongera','Michael B. Jordan']]);
+ P('marvel',[[['Кто озвучил Альтрона?','Хто озвучив Альтрона?','Who voiced Ultron?','Kdo namluvil Ultrona?'],'James Spader','actor']]);
+ Who('scifi',[['Рей в новой трилогии «Звёздных войн»','Рей у новій трилогії «Зоряних воєн»','Rey in the Star Wars sequel trilogy','Rey v nové trilogii Star Wars','Daisy Ridley'],['Кайло Рена','Кайло Рена','Kylo Ren','Kyla Rena','Adam Driver'],
+  ['молодого Оби-Вана Кеноби','молодого Обі-Вана Кенобі','young Obi-Wan Kenobi','mladého Obi-Wana Kenobiho','Ewan McGregor'],['Падме Амидалу','Падме Амідалу','Padmé Amidala','Padmé Amidalu','Natalie Portman'],
+  ['Чани в «Дюне»','Чані в «Дюні»','Chani in Dune','Chani v Duně','Zendaya'],['Спока в оригинальном «Звёздном пути»','Спока в оригінальному «Зоряному шляху»','Spock in the original Star Trek','Spocka v původním Star Treku','Leonard Nimoy']]);
+ P('scifi',[
+  [['Кто озвучил Дарта Вейдера в оригинале?','Хто озвучив Дарта Вейдера в оригіналі?','Who voiced Darth Vader in the original films?','Kdo v originále mluvil Dartha Vadera?'],'James Earl Jones','actor'],
+  [['Кто снял «Из машины» (Ex Machina)?','Хто зняв «З машини» (Ex Machina)?','Who directed Ex Machina?','Kdo režíroval Ex Machina?'],'Alex Garland','director'],
+  [['Кто снял «Район № 9»?','Хто зняв «Район № 9»?','Who directed District 9?','Kdo režíroval District 9?'],'Neill Blomkamp','director'],
+  [['Как называется виртуальный мир в «Первому игроку приготовиться»?','Як називається віртуальний світ у «Першому гравцю приготуватися»?','What is the virtual world in Ready Player One called?','Jak se jmenuje virtuální svět v Ready Player One?'],'OASIS','sfobj'],
+  [['В каком году вышел «Терминатор 2»?','У якому році вийшов «Термінатор 2»?','In what year was Terminator 2 released?','Ve kterém roce vyšel Terminátor 2?'],'1991','num'],
+  [['В каком году вышла «Матрица»?','У якому році вийшла «Матриця»?','In what year was The Matrix released?','Ve kterém roce vyšel Matrix?'],'1999','num'],
+  [['В каком году вышел «Назад в будущее»?','У якому році вийшов «Назад у майбутнє»?','In what year was Back to the Future released?','Ve kterém roce vyšel Návrat do budoucnosti?'],'1985','num'],
+  [['В какой год из будущего попадает Марти в «Назад в будущее 2»?','У який рік майбутнього потрапляє Марті в «Назад у майбутнє 2»?','Which future year does Marty visit in Back to the Future Part II?','Do kterého roku budoucnosti se Marty dostane v Návratu do budoucnosti II?'],'2015','num'],
+  [['В каком году происходит действие первого «Бегущего по лезвию»?','У якому році відбувається дія першого «Того, що біжить по лезу»?','In what year is the original Blade Runner set?','Ve kterém roce se odehrává původní Blade Runner?'],'2019','num']]);
+ P('toons',[
+  [['Кто главный злодей «Шрэка 2»?','Хто головний лиходій «Шрека 2»?','Who is the main villain of Shrek 2?','Kdo je hlavní padouch Shreka 2?'],G('Фея-крёстная','Фея-хрещена','Fairy Godmother','Kmotřička víla'),'tchar'],
+  [['Как зовут учителя По в «Кунг-фу панде»?','Як звати вчителя По в «Кунг-фу Панді»?','What is Po’s master called in Kung Fu Panda?','Jak se jmenuje Poův mistr v Kung Fu Pandě?'],G('Шифу','Шифу','Shifu','Shifu'),'tchar'],
+  [['Как зовут злодея первой «Кунг-фу панды»?','Як звати лиходія першої «Кунг-фу Панди»?','Who is the villain of the first Kung Fu Panda?','Jak se jmenuje padouch prvního Kung Fu Pandy?'],G('Тай Лунг','Тай Лунг','Tai Lung','Tai Lung'),'tchar'],
+  [['Как называется главный хит «Холодного сердца»?','Як називається головний хіт «Крижаного серця»?','What is the big hit song from Frozen?','Jak se jmenuje hlavní hit z Ledového království?'],'Let It Go','song'],
+  [['Как зовут глупого петуха из «Моаны»?','Як звати дурненького півня з «Ваяни»?','What is the silly rooster in Moana called?','Jak se jmenuje hloupý kohout z Odvážné Vaiany?'],G('Хейхей','Гейгей','Heihei','Heihei'),'tchar'],
+  [['Как фамилия волшебной семьи из «Энканто»?','Яке прізвище чарівної родини з «Енканто»?','What is the magical family’s surname in Encanto?','Jaké příjmení má kouzelná rodina z Encanta?'],G('Мадригаль','Мадригаль','Madrigal','Madrigalovi'),'tchar'],
+  [['Какая песня из «Энканто» про родственника, о котором «не говорят»?','Яка пісня з «Енканто» про родича, про якого «не говорять»?','Which Encanto song is about a relative nobody talks about?','Která píseň z Encanta je o příbuzném, o kterém se nemluví?'],'We Don’t Talk About Bruno','song'],
+  [['В какой стране происходит мультфильм «Лука»?','У якій країні відбувається мультфільм «Лука»?','In which country is Luca set?','Ve které zemi se odehrává Luca?'],G('Италия','Італія','Italy','Itálie'),'country'],
+  [['В какое животное превращается девочка в «Я краснею»?','На яку тварину перетворюється дівчинка в «Я червонію»?','What animal does the girl turn into in Turning Red?','V jaké zvíře se mění dívka v Proměně?'],G('Малая панда','Мала панда','Red panda','Panda červená'),'animal'],
+  [['Как зовут младшую из девочек Грю, которая обожает единорогов?','Як звати наймолодшу з дівчаток Грю, яка обожнює єдинорогів?','What is the youngest of Gru’s girls, who loves unicorns, called?','Jak se jmenuje nejmladší z Gruových holčiček, která miluje jednorožce?'],G('Агнес','Аґнес','Agnes','Agnes'),'tchar'],
+  [['Как зовут динозавра из «Истории игрушек»?','Як звати динозавра з «Історії іграшок»?','What is the dinosaur in Toy Story called?','Jak se jmenuje dinosaurus z Toy Story?'],G('Рекс','Рекс','Rex','Rex'),'tchar'],
+  [['Что означает «Акуна матата»?','Що означає «Акуна матата»?','What does “Hakuna Matata” mean?','Co znamená „Hakuna Matata“?'],G('Без забот','Без турбот','No worries','Žádné starosti'),'term'],
+  [['Какой породы Скуби-Ду?','Якої породи Скубі-Ду?','What breed is Scooby-Doo?','Jaké plemeno je Scooby-Doo?'],G('Немецкий дог','Німецький дог','Great Dane','Německá doga'),'dog'],
+  [['Какой породы Снупи?','Якої породи Снупі?','What breed is Snoopy?','Jaké plemeno je Snoopy?'],G('Бигль','Бігль','Beagle','Bígl'),'dog'],
+  [['Кто озвучил Кота в сапогах в оригинале?','Хто озвучив Кота в чоботях в оригіналі?','Who voices Puss in Boots in the original?','Kdo v originále mluví Kocoura v botách?'],'Antonio Banderas','actor']]);
+ S('pop',[['Skyfall','Adele'],['Cruel Summer','Taylor Swift'],['Halo','Beyoncé'],['Starboy','The Weeknd'],['Señorita','Shawn Mendes & Camila Cabello'],['Havana','Camila Cabello'],['Perfect','Ed Sheeran'],['Royals','Lorde'],
+  ['Born This Way','Lady Gaga'],['Ocean Eyes','Billie Eilish'],['Unholy','Sam Smith & Kim Petras'],['APT.','Rosé & Bruno Mars'],['Die with a Smile','Lady Gaga & Bruno Mars'],['Birds of a Feather','Billie Eilish'],['Wrecking Ball','Miley Cyrus']]);
+ S('rock',[['Sweet Home Alabama','Lynyrd Skynyrd'],['Born to Be Wild','Steppenwolf'],['Black Hole Sun','Soundgarden'],['Song 2','Blur'],['Losing My Religion','R.E.M.'],['Feel Good Inc.','Gorillaz'],['Chop Suey!','System of a Down'],['Fear of the Dark','Iron Maiden'],['Ace of Spades','Motörhead'],['Dream On','Aerosmith'],['Rebel Yell','Billy Idol'],['Clocks','Coldplay']]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
