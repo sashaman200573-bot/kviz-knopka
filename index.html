@@ -2084,6 +2084,112 @@ const ORD=[
   [['Какие сосуды несут кровь к сердцу?','Які судини несуть кров до серця?','Which vessels carry blood to the heart?','Které cévy vedou krev do srdce?'],G('Вены','Вени','Veins','Žíly'),'vessel'],
   [['Самый длинный нерв человека?','Найдовший нерв людини?','The longest nerve in the human body?','Nejdelší nerv lidského těla?'],G('Седалищный','Сідничний','Sciatic nerve','Sedací nerv'),'term']]);
 }
+// ---------- новые темы 2026-12-10 (вечер) ----------
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const T=(ru,uk,en,cs,rows)=>({name:{ru,uk,en,cs},q:rows.map(x=>R(x[0],x[1],x[2]))});
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ const X=window.QEXTRA=window.QEXTRA||{},add=(t,a)=>{X[t]=(X[t]||[]).concat(a)};
+ const C=[[G('Норвегия','Норвегія','Norway','Norsko'),G('Осло','Осло','Oslo','Oslo')],[G('Швеция','Швеція','Sweden','Švédsko'),G('Стокгольм','Стокгольм','Stockholm','Stockholm')],
+  [G('Финляндия','Фінляндія','Finland','Finsko'),G('Хельсинки','Гельсінкі','Helsinki','Helsinky')],[G('Дания','Данія','Denmark','Dánsko'),G('Копенгаген','Копенгаген','Copenhagen','Kodaň')],
+  [G('Исландия','Ісландія','Iceland','Island'),G('Рейкьявик','Рейк’явік','Reykjavík','Reykjavík')],[G('Португалия','Португалія','Portugal','Portugalsko'),G('Лиссабон','Лісабон','Lisbon','Lisabon')],
+  [G('Испания','Іспанія','Spain','Španělsko'),G('Мадрид','Мадрид','Madrid','Madrid')],[G('Нидерланды','Нідерланди','the Netherlands','Nizozemsko'),G('Амстердам','Амстердам','Amsterdam','Amsterdam')],
+  [G('Бельгия','Бельгія','Belgium','Belgie'),G('Брюссель','Брюссель','Brussels','Brusel')],[G('Швейцария','Швейцарія','Switzerland','Švýcarsko'),G('Берн','Берн','Bern','Bern')],
+  [G('Австрия','Австрія','Austria','Rakousko'),G('Вена','Відень','Vienna','Vídeň')],[G('Венгрия','Угорщина','Hungary','Maďarsko'),G('Будапешт','Будапешт','Budapest','Budapešť')],
+  [G('Польша','Польща','Poland','Polsko'),G('Варшава','Варшава','Warsaw','Varšava')],[G('Словакия','Словаччина','Slovakia','Slovensko'),G('Братислава','Братислава','Bratislava','Bratislava')],
+  [G('Румыния','Румунія','Romania','Rumunsko'),G('Бухарест','Бухарест','Bucharest','Bukurešť')],[G('Болгария','Болгарія','Bulgaria','Bulharsko'),G('София','Софія','Sofia','Sofie')],
+  [G('Греция','Греція','Greece','Řecko'),G('Афины','Афіни','Athens','Atény')],[G('Турция','Туреччина','Turkey','Turecko'),G('Анкара','Анкара','Ankara','Ankara')],
+  [G('Хорватия','Хорватія','Croatia','Chorvatsko'),G('Загреб','Загреб','Zagreb','Záhřeb')],[G('Сербия','Сербія','Serbia','Srbsko'),G('Белград','Белград','Belgrade','Bělehrad')],
+  [G('Литва','Литва','Lithuania','Litva'),G('Вильнюс','Вільнюс','Vilnius','Vilnius')],[G('Латвия','Латвія','Latvia','Lotyšsko'),G('Рига','Рига','Riga','Riga')],
+  [G('Эстония','Естонія','Estonia','Estonsko'),G('Таллин','Таллінн','Tallinn','Tallinn')],[G('Молдова','Молдова','Moldova','Moldavsko'),G('Кишинёв','Кишинів','Chișinău','Kišiněv')],
+  [G('Грузия','Грузія','Georgia','Gruzie'),G('Тбилиси','Тбілісі','Tbilisi','Tbilisi')],[G('Ирландия','Ірландія','Ireland','Irsko'),G('Дублин','Дублін','Dublin','Dublin')],
+  [G('Словения','Словенія','Slovenia','Slovinsko'),G('Любляна','Любляна','Ljubljana','Lublaň')],[G('Албания','Албанія','Albania','Albánie'),G('Тирана','Тирана','Tirana','Tirana')],
+  [G('Черногория','Чорногорія','Montenegro','Černá Hora'),G('Подгорица','Подгориця','Podgorica','Podgorica')],[G('Египет','Єгипет','Egypt','Egypt'),G('Каир','Каїр','Cairo','Káhira')],
+  [G('Марокко','Марокко','Morocco','Maroko'),G('Рабат','Рабат','Rabat','Rabat')],[G('Кения','Кенія','Kenya','Keňa'),G('Найроби','Найробі','Nairobi','Nairobi')],
+  [G('Нигерия','Нігерія','Nigeria','Nigérie'),G('Абуджа','Абуджа','Abuja','Abuja')],[G('Эфиопия','Ефіопія','Ethiopia','Etiopie'),G('Аддис-Абеба','Аддис-Абеба','Addis Ababa','Addis Abeba')],
+  [G('Бразилия','Бразилія','Brazil','Brazílie'),G('Бразилиа','Бразиліа','Brasília','Brasília')],[G('Аргентина','Аргентина','Argentina','Argentina'),G('Буэнос-Айрес','Буенос-Айрес','Buenos Aires','Buenos Aires')],
+  [G('Чили','Чилі','Chile','Chile'),G('Сантьяго','Сантьяго','Santiago','Santiago de Chile')],[G('Перу','Перу','Peru','Peru'),G('Лима','Ліма','Lima','Lima')],
+  [G('Колумбия','Колумбія','Colombia','Kolumbie'),G('Богота','Богота','Bogotá','Bogotá')],[G('Мексика','Мексика','Mexico','Mexiko'),G('Мехико','Мехіко','Mexico City','Ciudad de México')],
+  [G('Куба','Куба','Cuba','Kuba'),G('Гавана','Гавана','Havana','Havana')],[G('США','США','the USA','USA'),G('Вашингтон','Вашингтон','Washington, D.C.','Washington')],
+  [G('Китай','Китай','China','Čína'),G('Пекин','Пекін','Beijing','Peking')],[G('Южная Корея','Південна Корея','South Korea','Jižní Korea'),G('Сеул','Сеул','Seoul','Soul')],
+  [G('Таиланд','Таїланд','Thailand','Thajsko'),G('Бангкок','Бангкок','Bangkok','Bangkok')],[G('Вьетнам','В’єтнам','Vietnam','Vietnam'),G('Ханой','Ханой','Hanoi','Hanoj')],
+  [G('Индия','Індія','India','Indie'),G('Нью-Дели','Нью-Делі','New Delhi','Nové Dillí')],[G('Пакистан','Пакистан','Pakistan','Pákistán'),G('Исламабад','Ісламабад','Islamabad','Islámábád')],
+  [G('Индонезия','Індонезія','Indonesia','Indonésie'),G('Джакарта','Джакарта','Jakarta','Jakarta')],[G('Филиппины','Філіппіни','the Philippines','Filipíny'),G('Манила','Маніла','Manila','Manila')],
+  [G('Саудовская Аравия','Саудівська Аравія','Saudi Arabia','Saúdská Arábie'),G('Эр-Рияд','Ер-Ріяд','Riyadh','Rijád')],[G('Иран','Іран','Iran','Írán'),G('Тегеран','Тегеран','Tehran','Teherán')],
+  [G('Казахстан','Казахстан','Kazakhstan','Kazachstán'),G('Астана','Астана','Astana','Astana')],[G('Монголия','Монголія','Mongolia','Mongolsko'),G('Улан-Батор','Улан-Батор','Ulaanbaatar','Ulánbátar')],
+  [G('Новая Зеландия','Нова Зеландія','New Zealand','Nový Zéland'),G('Веллингтон','Веллінгтон','Wellington','Wellington')],[G('Непал','Непал','Nepal','Nepál'),G('Катманду','Катманду','Kathmandu','Káthmándú')]];
+ B.capitals=T('Столицы мира','Столиці світу','World capitals','Hlavní města',C.map(([c,a])=>[['Назовите столицу: '+c[0],'Назвіть столицю: '+c[1],'Capital of '+c[2]+'?','Hlavní město státu '+c[3]+'?'],a,'capital']));
+ add('stadium',[['Сан-Сиро','Сан-Сіро','San Siro','San Siro']]);
+ add('org',[['МОК','МОК','IOC','MOV'],['НБА','НБА','NBA','NBA']]);
+ B.fball=T('Футбол','Футбол','Football','Fotbal',[
+  [['Кто выиграл чемпионат мира 2022 года?','Хто виграв чемпіонат світу 2022 року?','Who won the 2022 World Cup?','Kdo vyhrál mistrovství světa 2022?'],G('Аргентина','Аргентина','Argentina','Argentina'),'country'],
+  [['Кто выиграл чемпионат мира 2018 года?','Хто виграв чемпіонат світу 2018 року?','Who won the 2018 World Cup?','Kdo vyhrál mistrovství světa 2018?'],G('Франция','Франція','France','Francie'),'country'],
+  [['Кто выиграл чемпионат мира 2014 года?','Хто виграв чемпіонат світу 2014 року?','Who won the 2014 World Cup?','Kdo vyhrál mistrovství světa 2014?'],G('Германия','Німеччина','Germany','Německo'),'country'],
+  [['Кто выиграл чемпионат мира 2010 года?','Хто виграв чемпіонат світу 2010 року?','Who won the 2010 World Cup?','Kdo vyhrál mistrovství světa 2010?'],G('Испания','Іспанія','Spain','Španělsko'),'country'],
+  [['Какая сборная чаще всех выигрывала чемпионат мира?','Яка збірна найчастіше вигравала чемпіонат світу?','Which nation has won the most World Cups?','Který tým vyhrál nejvíc mistrovství světa?'],G('Бразилия','Бразилія','Brazil','Brazílie'),'country'],
+  [['Сколько раз Бразилия выигрывала чемпионат мира?','Скільки разів Бразилія вигравала чемпіонат світу?','How many World Cups has Brazil won?','Kolikrát vyhrála Brazílie mistrovství světa?'],'5','num'],
+  [['Где прошёл первый чемпионат мира в 1930 году?','Де відбувся перший чемпіонат світу 1930 року?','Where was the first World Cup held in 1930?','Kde se konalo první mistrovství světa v roce 1930?'],G('Уругвай','Уругвай','Uruguay','Uruguay'),'country'],
+  [['Кто выиграл Евро-2024?','Хто виграв Євро-2024?','Who won Euro 2024?','Kdo vyhrál Euro 2024?'],G('Испания','Іспанія','Spain','Španělsko'),'country'],
+  [['Кто выиграл Евро-2020 (сыгран в 2021 году)?','Хто виграв Євро-2020 (зіграно 2021 року)?','Who won Euro 2020 (played in 2021)?','Kdo vyhrál Euro 2020 (hrálo se v roce 2021)?'],G('Италия','Італія','Italy','Itálie'),'country'],
+  [['Кто выиграл Евро-2016?','Хто виграв Євро-2016?','Who won Euro 2016?','Kdo vyhrál Euro 2016?'],G('Португалия','Португалія','Portugal','Portugalsko'),'country'],
+  [['С какой страной Украина принимала Евро-2012?','З якою країною Україна приймала Євро-2012?','Which country co-hosted Euro 2012 with Ukraine?','Se kterou zemí pořádala Ukrajina Euro 2012?'],G('Польша','Польща','Poland','Polsko'),'country'],
+  [['Кто получил больше всех «Золотых мячей»?','Хто отримав найбільше «Золотих м’ячів»?','Who has won the most Ballon d’Or awards?','Kdo získal nejvíc Zlatých míčů?'],G('Лионель Месси','Ліонель Мессі','Lionel Messi','Lionel Messi'),'person'],
+  [['Сколько «Золотых мячей» у Месси?','Скільки «Золотих м’ячів» у Мессі?','How many Ballon d’Or awards has Messi won?','Kolik Zlatých míčů má Messi?'],'8','num'],
+  [['За какую сборную играет Криштиану Роналду?','За яку збірну грає Кріштіану Роналду?','Which national team does Cristiano Ronaldo play for?','Za kterou reprezentaci hraje Cristiano Ronaldo?'],G('Португалия','Португалія','Portugal','Portugalsko'),'country'],
+  [['За какую сборную играет Эрлинг Холанд?','За яку збірну грає Ерлінг Голанд?','Which national team does Erling Haaland play for?','Za kterou reprezentaci hraje Erling Haaland?'],G('Норвегия','Норвегія','Norway','Norsko'),'country'],
+  [['За какую сборную играет Роберт Левандовский?','За яку збірну грає Роберт Левандовський?','Which national team does Robert Lewandowski play for?','Za kterou reprezentaci hraje Robert Lewandowski?'],G('Польша','Польща','Poland','Polsko'),'country'],
+  [['В каком клубе Месси начал профессиональную карьеру?','У якому клубі Мессі почав професійну кар’єру?','At which club did Messi start his professional career?','Ve kterém klubu začal Messi profesionální kariéru?'],'Barcelona','club'],
+  [['В какой клуб перешёл Килиан Мбаппе в 2024 году?','До якого клубу перейшов Кіліан Мбаппе 2024 року?','Which club did Kylian Mbappé join in 2024?','Do kterého klubu přestoupil Kylian Mbappé v roce 2024?'],'Real Madrid','club'],
+  [['Какой клуб выигрывал Лигу чемпионов чаще всех?','Який клуб вигравав Лігу чемпіонів найчастіше?','Which club has won the Champions League the most times?','Který klub vyhrál Ligu mistrů nejčastěji?'],'Real Madrid','club'],
+  [['Какой клуб называют «Красными дьяволами»?','Який клуб називають «Червоними дияволами»?','Which club is nicknamed the Red Devils?','Který klub má přezdívku Rudí ďáblové?'],'Manchester United','club'],
+  [['Какой клуб называют «Канонирами»?','Який клуб називають «Канонірами»?','Which club is nicknamed the Gunners?','Který klub má přezdívku Kanonýři?'],'Arsenal','club'],
+  [['Какой итальянский клуб называют «Старой синьорой»?','Який італійський клуб називають «Старою синьйорою»?','Which Italian club is nicknamed the Old Lady?','Který italský klub má přezdívku Stará dáma?'],'Juventus','club'],
+  [['Как называется стадион «Реала»?','Як називається стадіон «Реала»?','What is Real Madrid’s stadium called?','Jak se jmenuje stadion Realu Madrid?'],'Santiago Bernabéu','stadium'],
+  [['Как называется стадион «Барселоны»?','Як називається стадіон «Барселони»?','What is Barcelona’s stadium called?','Jak se jmenuje stadion Barcelony?'],'Camp Nou','stadium'],
+  [['Как называется стадион «Манчестер Юнайтед»?','Як називається стадіон «Манчестер Юнайтед»?','What is Manchester United’s stadium called?','Jak se jmenuje stadion Manchesteru United?'],'Old Trafford','stadium'],
+  [['Как называется стадион «Ливерпуля»?','Як називається стадіон «Ліверпуля»?','What is Liverpool’s stadium called?','Jak se jmenuje stadion Liverpoolu?'],'Anfield','stadium'],
+  [['Как называется стадион «Баварии»?','Як називається стадіон «Баварії»?','What is Bayern Munich’s stadium called?','Jak se jmenuje stadion Bayernu Mnichov?'],'Allianz Arena','stadium'],
+  [['Сколько чемпионатов мира выиграл Пеле?','Скільки чемпіонатів світу виграв Пеле?','How many World Cups did Pelé win?','Kolik mistrovství světa vyhrál Pelé?'],'3','num'],
+  [['Против какой сборной Марадона забил «рукой Бога» в 1986 году?','Проти якої збірної Марадона забив «рукою Бога» 1986 року?','Against which team did Maradona score the “Hand of God” goal in 1986?','Proti kterému týmu dal Maradona gól „Boží rukou“ v roce 1986?'],G('Англия','Англія','England','Anglie'),'country'],
+  [['Как называется мировая футбольная федерация?','Як називається світова футбольна федерація?','What is world football’s governing body called?','Jak se jmenuje světová fotbalová federace?'],G('ФИФА','ФІФА','FIFA','FIFA'),'org'],
+  [['Как называется европейская футбольная федерация?','Як називається європейська футбольна федерація?','What is European football’s governing body called?','Jak se jmenuje evropská fotbalová federace?'],G('УЕФА','УЄФА','UEFA','UEFA'),'org'],
+  [['Сколько стран принимают чемпионат мира 2026 года?','Скільки країн приймають чемпіонат світу 2026 року?','How many countries host the 2026 World Cup?','Kolik zemí pořádá mistrovství světa 2026?'],'3','num'],
+  [['Сколько сборных играет на чемпионате мира 2026 года?','Скільки збірних грає на чемпіонаті світу 2026 року?','How many teams play at the 2026 World Cup?','Kolik týmů hraje na mistrovství světa 2026?'],'48','num'],
+  [['С какого расстояния бьют пенальти, в метрах?','З якої відстані б’ють пенальті, у метрах?','From how many metres is a penalty taken?','Z kolika metrů se kope penalta?'],'11','num'],
+  [['Из какого города «Шахтёр»?','З якого міста «Шахтар»?','Which city is Shakhtar from?','Ze kterého města je Šachtar?'],G('Донецк','Донецьк','Donetsk','Doněck'),'city'],
+  [['Из какого города «Спарта» и «Славия»?','З якого міста «Спарта» і «Славія»?','Which city are Sparta and Slavia from?','Ze kterého města jsou Sparta a Slavia?'],G('Прага','Прага','Prague','Praha'),'city']]);
+ add('aplace',[['Деревня Скрытого Песка','Село Схованого Піску','Hidden Sand Village','Skrytá písečná vesnice'],['Гранд Лайн','Гранд Лайн','Grand Line','Grand Line'],['Западный город','Західне місто','West City','Západní město']]);
+ B.anime=T('Аниме','Аніме','Anime','Anime',[
+  [['Как называется деревня Наруто?','Як називається село Наруто?','What is Naruto’s village called?','Jak se jmenuje Narutova vesnice?'],G('Коноха (Скрытый Лист)','Коноха (Схований Листок)','Konoha (Hidden Leaf)','Konoha (Skrytá listová)'),'aplace'],
+  [['Какой демон запечатан в Наруто?','Який демон запечатаний у Наруто?','Which demon is sealed inside Naruto?','Který démon je zapečetěn v Narutovi?'],G('Девятихвостый лис','Дев’ятихвостий лис','Nine-Tailed Fox','Devítiocasá liška'),'achar'],
+  [['Как зовут резинового пирата — героя One Piece?','Як звати гумового пірата — героя One Piece?','What is the rubber pirate hero of One Piece called?','Jak se jmenuje gumový pirát z One Piece?'],G('Монки Д. Луффи','Монкі Д. Луффі','Monkey D. Luffy','Monkey D. Luffy'),'achar'],
+  [['Как зовут главного героя Dragon Ball?','Як звати головного героя Dragon Ball?','Who is the main hero of Dragon Ball?','Jak se jmenuje hlavní hrdina Dragon Ball?'],G('Гоку','Ґоку','Goku','Goku'),'achar'],
+  [['Сколько жемчужин дракона нужно собрать в Dragon Ball?','Скільки перлин дракона треба зібрати в Dragon Ball?','How many Dragon Balls must be collected?','Kolik dračích koulí je třeba sesbírat?'],'7','num'],
+  [['Как зовут школьника — владельца «Тетради смерти»?','Як звати школяра — власника «Зошита смерті»?','Who is the student who owns the Death Note?','Jak se jmenuje student, který vlastní Zápisník smrti?'],G('Лайт Ягами','Лайт Яґамі','Light Yagami','Light Jagami'),'achar'],
+  [['Как зовут сыщика, который охотится за Кирой в «Тетради смерти»?','Як звати детектива, що полює на Кіру в «Зошиті смерті»?','What is the detective hunting Kira in Death Note called?','Jak se jmenuje detektiv, který v Zápisníku smrti pátrá po Kirovi?'],'L','achar'],
+  [['Как зовут главного героя «Атаки титанов»?','Як звати головного героя «Атаки титанів»?','Who is the hero of Attack on Titan?','Jak se jmenuje hrdina Útoku titánů?'],G('Эрен Йегер','Ерен Єґер','Eren Yeager','Eren Jäger'),'achar'],
+  [['Кто снял «Моего соседа Тоторо»?','Хто зняв «Мого сусіда Тоторо»?','Who directed My Neighbor Totoro?','Kdo režíroval Mého souseda Totora?'],G('Хаяо Миядзаки','Гаяо Міядзакі','Hayao Miyazaki','Hajao Mijazaki'),'director'],
+  [['Кто снял «Твоё имя» (2016)?','Хто зняв «Твоє ім’я» (2016)?','Who directed Your Name (2016)?','Kdo režíroval Tvé jméno (2016)?'],G('Макото Синкай','Макото Сінкай','Makoto Shinkai','Makoto Šinkai'),'director'],
+  [['В каком году вышел «Мой сосед Тоторо»?','У якому році вийшов «Мій сусід Тоторо»?','In what year was My Neighbor Totoro released?','Ve kterém roce vyšel Můj soused Totoro?'],'1988','num'],
+  [['Какое аниме получило «Оскар» как лучший анимационный фильм (2003)?','Яке аніме отримало «Оскар» як найкращий анімаційний фільм (2003)?','Which anime won the Oscar for Best Animated Feature (2003)?','Které anime získalo Oscara za nejlepší animovaný film (2003)?'],G('Унесённые призраками','Віднесені привидами','Spirited Away','Cesta do fantazie'),'afilm'],
+  [['Какой фильм студии Ghibli о ходячем замке?','Який фільм студії Ghibli про ходячий замок?','Which Ghibli film is about a walking castle?','Který film studia Ghibli je o chodícím zámku?'],G('Ходячий замок','Мандрівний замок Гаула','Howl’s Moving Castle','Zámek v oblacích'),'afilm'],
+  [['Какой фильм Ghibli о юной ведьме, которая развозит посылки?','Який фільм Ghibli про юну відьму, що розвозить посилки?','Which Ghibli film is about a young witch running a delivery service?','Který film Ghibli je o mladé čarodějce, která rozváží zásilky?'],G('Ведьмина служба доставки','Служба доставки Кікі','Kiki’s Delivery Service','Doručovací služba čarodějky Kiki'),'afilm'],
+  [['Какой фильм 1988 года показывает Нео-Токио?','Який фільм 1988 року показує Нео-Токіо?','Which 1988 film is set in Neo-Tokyo?','Který film z roku 1988 se odehrává v Neo-Tokiu?'],G('Акира','Акіра','Akira','Akira'),'afilm'],
+  [['Как зовут Сейлор Мун в обычной жизни?','Як звати Сейлор Мун у звичайному житті?','What is Sailor Moon’s everyday name?','Jak se v běžném životě jmenuje Sailor Moon?'],G('Усаги Цукино','Усаґі Цукіно','Usagi Tsukino','Usagi Cukino'),'achar'],
+  [['Как зовут героя «Клинка, рассекающего демонов»?','Як звати героя «Клинка, що знищує демонів»?','Who is the hero of Demon Slayer?','Jak se jmenuje hrdina Demon Slayer?'],G('Танджиро Камадо','Танджіро Камадо','Tanjiro Kamado','Tandžiró Kamado'),'achar'],
+  [['Как зовут героя «Магической битвы» (Jujutsu Kaisen)?','Як звати героя «Магічної битви» (Jujutsu Kaisen)?','Who is the hero of Jujutsu Kaisen?','Jak se jmenuje hrdina Jujutsu Kaisen?'],G('Юдзи Итадори','Юдзі Ітадорі','Yuji Itadori','Júdži Itadori'),'achar'],
+  [['Какая фамилия у братьев из «Стального алхимика»?','Яке прізвище в братів зі «Сталевого алхіміка»?','What is the brothers’ surname in Fullmetal Alchemist?','Jaké příjmení mají bratři z Fullmetal Alchemist?'],G('Элрик','Елрік','Elric','Elric'),'achar'],
+  [['Как зовут героя, побеждающего любого врага одним ударом?','Як звати героя, що перемагає будь-кого одним ударом?','Who is the hero who defeats any foe with one punch?','Jak se jmenuje hrdina, který porazí kohokoli jednou ranou?'],G('Сайтама','Сайтама','Saitama','Saitama'),'achar'],
+  [['Как зовут героя «Моей геройской академии»?','Як звати героя «Моєї геройської академії»?','Who is the hero of My Hero Academia?','Jak se jmenuje hrdina My Hero Academia?'],G('Изуку Мидория (Деку)','Ізуку Мідорія (Деку)','Izuku Midoriya (Deku)','Izuku Midorija (Deku)'),'achar'],
+  [['Как зовут героя «Человека-бензопилы»?','Як звати героя «Людини-бензопили»?','Who is the hero of Chainsaw Man?','Jak se jmenuje hrdina Chainsaw Man?'],G('Дэндзи','Денджі','Denji','Denji'),'achar'],
+  [['Как зовут девочку-телепата из «Семьи шпиона»?','Як звати дівчинку-телепатку із «Сім’ї шпигуна»?','What is the telepathic girl in Spy × Family called?','Jak se jmenuje telepatická dívka ze Spy × Family?'],G('Аня','Аня','Anya','Anya'),'achar'],
+  [['Кто такой Дораэмон?','Хто такий Дораемон?','What is Doraemon?','Kdo je Doraemon?'],G('Кот-робот','Кіт-робот','A robot cat','Robotická kočka'),'achar'],
+  [['Как называются японские комиксы?','Як називаються японські комікси?','What are Japanese comics called?','Jak se jmenují japonské komiksy?'],G('Манга','Манга','Manga','Manga'),'term'],
+  [['Как зовут пилота Евы-01 в «Евангелионе»?','Як звати пілота Єви-01 в «Євангеліоні»?','Who pilots Eva-01 in Evangelion?','Kdo pilotuje Evu-01 v Evangelionu?'],G('Синдзи Икари','Сінджі Ікарі','Shinji Ikari','Šindži Ikari'),'achar'],
+  [['Как зовут героя «Блича»?','Як звати героя «Бліча»?','Who is the hero of Bleach?','Jak se jmenuje hrdina Bleache?'],G('Ичиго Куросаки','Ічіґо Куросакі','Ichigo Kurosaki','Ičigo Kurosaki'),'achar']]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
