@@ -1723,6 +1723,51 @@ const ORD=[
   [['Какой компании принадлежит YouTube?','Якій компанії належить YouTube?','Which company owns YouTube?','Které firmě patří YouTube?'],'Google','company'],
   [['Какая итальянская компания выпускает Nutella и Kinder?','Яка італійська компанія випускає Nutella і Kinder?','Which Italian company makes Nutella and Kinder?','Která italská firma vyrábí Nutellu a Kinder?'],'Ferrero','company']]);
 }
+// ---------- добивка жанров и смайлики игр 2026-12-10 ----------
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const P=(k,rows)=>{if(B[k])B[k].q.push(...rows.map(x=>R(x[0],x[1],x[2])))};
+ const S=(k,rows)=>P(k,rows.map(([s,a])=>[['Кто исполняет «'+s+'»?','Хто виконує «'+s+'»?','Who performs “'+s+'”?','Kdo zpívá „'+s+'“?'],a,'artist']));
+ const X=window.QEXTRA=window.QEXTRA||{};
+ X.time=(X.time||[]).concat([['Полдень','Полудень','Noon','Poledne'],['Закат','Захід сонця','Sunset','Západ slunce'],['Рассвет','Світанок','Dawn','Svítání']]);
+ P('comedy',[
+  [['Кто сыграл Фила в «Мальчишнике в Вегасе»?','Хто зіграв Філа в «Похміллі у Вегасі»?','Who played Phil in The Hangover?','Kdo hrál Phila v Pařbě ve Vegas?'],'Bradley Cooper','actor'],
+  [['Кто сыграл модель Дерека в «Образцовом самце»?','Хто зіграв модель Дерека в «Зразковому самці»?','Who played the model Derek in Zoolander?','Kdo hrál modela Dereka ve filmu Zoolander?'],'Ben Stiller','actor'],
+  [['Кто сыграл в «Школе рока»?','Хто зіграв у «Школі року»?','Who starred in School of Rock?','Kdo hrál ve filmu Škola ro(c)ku?'],'Jack Black','actor'],
+  [['Кто сыграл эльфа Бадди в «Эльфе» (2003)?','Хто зіграв ельфа Бадді в «Ельфі» (2003)?','Who played Buddy in Elf (2003)?','Kdo hrál Buddyho ve filmu Elf (2003)?'],'Will Ferrell','actor'],
+  [['Кто сыграла в «Красотке» (1990)?','Хто зіграла в «Красуні» (1990)?','Who starred in Pretty Woman (1990)?','Kdo hrála ve filmu Pretty Woman (1990)?'],'Julia Roberts','actor'],
+  [['Кто сыграл с Джулией Робертс в «Ноттинг-Хилле»?','Хто зіграв із Джулією Робертс у «Ноттінґ-Гіллі»?','Who starred with Julia Roberts in Notting Hill?','Kdo hrál s Julií Robertsovou v Notting Hill?'],'Hugh Grant','actor'],
+  [['Кто сыграл Ферриса Бьюллера?','Хто зіграв Ферріса Б’юллера?','Who played Ferris Bueller?','Kdo hrál Ferrise Buellera?'],'Matthew Broderick','actor'],
+  [['Кто переоделся женщиной в комедии «Тутси»?','Хто перевдягнувся жінкою в комедії «Тутсі»?','Who dressed as a woman in Tootsie?','Kdo se převlékl za ženu ve filmu Tootsie?'],'Dustin Hoffman','actor'],
+  [['Из какой комедии фраза «Yeah, baby!»?','З якої комедії фраза «Yeah, baby!»?','Which comedy is the line “Yeah, baby!” from?','Ze které komedie je hláška „Yeah, baby!“?'],['Остин Пауэрс','Остін Паверс','Austin Powers','Austin Powers'],'mfilm'],
+  [['Кто снял чешскую комедию «Пелишки» (1999)?','Хто зняв чеську комедію «Пелішки» (1999)?','Who directed the Czech comedy Pelíšky (1999)?','Kdo režíroval Pelíšky (1999)?'],['Ян Гржебейк','Ян Гржебейк','Jan Hřebejk','Jan Hřebejk'],'director'],
+  [['Кто снял «Деревенька моя центральная»?','Хто зняв «Село моє центральне»?','Who directed My Sweet Little Village?','Kdo režíroval Vesničko má středisková?'],['Иржи Менцель','Іржі Менцель','Jiří Menzel','Jiří Menzel'],'director'],
+  [['Кто снял «Бриллиантовую руку» и «Операцию „Ы“»?','Хто зняв «Діамантову руку» та «Операцію „И“»?','Who directed The Diamond Arm and Operation Y?','Kdo režíroval Briliantovou ruku a Operaci Y?'],['Леонид Гайдай','Леонід Гайдай','Leonid Gaidai','Leonid Gajdaj'],'director'],
+  [['Кто снял «Иронию судьбы, или С лёгким паром!»?','Хто зняв «Іронію долі, або З легкою парою!»?','Who directed The Irony of Fate?','Kdo režíroval Ironii osudu?'],['Эльдар Рязанов','Ельдар Рязанов','Eldar Ryazanov','Eldar Rjazanov'],'director']]);
+ P('horror',[
+  [['Кто снял «Пилу» (2004) и «Заклятие»?','Хто зняв «Пилку» (2004) і «Закляття»?','Who directed Saw (2004) and The Conjuring?','Kdo režíroval Saw (2004) a V zajetí démonů?'],'James Wan','director'],
+  [['Кто снял «Реинкарнацию» (2018)?','Хто зняв «Спадковість» (2018)?','Who directed Hereditary (2018)?','Kdo režíroval Dědictví (2018)?'],'Ari Aster','director'],
+  [['Кто сыграла Кэрри в фильме 1976 года?','Хто зіграла Керрі у фільмі 1976 року?','Who played Carrie in the 1976 film?','Kdo hrála Carrie ve filmu z roku 1976?'],'Sissy Spacek','actor'],
+  [['После какого времени нельзя кормить могваев в «Гремлинах»?','Після якого часу не можна годувати моґваїв у «Ґремлінах»?','After what time must you never feed a mogwai in Gremlins?','Po kolikáté hodině se v Gremlinech nesmí krmit mogwai?'],['Полночь','Північ','Midnight','Půlnoc'],'time'],
+  [['Номер страшной комнаты в фильме «Сияние» (1980)?','Номер страшної кімнати у фільмі «Сяйво» (1980)?','The number of the haunted room in the film The Shining (1980)?','Číslo strašidelného pokoje ve filmu Osvícení (1980)?'],'237','num'],
+  [['Как зовут одержимую девочку в «Изгоняющем дьявола»?','Як звати одержиму дівчинку в «Тому, хто виганяє диявола»?','What is the possessed girl in The Exorcist called?','Jak se jmenuje posedlá dívka ve Vymítači ďábla?'],['Риган','Ріґан','Regan','Regan'],'hchar'],
+  [['Сколько дней даётся после просмотра проклятой кассеты в «Звонке»?','Скільки днів дається після перегляду проклятої касети в «Дзвінку»?','How many days do you have after watching the cursed tape in The Ring?','Kolik dní zbývá po zhlédnutí prokleté kazety v Kruhu?'],'7','num'],
+  [['В каком фильме звучит «Они уже здесь!»?','У якому фільмі звучить «Вони вже тут!»?','Which film has the line “They’re here!”?','Ve kterém filmu zazní „Už jsou tady!“?'],['Полтергейст','Полтерґейст','Poltergeist','Poltergeist'],'mfilm'],
+  [['У какого фильма 1979 года слоган «В космосе никто не услышит твой крик»?','У якого фільму 1979 року слоган «У космосі ніхто не почує твій крик»?','Which 1979 film had the tagline “In space no one can hear you scream”?','Který film z roku 1979 měl slogan „Ve vesmíru tě nikdo neuslyší křičet“?'],['Чужой','Чужий','Alien','Vetřelec'],'mfilm'],
+  [['Как называется остров в «Челюстях»?','Як називається острів у «Щелепах»?','What is the island in Jaws called?','Jak se jmenuje ostrov v Čelistech?'],['Эмити','Еміті','Amity Island','Amity'],'hplace'],
+  [['Кто написал роман «Кэрри»?','Хто написав роман «Керрі»?','Who wrote the novel Carrie?','Kdo napsal román Carrie?'],'Stephen King','writer']]);
+ S('rap',[['Stan (feat. Dido)','Eminem'],['Love the Way You Lie','Eminem & Rihanna'],['Where Is the Love?','The Black Eyed Peas'],['No Diggity','Blackstreet'],['It Was a Good Day','Ice Cube'],['Lollipop','Lil Wayne'],['Crank That (Soulja Boy)','Soulja Boy'],['Low (feat. T-Pain)','Flo Rida'],['Black and Yellow','Wiz Khalifa'],['Bad and Boujee','Migos'],['Fight the Power','Public Enemy'],['C.R.E.A.M.','Wu-Tang Clan'],['Get Ur Freak On','Missy Elliott']]);
+ S('electro',[['Satisfaction','Benny Benassi'],['Call on Me','Eric Prydz'],['Born Slippy .NUXX','Underworld'],['Teardrop','Massive Attack'],['Infinity','Guru Josh'],['Show Me Love','Robin S'],['Midnight City','M83'],['9 PM (Till I Come)','ATB'],['Adagio for Strings','Tiësto']]);
+ P('electro',[[['Какой номер у знаменитой драм-машины Roland TR-…, звучащей в хип-хопе?','Який номер у знаменитої драм-машини Roland TR-…, що звучить у хіп-хопі?','What is the number of the famous Roland TR-… drum machine heard in hip-hop?','Jaké číslo má slavný bicí automat Roland TR-…, který zní v hip-hopu?'],'808','num']]);
+ B.emgame={name:{ru:'Игры по смайликам',uk:'Ігри за смайликами',en:'Games by emoji',cs:'Hry podle emoji'},q:[
+  ['🍄👨🔧🐢','Super Mario'],['🟦🟥🟨⬇️🧱','Tetris'],['🟡👻🍒','Pac-Man'],['⛏️🟩💎🧟','Minecraft'],['🦔💨💍','Sonic the Hedgehog'],['🐦😡🐷','Angry Birds'],
+  ['🚗🔫🌴💰','Grand Theft Auto'],['🔪👨‍🚀🚀🟥','Among Us'],['🪂🏝️🔫🕺','Fortnite'],['⚡🐭🔴⚪','Pokémon'],['🗡️🧝🛡️🔺','The Legend of Zelda'],['🏹👩💀🏺','Tomb Raider'],
+  ['🐺⚔️🧙‍♂️','The Witcher'],['🍬💎🧩','Candy Crush Saga'],['🍉🔪','Fruit Ninja'],['🏃‍♂️🚂💰','Subway Surfers'],['🌻🧟','Plants vs. Zombies'],['🟢💎🏠','The Sims'],
+  ['🦍🛢️👨','Donkey Kong'],['🐸🚗🛣️','Frogger'],['👾🚀','Space Invaders'],['🧟🔫🏚️','Resident Evil'],['🎯🔫💣','Counter-Strike'],['🏎️🍌🐢','Mario Kart'],['🪖🔫🎖️','Call of Duty']]
+  .map(([e,a])=>['Угадай игру по смайликам: '+e,a,'Вгадай гру за смайликами: '+e,a,'Guess the game from emoji: '+e,a,'Uhodni hru podle emoji: '+e,a,'emgame'])};
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
@@ -2049,6 +2094,11 @@ ORD.push(
  O({ru:'Расставьте игры по году выхода (раньше — выше)',uk:'Розставте ігри за роком виходу (раніше — вище)',en:'Order the games by release year (earliest first)',cs:'Seřaďte hry podle roku vydání (nejstarší nahoře)'},
   [['Тетрис','Тетріс','Tetris','Tetris','1984'],['Super Mario Bros.','Super Mario Bros.','Super Mario Bros.','Super Mario Bros.','1985'],['Minecraft','Minecraft','Minecraft','Minecraft','2011'],['GTA V','GTA V','GTA V','GTA V','2013'],['Fortnite','Fortnite','Fortnite','Fortnite','2017']]);
 }
+// ещё космос
+{PICS.space.items.push(['Black_hole','Чёрная дыра','Чорна діра','Black hole','Černá díra'],['Milky_Way','Млечный Путь','Чумацький Шлях','Milky Way','Mléčná dráha'],['Orion_Nebula','Туманность Ориона','Туманність Оріона','Orion Nebula','Mlhovina v Orionu'],
+ ['Hubble_Space_Telescope','Телескоп «Хаббл»','Телескоп «Габбл»','Hubble Space Telescope','Hubbleův vesmírný dalekohled'],['James_Webb_Space_Telescope','Телескоп «Джеймс Уэбб»','Телескоп «Джеймс Вебб»','James Webb Space Telescope','Vesmírný dalekohled Jamese Webba'],
+ ['Ring_Nebula','Туманность Кольцо','Туманність Кільце','Ring Nebula','Prstencová mlhovina'],['Sombrero_Galaxy','Галактика Сомбреро','Галактика Сомбреро','Sombrero Galaxy','Galaxie Sombrero'],['Curiosity_(rover)','Марсоход Curiosity','Марсохід Curiosity','Curiosity rover','Vozítko Curiosity'],
+ ['Space_Shuttle','Спейс шаттл','Спейс шатл','Space Shuttle','Raketoplán'],['Olympus_Mons','Гора Олимп на Марсе','Гора Олімп на Марсі','Olympus Mons','Olympus Mons'],['Aurora','Полярное сияние','Полярне сяйво','Aurora','Polární záře']);}
 // ---------- отрывки (песни, фильмы) ----------
 // строка вопроса может содержать часть «clip: ссылка @начало +секунд [video]»
 function parseTime(s){s=String(s||'').trim();if(!s)return null;let m=s.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/i);if(m&&(m[1]||m[2]||m[3]))return (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);m=s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);if(m)return m[3]!==undefined?m[1]*3600+m[2]*60+(+m[3]):m[1]*60+(+m[2]);return null}
