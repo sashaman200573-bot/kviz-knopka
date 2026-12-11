@@ -628,6 +628,11 @@ Object.assign(L.ru,{next:'Сбросить кнопки',restartQ:'⟲ С 1-го
 Object.assign(L.uk,{next:'Скинути кнопки',restartQ:'⟲ З 1-го питання',restarted:'Починаємо з 1-го питання'});
 Object.assign(L.en,{next:'Reset buttons',restartQ:'⟲ From question 1',restarted:'Starting from question 1'});
 Object.assign(L.cs,{next:'Resetovat tlačítka',restartQ:'⟲ Od 1. otázky',restarted:'Začínáme od 1. otázky'});
+// конец вопросов: итоги, потом обнуление очков и новая игра
+Object.assign(L.ru,{endGame:'🏁 Вопросы закончились: итоги',endReset:'🔄 Обнулить очки и начать новую игру',endDone:'Очки обнулены. Можно начинать новую игру'});
+Object.assign(L.uk,{endGame:'🏁 Питання закінчилися: підсумки',endReset:'🔄 Обнулити бали й почати нову гру',endDone:'Бали обнулено. Можна починати нову гру'});
+Object.assign(L.en,{endGame:'🏁 No more questions: results',endReset:'🔄 Reset scores and start a new game',endDone:'Scores reset. You can start a new game'});
+Object.assign(L.cs,{endGame:'🏁 Otázky došly: výsledky',endReset:'🔄 Vynulovat body a začít novou hru',endDone:'Body vynulovány. Můžete začít novou hru'});
 const NAMES={ru:'RU',uk:'UA',en:'EN',cs:'CZ'};
 const $=id=>document.getElementById(id);
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -3699,6 +3704,7 @@ function startHost(code){
  stepSel.onchange=()=>ls.set('kv_step',stepSel.value);
  // начисление: меняем локально сразу, отправляем всю таблицу одним сообщением после паузы
  let timer=null,busy=false,dirty=false,lockUntil=0;
+ let endStep=0; // конец вопросов: 0 — ещё не нажимали «итоги», 1 — пьедестал показан
  scoresLocked=()=>busy||Date.now()<lockUntil;
  const flush=async()=>{
   if(busy){dirty=true;return} busy=true;
@@ -3844,6 +3850,12 @@ function startHost(code){
  const restartQs=async()=>{curQn=0;curQ='';curAns='';curM=null;stage=null;actDone=-1;finSent=-1;qSigN=0;qSigV=qSig(0);onChange();
   $('hMsg').textContent=t('restarted');setTimeout(()=>{if($('hMsg').textContent===t('restarted'))$('hMsg').textContent=''},4000);
   const ok=await send(code,{t:'round',r:round+1,qn:0,rs:1});if(!ok)$('hCount').textContent=t('sendFail')};
+ // вопросы закончились: 1-е нажатие — пьедестал с итогами, 2-е — очки у всех обнуляются и игра начинается с 1-го вопроса
+
+ const endGame=async()=>{
+  if(!endStep){endStep=1;onChange();if(sorted().some(x=>x.p>0))await startPodium();return}
+  endStep=0;for(const k in scores)scores[k].p=0;lockUntil=0;clearTimeout(timer);flush();$('podium').classList.add('hidden');
+  await restartQs();$('hMsg').textContent=t('endDone');setTimeout(()=>{if($('hMsg').textContent===t('endDone'))$('hMsg').textContent=''},5000)};
  // раздел следующего вопроса; тест «Свой темп» берёт вопросы только своего раунда
  const nextSec=()=>{const {qs}=parseAll();const it=qs[curQn];return it?it.sec:-1};
  const mapOf=(v,f)=>{const o={};for(const k in v)if(v[k][f])o[k]=v[k][f];return o};
@@ -3887,8 +3899,8 @@ function startHost(code){
   const pend=secs.findIndex((s,k)=>k>(stage?stage.n:-1)&&s.first<=nextN), cur=stage&&secs[stage.n], act=cur&&(cur.mode==='f'||cur.mode==='p')&&actDone!==stage.n;
   if(act){b.disabled=false;b.classList.remove('hidden');b.textContent=t(cur.mode==='f'?'finBtn':'podBtn')}
   else if(pend>=0){b.disabled=false;b.classList.remove('hidden');b.textContent=t('nextStage',{s:secs[pend].title})}
-  else if(hostMode==='q'){const n=quizItems().length;b.classList.remove('hidden');b.disabled=!n;b.textContent=n?t('qzStart',{n}):t('qzNoOpts')}
-  else if(nextN<=list.length){b.disabled=false;b.textContent=t('showQ',{n:nextN,m:list.length})}else{b.disabled=true;b.textContent=t('noMoreQ')}
+  else if(hostMode==='q'&&!(list.length&&curQn>=list.length&&quizN)){const n=quizItems().length;b.classList.remove('hidden');b.disabled=!n;b.textContent=n?t('qzStart',{n}):t('qzNoOpts')}
+  else if(nextN<=list.length){endStep=0;b.disabled=false;b.textContent=t('showQ',{n:nextN,m:list.length})}else{b.disabled=false;b.textContent=t(endStep?'endReset':'endGame')}
   setFx($('hQ'),mode==='q'?t('qzRunning',{n:quizN}):pickL(curQ));
   const it=list[curQn-1], ans=mode==='f'?(finA?pickL(finA):''):((it&&(curQ||mode==='s')&&mode!=='q'&&it.a)?it.a:'');
   $('hA').textContent=ans?t('answerL',{a:ans}):'';
@@ -4001,7 +4013,7 @@ function startHost(code){
   for(let i=0;i<lines.length;i++){const l=lines[i].trim();if(!l)continue;if(/^#/.test(l)){groups.push([]);continue}if(!parseLine(l))continue;n++;if(n>curQn)groups[groups.length-1].push(i)}
   let moved=0;for(const g of groups){if(g.length<2)continue;const v=shuffle(g.map(i=>lines[i]));g.forEach((i,k)=>{lines[i]=v[k]});moved+=g.length}
   if(!moved)return;qa.value=lines.join('\n');qa.oninput();const b=$('shuffleQ');b.textContent='✓ '+t('shuffleDone');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=t('shuffleQ')},2500)};
- $('showQ').onclick=async()=>{if(await startStage())return;hostMode==='q'?startQuiz():showQ(curQn+1)};
+ $('showQ').onclick=async()=>{if(await startStage())return;const L0=parseQs().length;if(L0&&curQn>=L0&&(hostMode!=='q'||quizN))return endGame();hostMode==='q'?startQuiz():showQ(curQn+1)};
  $('secAdd').onclick=()=>{const tt=$('secT').value.replace(/[|#\n]/g,' ').trim()||t('stageN',{n:parseAll().secs.length+1});qa.value=(qa.value.trim()?qa.value.replace(/\s+$/,'')+'\n':'')+'# '+tt+' | '+$('secM').value;qa.oninput();$('secT').value=''};
  $('showAns').onclick=async()=>{if(mode==='f'){if(finA)send(code,{t:'reveal',r:round,a:finA});return}const it=parseQs()[curQn-1];if(!it)return;const a=mapOf(it.v,'a');if(!Object.keys(a).length)return;$('showAns').disabled=true;const ok=await send(code,{t:'reveal',r:round,a,...(mode==='o'?oReveal(it,round):{})});$('showAns').disabled=false;if(!ok)$('hCount').textContent=t('sendFail')};
  $('screenLink').href=base()+'#screen-'+code.toLowerCase();
