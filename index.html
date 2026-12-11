@@ -2759,6 +2759,96 @@ const ORD=[
   [Q(['Мне нужна твоя одежда, ботинки и мотоцикл','Мені потрібен твій одяг, черевики і мотоцикл','I need your clothes, your boots and your motorcycle','Potřebuju tvoje oblečení, boty a motorku']),G('Терминатор 2','Термінатор 2','Terminator 2','Terminátor 2'),'qfilm']
  ]);
 }
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const T=(ru,uk,en,cs,rows)=>({name:{ru,uk,en,cs},q:rows.map(x=>R(x[0],x[1],x[2]))});
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ const X=window.QEXTRA=window.QEXTRA||{},add=(t,a)=>{X[t]=(X[t]||[]).concat(a)};
+ add('banimal',[['Ворон','Ворон','A raven','Havran'],['Ослица','Ослиця','A donkey','Oslice'],['Овца','Вівця','A sheep','Ovce']]);
+ add('bmiracle',[['Накормил пять тысяч человек','Нагодував п’ять тисяч людей','Fed five thousand people','Nasytil pět tisíc lidí'],['Прошёл по воде','Пройшов по воді','Walked on water','Chodil po vodě'],['Исцелил слепого','Зцілив сліпого','Healed a blind man','Uzdravil slepce']]);
+ const P=(q,a,ty)=>[q,a,ty];
+ B.bible1=T('Библия: лёгкие','Біблія: легкі','Bible: easy','Bible: lehké',[
+  P(['Кто построил ковчег?','Хто збудував ковчег?','Who built the ark?','Kdo postavil archu?'],G('Ной','Ной','Noah','Noe'),'bperson'),
+  P(['Как звали первого человека?','Як звали першу людину?','What was the first man called?','Jak se jmenoval první člověk?'],G('Адам','Адам','Adam','Adam'),'bperson'),
+  P(['Кто победил великана Голиафа?','Хто переміг велетня Голіята?','Who defeated the giant Goliath?','Kdo porazil obra Goliáše?'],G('Давид','Давид','David','David'),'bperson'),
+  P(['Сколько дней Бог творил мир (не считая дня отдыха)?','Скільки днів Бог творив світ (не рахуючи дня відпочинку)?','How many days did God create the world (not counting the day of rest)?','Kolik dní Bůh tvořil svět (bez dne odpočinku)?'],'6','num'),
+  P(['В каком городе родился Иисус?','У якому місті народився Ісус?','In which town was Jesus born?','Ve kterém městě se narodil Ježíš?'],G('Вифлеем','Віфлеєм','Bethlehem','Betlém'),'bplace'),
+  P(['Кто из учеников предал Иисуса?','Хто з учнів зрадив Ісуса?','Which disciple betrayed Jesus?','Který učedník zradil Ježíše?'],G('Иуда Искариот','Юда Іскаріот','Judas Iscariot','Jidáš Iškariotský'),'bperson'),
+  P(['Кто вывел израильтян из Египта?','Хто вивів ізраїльтян з Єгипту?','Who led the Israelites out of Egypt?','Kdo vyvedl Izraelity z Egypta?'],G('Моисей','Мойсей','Moses','Mojžíš'),'bperson'),
+  P(['Сколько заповедей получил Моисей на скрижалях?','Скільки заповідей отримав Мойсей на скрижалях?','How many commandments did Moses receive on the tablets?','Kolik přikázání dostal Mojžíš na deskách?'],'10','num'),
+  P(['Как звали мать Иисуса?','Як звали матір Ісуса?','What was the name of Jesus’ mother?','Jak se jmenovala Ježíšova matka?'],G('Мария','Марія','Mary','Marie'),'bperson'),
+  P(['В каком саду жили Адам и Ева?','У якому саду жили Адам і Єва?','In which garden did Adam and Eve live?','V jaké zahradě žili Adam a Eva?'],G('Эдем','Едем','Eden','Eden'),'bplace'),
+  P(['Кто соблазнил Еву съесть запретный плод?','Хто спокусив Єву скуштувати заборонений плід?','Who tempted Eve to eat the forbidden fruit?','Kdo svedl Evu, aby snědla zakázané ovoce?'],G('Змей','Змій','The serpent','Had'),'banimal'),
+  P(['Какая птица принесла Ною масличную ветвь?','Який птах приніс Ноєві оливкову гілку?','Which bird brought Noah an olive leaf?','Který pták přinesl Noemovi olivovou ratolest?'],G('Голубь','Голуб','A dove','Holubice'),'banimal'),
+  P(['Кто проглотил пророка Иону?','Хто проковтнув пророка Йону?','What swallowed the prophet Jonah?','Co spolklo proroka Jonáše?'],G('Большая рыба (кит)','Велика риба (кит)','A great fish (whale)','Velká ryba (velryba)'),'banimal'),
+  P(['Кто убил своего брата Авеля?','Хто вбив свого брата Авеля?','Who killed his brother Abel?','Kdo zabil svého bratra Ábela?'],G('Каин','Каїн','Cain','Kain'),'bperson'),
+  P(['Сколько апостолов было у Иисуса?','Скільки апостолів було в Ісуса?','How many apostles did Jesus have?','Kolik apoštolů měl Ježíš?'],'12','num'),
+  P(['Кто крестил Иисуса?','Хто хрестив Ісуса?','Who baptised Jesus?','Kdo pokřtil Ježíše?'],G('Иоанн Креститель','Іван Хреститель','John the Baptist','Jan Křtitel'),'bperson'),
+  P(['В какой реке крестили Иисуса?','У якій річці хрестили Ісуса?','In which river was Jesus baptised?','Ve které řece byl Ježíš pokřtěn?'],G('Иордан','Йордан','The Jordan','Jordán'),'bplace'),
+  P(['Сколько дней и ночей шёл дождь во время потопа?','Скільки днів і ночей ішов дощ під час потопу?','For how many days and nights did it rain during the Flood?','Kolik dní a nocí pršelo při potopě?'],'40','num'),
+  P(['Какой книгой начинается Библия?','Якою книгою починається Біблія?','Which book opens the Bible?','Kterou knihou začíná Bible?'],G('Бытие','Буття','Genesis','Genesis (První kniha Mojžíšova)'),'bbook'),
+  P(['Что Иисус сделал на свадьбе в Кане Галилейской?','Що Ісус зробив на весіллі в Кані Галилейській?','What did Jesus do at the wedding in Cana?','Co udělal Ježíš na svatbě v Káni Galilejské?'],G('Превратил воду в вино','Перетворив воду на вино','Turned water into wine','Proměnil vodu ve víno'),'bmiracle'),
+  P(['Как звали друга Иисуса, которого он воскресил в Вифании?','Як звали друга Ісуса, якого він воскресив у Віфанії?','What was the name of Jesus’ friend raised from the dead in Bethany?','Jak se jmenoval Ježíšův přítel, kterého vzkřísil v Betanii?'],G('Лазарь','Лазар','Lazarus','Lazar'),'bperson'),
+  P(['Чья сила была в длинных волосах?','Чия сила була в довгому волоссі?','Whose strength lay in his long hair?','Čí síla byla v dlouhých vlasech?'],G('Самсон','Самсон','Samson','Samson'),'bperson'),
+  P(['На какой горе Моисей получил заповеди?','На якій горі Мойсей отримав заповіді?','On which mountain did Moses receive the commandments?','Na které hoře dostal Mojžíš přikázání?'],G('Синай','Синай','Mount Sinai','Sinaj'),'bplace'),
+  P(['Как называется вторая часть христианской Библии?','Як називається друга частина християнської Біблії?','What is the second part of the Christian Bible called?','Jak se jmenuje druhá část křesťanské Bible?'],G('Новый Завет','Новий Завіт','The New Testament','Nový zákon'),'bbook')
+ ]);
+ B.bible2=T('Библия: средние','Біблія: середні','Bible: medium','Bible: střední',[
+  P(['Сколько Евангелий в Новом Завете?','Скільки Євангелій у Новому Завіті?','How many Gospels are in the New Testament?','Kolik evangelií je v Novém zákoně?'],'4','num'),
+  P(['Кто был первым царём Израиля?','Хто був першим царем Ізраїлю?','Who was the first king of Israel?','Kdo byl prvním izraelským králem?'],G('Саул','Саул','Saul','Saul'),'bperson'),
+  P(['Какой царь славился мудростью и построил Храм в Иерусалиме?','Який цар славився мудрістю і збудував Храм в Єрусалимі?','Which king was famed for wisdom and built the Temple in Jerusalem?','Který král proslul moudrostí a postavil chrám v Jeruzalémě?'],G('Соломон','Соломон','Solomon','Šalomoun'),'bperson'),
+  P(['Как звали жену Авраама?','Як звали дружину Авраама?','What was Abraham’s wife called?','Jak se jmenovala Abrahamova žena?'],G('Сара','Сара','Sarah','Sára'),'bperson'),
+  P(['Как звали сына Авраама, которого тот должен был принести в жертву?','Як звали сина Авраама, якого той мав принести в жертву?','Which son was Abraham told to sacrifice?','Jak se jmenoval Abrahamův syn, kterého měl obětovat?'],G('Исаак','Ісаак','Isaac','Izák'),'bperson'),
+  P(['Кто продал право первородства за чечевичную похлёбку?','Хто продав право первородства за сочевичну юшку?','Who sold his birthright for a bowl of lentil stew?','Kdo prodal prvorozenství za misku čočky?'],G('Исав','Ісав','Esau','Ezau'),'bperson'),
+  P(['Сколько сыновей было у Иакова?','Скільки синів було в Якова?','How many sons did Jacob have?','Kolik synů měl Jákob?'],'12','num'),
+  P(['Как звали сына Иакова, которого братья продали в Египет?','Як звали сина Якова, якого брати продали в Єгипет?','Which son of Jacob was sold into Egypt by his brothers?','Jak se jmenoval Jákobův syn, kterého bratři prodali do Egypta?'],G('Иосиф','Йосип','Joseph','Josef'),'bperson'),
+  P(['Кто из апостолов трижды отрёкся от Иисуса?','Хто з апостолів тричі зрікся Ісуса?','Which apostle denied Jesus three times?','Který apoštol třikrát zapřel Ježíše?'],G('Пётр','Петро','Peter','Petr'),'bperson'),
+  P(['Как звали римского прокуратора, судившего Иисуса?','Як звали римського прокуратора, що судив Ісуса?','Which Roman governor tried Jesus?','Jak se jmenoval římský místodržitel, který soudil Ježíše?'],G('Понтий Пилат','Понтій Пилат','Pontius Pilate','Pontius Pilát'),'bperson'),
+  P(['Сколько казней обрушилось на Египет?','Скільки кар спіткало Єгипет?','How many plagues struck Egypt?','Kolik ran postihlo Egypt?'],'10','num'),
+  P(['Кого бросили в ров со львами?','Кого кинули в рів із левами?','Who was thrown into the lions’ den?','Koho hodili do lví jámy?'],G('Даниил','Даниїл','Daniel','Daniel'),'bperson'),
+  P(['На каком острове написано Откровение Иоанна?','На якому острові написано Об’явлення Івана?','On which island was the Book of Revelation written?','Na kterém ostrově bylo napsáno Zjevení Janovo?'],G('Патмос','Патмос','Patmos','Patmos'),'bplace'),
+  P(['Какой книгой заканчивается Библия?','Якою книгою закінчується Біблія?','Which book closes the Bible?','Kterou knihou končí Bible?'],G('Откровение (Апокалипсис)','Об’явлення (Апокаліпсис)','Revelation','Zjevení Janovo (Apokalypsa)'),'bbook'),
+  P(['На каких горах остановился Ноев ковчег?','На яких горах зупинився Ноїв ковчег?','On which mountains did Noah’s ark come to rest?','Na kterých horách přistála Noemova archa?'],G('Арарат','Арарат','Ararat','Ararat'),'bplace'),
+  P(['Стены какого города рухнули от звука труб?','Стіни якого міста впали від звуку труб?','Which city’s walls fell at the sound of trumpets?','Hradby kterého města padly při zvuku trub?'],G('Иерихон','Єрихон','Jericho','Jericho'),'bplace'),
+  P(['Какой апостол был сборщиком налогов (мытарем)?','Який апостол був збирачем податків (митарем)?','Which apostle was a tax collector?','Který apoštol byl výběrčím daní (celníkem)?'],G('Матфей','Матвій','Matthew','Matouš'),'bperson'),
+  P(['Какой апостол не поверил в воскресение, пока не увидел раны?','Який апостол не повірив у воскресіння, доки не побачив ран?','Which apostle doubted the resurrection until he saw the wounds?','Který apoštol nevěřil ve vzkříšení, dokud neviděl rány?'],G('Фома','Хома','Thomas','Tomáš'),'bperson'),
+  P(['Кем по профессии был Иосиф, муж Марии?','Ким за фахом був Йосип, чоловік Марії?','What was the trade of Joseph, Mary’s husband?','Jaké řemeslo měl Josef, muž Marie?'],G('Плотник','Тесля','Carpenter','Tesař'),'job'),
+  P(['Кем были Пётр и Андрей до встречи с Иисусом?','Ким були Петро й Андрій до зустрічі з Ісусом?','What were Peter and Andrew before meeting Jesus?','Čím byli Petr a Ondřej, než potkali Ježíše?'],G('Рыбаки','Рибалки','Fishermen','Rybáři'),'job'),
+  P(['Сколькими хлебами Иисус накормил пять тысяч человек?','Скількома хлібами Ісус нагодував п’ять тисяч людей?','With how many loaves did Jesus feed the five thousand?','Kolika chleby nasytil Ježíš pět tisíc lidí?'],'5','num'),
+  P(['Какой апостол раньше звался Савлом и преследовал христиан?','Який апостол раніше звався Савлом і переслідував християн?','Which apostle was once called Saul and persecuted Christians?','Který apoštol se dříve jmenoval Saul a pronásledoval křesťany?'],G('Павел','Павло','Paul','Pavel'),'bperson'),
+  P(['Сколько лет израильтяне скитались по пустыне?','Скільки років ізраїльтяни блукали пустелею?','How many years did the Israelites wander in the desert?','Kolik let bloudili Izraelité pouští?'],'40','num'),
+  P(['На каком языке в основном написан Ветхий Завет?','Якою мовою переважно написаний Старий Завіт?','In which language was most of the Old Testament written?','V jakém jazyce je napsána většina Starého zákona?'],G('Иврит','Іврит','Hebrew','Hebrejština'),'lang')
+ ]);
+ B.bible3=T('Библия: сложные','Біблія: складні','Bible: hard','Bible: těžké',[
+  P(['Кто самый долгоживущий человек в Библии?','Хто найдовше жив у Біблії?','Who is the longest-lived person in the Bible?','Kdo žil v Bibli nejdéle?'],G('Мафусаил','Мафусаїл','Methuselah','Metuzalém'),'bperson'),
+  P(['Сколько лет прожил Мафусаил?','Скільки років прожив Мафусаїл?','How many years did Methuselah live?','Kolik let žil Metuzalém?'],'969','num'),
+  P(['Как звали мать пророка Самуила?','Як звали матір пророка Самуїла?','What was the name of the prophet Samuel’s mother?','Jak se jmenovala matka proroka Samuele?'],G('Анна','Анна','Hannah','Chana'),'bperson'),
+  P(['Кто был отцом Иоанна Крестителя?','Хто був батьком Івана Хрестителя?','Who was the father of John the Baptist?','Kdo byl otcem Jana Křtitele?'],G('Захария','Захарія','Zechariah','Zachariáš'),'bperson'),
+  P(['Как звали тестя Моисея, мадиамского священника?','Як звали тестя Мойсея, мідіянського священника?','What was the name of Moses’ father-in-law, the priest of Midian?','Jak se jmenoval Mojžíšův tchán, midjánský kněz?'],G('Иофор','Їтро','Jethro','Jitro'),'bperson'),
+  P(['Кого избрали апостолом вместо Иуды?','Кого обрали апостолом замість Юди?','Who was chosen as an apostle to replace Judas?','Kdo byl vybrán za apoštola místo Jidáše?'],G('Матфий','Маттій','Matthias','Matěj'),'bperson'),
+  P(['Сколько книг в протестантском Ветхом Завете?','Скільки книг у протестантському Старому Завіті?','How many books are in the Protestant Old Testament?','Kolik knih má protestantský Starý zákon?'],'39','num'),
+  P(['Сколько книг в Новом Завете?','Скільки книг у Новому Завіті?','How many books are in the New Testament?','Kolik knih má Nový zákon?'],'27','num'),
+  P(['Какая книга Библии самая длинная по числу глав?','Яка книга Біблії найдовша за кількістю розділів?','Which book of the Bible has the most chapters?','Která kniha Bible má nejvíc kapitol?'],G('Псалтирь','Псалтир','Psalms','Žalmy'),'bbook'),
+  P(['Сколько псалмов в Псалтири?','Скільки псалмів у Псалтирі?','How many psalms are in the Book of Psalms?','Kolik žalmů je v knize Žalmů?'],'150','num'),
+  P(['Кто считается первым христианским мучеником?','Хто вважається першим християнським мучеником?','Who is considered the first Christian martyr?','Kdo je považován za prvního křesťanského mučedníka?'],G('Стефан','Стефан','Stephen','Štěpán'),'bperson'),
+  P(['Какого пророка взяли на небо в огненной колеснице?','Якого пророка взяли на небо в огняній колісниці?','Which prophet was taken to heaven in a chariot of fire?','Kterého proroka vzal do nebe ohnivý vůz?'],G('Илия','Ілля','Elijah','Eliáš'),'bperson'),
+  P(['Кто после Моисея ввёл израильтян в Землю обетованную?','Хто після Мойсея ввів ізраїльтян у Землю обітовану?','Who led the Israelites into the Promised Land after Moses?','Kdo po Mojžíšovi uvedl Izraelity do zaslíbené země?'],G('Иисус Навин','Ісус Навин','Joshua','Jozue'),'bperson'),
+  P(['Как звали любимую жену Иакова?','Як звали улюблену дружину Якова?','What was the name of Jacob’s beloved wife?','Jak se jmenovala Jákobova milovaná žena?'],G('Рахиль','Рахиль','Rachel','Ráchel'),'bperson'),
+  P(['Как звали брата Моисея, первого первосвященника?','Як звали брата Мойсея, першого первосвященника?','What was the name of Moses’ brother, the first high priest?','Jak se jmenoval Mojžíšův bratr, první velekněz?'],G('Аарон','Аарон','Aaron','Áron'),'bperson'),
+  P(['Какой ангел возвестил Марии о рождении Иисуса?','Який ангел сповістив Марії про народження Ісуса?','Which angel announced Jesus’ birth to Mary?','Který anděl zvěstoval Marii narození Ježíše?'],G('Гавриил','Гавриїл','Gabriel','Gabriel'),'bperson'),
+  P(['По дороге в какой город Савл ослеп и обратился?','Дорогою до якого міста Савл осліп і навернувся?','On the road to which city was Saul blinded and converted?','Na cestě do kterého města Saul oslepl a obrátil se?'],G('Дамаск','Дамаск','Damascus','Damašek'),'bplace'),
+  P(['Какая книга рассказывает о праведнике, потерявшем всё, но не отрёкшемся от Бога?','Яка книга розповідає про праведника, що втратив усе, але не зрікся Бога?','Which book tells of a righteous man who lost everything but kept his faith?','Která kniha vypráví o spravedlivém, který přišel o vše, ale neodvrátil se od Boha?'],G('Книга Иова','Книга Йова','Book of Job','Kniha Jób'),'bbook'),
+  P(['Сколько сребреников получил Иуда за предательство?','Скільки срібняків отримав Юда за зраду?','How many pieces of silver did Judas receive?','Kolik stříbrných dostal Jidáš za zradu?'],'30','num'),
+  P(['Какой вавилонский царь увидел во сне истукан, а Даниил его истолковал?','Який вавилонський цар побачив уві сні статую, а Даниїл його витлумачив?','Which Babylonian king dreamt of a great statue interpreted by Daniel?','Který babylonský král měl sen o soše, který vyložil Daniel?'],G('Навуходоносор','Навуходоносор','Nebuchadnezzar','Nabukadnesar'),'bperson'),
+  P(['Как звали пророчицу, которая была судьёй Израиля?','Як звали пророчицю, що була суддею Ізраїлю?','Which prophetess served as a judge of Israel?','Jak se jmenovala prorokyně, která soudila Izrael?'],G('Девора','Девора','Deborah','Debora'),'bperson'),
+  P(['Как звали моавитянку, прабабушку царя Давида?','Як звали моавітянку, прабабусю царя Давида?','What was the name of the Moabite woman who was King David’s great-grandmother?','Jak se jmenovala Moábka, prababička krále Davida?'],G('Руфь','Рут','Ruth','Rút'),'bperson'),
+  P(['На каком языке изначально написан Новый Завет?','Якою мовою спочатку написаний Новий Завіт?','In which language was the New Testament originally written?','V jakém jazyce byl původně napsán Nový zákon?'],G('Греческий (койне)','Грецька (койне)','Greek (Koine)','Řečtina (koiné)'),'lang'),
+  P(['Как звали жену Урии, ставшую женой Давида?','Як звали дружину Урії, що стала дружиною Давида?','What was the name of Uriah’s wife who became David’s wife?','Jak se jmenovala Uriášova žena, která se stala Davidovou ženou?'],G('Вирсавия','Вірсавія','Bathsheba','Batšeba'),'bperson'),
+  P(['Какой пророк проповедовал в Ниневии?','Який пророк проповідував у Ніневії?','Which prophet preached in Nineveh?','Který prorok kázal v Ninive?'],G('Иона','Йона','Jonah','Jonáš'),'bperson')
+ ]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
