@@ -3943,7 +3943,7 @@ function startHost(code){
  // вопросы закончились: 1-е нажатие — пьедестал с итогами, 2-е — очки у всех обнуляются и игра начинается с 1-го вопроса
 
  const endGame=async()=>{
-  if(!endStep){endStep=1;onChange();if(sorted().some(x=>x.p>0))await startPodium();return}
+  if(!endStep&&sorted().some(x=>x.p>0)){endStep=1;onChange();await startPodium();return}
   endStep=0;for(const k in scores)scores[k].p=0;lockUntil=0;clearTimeout(timer);flush();$('podium').classList.add('hidden');
   await restartQs();$('hMsg').textContent=t('endDone');setTimeout(()=>{if($('hMsg').textContent===t('endDone'))$('hMsg').textContent=''},5000)};
  // раздел следующего вопроса; тест «Свой темп» берёт вопросы только своего раунда
