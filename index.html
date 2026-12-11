@@ -2603,6 +2603,100 @@ const ORD=[
   [['Кто приносит детям яйца на Пасху в Германии и США?','Хто приносить дітям яйця на Великдень у Німеччині та США?','Who brings children eggs at Easter in Germany and the US?','Kdo nosí dětem vajíčka o Velikonocích v Německu a USA?'],G('Пасхальный кролик','Великодній кролик','Easter Bunny','Velikonoční zajíček'),'xmasfig']
  ]);
 }
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const T=(ru,uk,en,cs,rows)=>({name:{ru,uk,en,cs},q:rows.map(x=>R(x[0],x[1],x[2]))});
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ const M=(qs,ty)=>([e,r,u,en,c])=>[qs[0]+e,r,qs[1]+e,u,qs[2]+e,en,qs[3]+e,c,ty];
+ if(B.emfilm)B.emfilm.q.push(...[
+  ['⚔️🏟️🐅🌾','Гладиатор','Гладіатор','Gladiator','Gladiátor'],
+  ['🔪🚿🏨','Психо','Психо','Psycho','Psycho'],
+  ['👰⚔️💛🩸','Убить Билла','Убити Білла','Kill Bill','Kill Bill'],
+  ['🎩🐇✨🧔🧔','Престиж','Престиж','The Prestige','Dokonalý trik'],
+  ['🪓🏨❄️🚪','Сияние','Сяйво','The Shining','Osvícení'],
+  ['👦👻🩺','Шестое чувство','Шосте чуття','The Sixth Sense','Šestý smysl'],
+  ['👶💼👔🍼','Босс-молокосос','Бос-молокосос','The Boss Baby','Mimi šéf'],
+  ['👽🕶️⚫🔫','Люди в чёрном','Люди в чорному','Men in Black','Muži v černém'],
+  ['🐟🔎💙🐙','В поисках Дори','У пошуках Дорі','Finding Dory','Hledá se Dory'],
+  ['🧛🏨🎉👨‍👩‍👧','Монстры на каникулах','Монстри на канікулах','Hotel Transylvania','Hotel Transylvánie'],
+  ['🧑‍🚀🛰️🌍😱','Гравитация','Гравітація','Gravity','Gravitace'],
+  ['🐨🎤🐷🦍','Зверопой','Співай','Sing','Zpívej'],
+  ['🦊🐰🚓🏙️','Зверополис','Зоотрополіс','Zootopia','Zootropolis: Město zvířat'],
+  ['👧⚔️🐉🏯','Мулан','Мулан','Mulan','Mulan'],
+  ['🐶❤️🍝','Леди и Бродяга','Леді та Блудько','Lady and the Tramp','Lady a Tramp'],
+  ['👧🌺👽🐶','Лило и Стич','Ліло і Стіч','Lilo & Stitch','Lilo & Stitch'],
+  ['🧟‍♂️🌍✈️🏃','Война миров Z','Світова війна Z','World War Z','Světová válka Z']
+ ].map(M(['Угадай фильм по смайликам: ','Вгадай фільм за смайликами: ','Guess the film from emoji: ','Uhodni film podle emoji: '],'emfilm')));
+ if(B.emtv)B.emtv.q.push(...[
+  ['🧛‍♀️🧛‍♂️📔','Дневники вампира','Щоденники вампіра','The Vampire Diaries','Upíří deníky'],
+  ['🚔🍩9️⃣9️⃣','Бруклин 9-9','Бруклін 9-9','Brooklyn Nine-Nine','Brooklyn 99'],
+  ['🏰🐉🔥👱‍♀️','Дом дракона','Дім Дракона','House of the Dragon','Rod draka'],
+  ['🚀🖖👽','Звёздный путь','Зоряний шлях','Star Trek','Star Trek'],
+  ['🍕🐢🥷','Черепашки-ниндзя','Черепашки-ніндзя','Teenage Mutant Ninja Turtles','Želvy Ninja'],
+  ['🐶🚒🚓🐾','Щенячий патруль','Щенячий патруль','PAW Patrol','Tlapková patrola'],
+  ['🐷🌧️👢','Свинка Пеппа','Свинка Пеппа','Peppa Pig','Prasátko Peppa'],
+  ['👧🐻🌲','Маша и Медведь','Маша і Ведмідь','Masha and the Bear','Máša a medvěd'],
+  ['🚀🍕🤖📦','Футурама','Футурама','Futurama','Futurama'],
+  ['👔⚖️📁🗽','Форс-мажоры','Форс-мажори','Suits','Kravaťáci']
+ ].map(M(['Угадай сериал по смайликам: ','Вгадай серіал за смайликами: ','Guess the TV series from emoji: ','Uhodni seriál podle emoji: '],'emtv')));
+ const W=(ru,uk,en,cs)=>['Кто я? '+ru,'Хто я? '+uk,'Who am I? '+en,'Kdo jsem? '+cs];
+ B.whoami=T('Кто я? (по подсказкам)','Хто я? (за підказками)','Who am I? (clues)','Kdo jsem? (podle nápověd)',[
+  [W('Родился в Зальцбурге, написал «Волшебную флейту», умер в 35 лет.','Народився в Зальцбурзі, написав «Чарівну флейту», помер у 35 років.','Born in Salzburg, wrote The Magic Flute, died aged 35.','Narodil jsem se v Salcburku, napsal Kouzelnou flétnu, zemřel v 35 letech.'),G('Моцарт','Моцарт','Mozart','Mozart'),'person'],
+  [W('Голландский художник, написал «Звёздную ночь» и «Подсолнухи», отрезал себе часть уха.','Голландський художник, написав «Зоряну ніч» і «Соняшники», відрізав собі частину вуха.','Dutch painter of The Starry Night and Sunflowers who cut off part of his ear.','Nizozemský malíř Hvězdné noci a Slunečnic, uřízl si část ucha.'),G('Винсент ван Гог','Вінсент ван Гог','Vincent van Gogh','Vincent van Gogh'),'person'],
+  [W('Англичанин, открыл закон всемирного тяготения; по легенде, мне на голову упало яблоко.','Англієць, відкрив закон всесвітнього тяжіння; за легендою, мені на голову впало яблуко.','English scientist of universal gravitation; legend says an apple fell on my head.','Angličan, objevil gravitační zákon; podle legendy mi na hlavu spadlo jablko.'),G('Исаак Ньютон','Ісаак Ньютон','Isaac Newton','Isaac Newton'),'person'],
+  [W('Император Франции, проиграл при Ватерлоо, умер на острове Святой Елены.','Імператор Франції, програв під Ватерлоо, помер на острові Святої Єлени.','Emperor of France, lost at Waterloo, died on Saint Helena.','Francouzský císař, prohrál u Waterloo, zemřel na Svaté Heleně.'),G('Наполеон','Наполеон','Napoleon','Napoleon'),'person'],
+  [W('Физик, автор теории относительности и формулы E = mc².','Фізик, автор теорії відносності та формули E = mc².','Physicist behind relativity and E = mc².','Fyzik, autor teorie relativity a vzorce E = mc².'),G('Альберт Эйнштейн','Альберт Ейнштейн','Albert Einstein','Albert Einstein'),'person'],
+  [W('Дважды лауреат Нобелевской премии, открыла полоний и радий.','Двічі лауреатка Нобелівської премії, відкрила полоній і радій.','Two-time Nobel laureate who discovered polonium and radium.','Dvojnásobná nositelka Nobelovy ceny, objevila polonium a radium.'),G('Мария Склодовская-Кюри','Марія Склодовська-Кюрі','Marie Curie','Marie Curie-Skłodowská'),'person'],
+  [W('Написал «Гамлета» и «Макбета», родился в Стратфорде-на-Эйвоне.','Написав «Гамлета» і «Макбета», народився у Стратфорді-на-Ейвоні.','Wrote Hamlet and Macbeth, born in Stratford-upon-Avon.','Napsal Hamleta a Macbetha, narodil se ve Stratfordu nad Avonou.'),G('Уильям Шекспир','Вільям Шекспір','William Shakespeare','William Shakespeare'),'person'],
+  [W('Итальянец, написал «Мону Лизу» и рисовал проекты летательных машин.','Італієць, написав «Мону Лізу» і малював проєкти літальних машин.','Italian who painted the Mona Lisa and sketched flying machines.','Ital, namaloval Monu Lisu a kreslil létací stroje.'),G('Леонардо да Винчи','Леонардо да Вінчі','Leonardo da Vinci','Leonardo da Vinci'),'person'],
+  [W('Мореплаватель из Генуи, в 1492 году доплыл до Америки, думая, что это Индия.','Мореплавець із Генуї, 1492 року доплив до Америки, думаючи, що це Індія.','Genoese navigator who reached America in 1492, thinking it was India.','Mořeplavec z Janova, roku 1492 doplul do Ameriky v domnění, že je to Indie.'),G('Христофор Колумб','Христофор Колумб','Christopher Columbus','Kryštof Kolumbus'),'person'],
+  [W('Украинская поэтесса, автор «Лесной песни», мой портрет на 200 гривнах.','Українська поетеса, авторка «Лісової пісні», мій портрет на 200 гривнях.','Ukrainian poet, author of The Forest Song, on the 200-hryvnia note.','Ukrajinská básnířka, autorka Lesní písně, jsem na bankovce 200 hřiven.'),G('Леся Украинка','Леся Українка','Lesya Ukrainka','Lesja Ukrajinka'),'person'],
+  [W('Поэт и художник, автор «Кобзаря», мой портрет на 100 гривнах.','Поет і художник, автор «Кобзаря», мій портрет на 100 гривнях.','Poet and painter, author of Kobzar, on the 100-hryvnia note.','Básník a malíř, autor Kobzara, jsem na bankovce 100 hřiven.'),G('Тарас Шевченко','Тарас Шевченко','Taras Shevchenko','Taras Ševčenko'),'person'],
+  [W('Чешский король и император, основал университет в Праге, моим именем назван мост.','Чеський король та імператор, заснував університет у Празі, моїм ім’ям названо міст.','Czech king and emperor who founded Prague’s university; a bridge bears my name.','Český král a císař, založil univerzitu v Praze, nese mé jméno most.'),G('Карл IV','Карл IV','Charles IV','Karel IV.'),'person'],
+  [W('Португальский футболист, пятикратный обладатель «Золотого мяча», мой номер 7.','Португальський футболіст, п’ятиразовий володар «Золотого м’яча», мій номер 7.','Portuguese footballer, five-time Ballon d’Or winner, number 7.','Portugalský fotbalista, pětinásobný držitel Zlatého míče, číslo 7.'),G('Криштиану Роналду','Кріштіану Роналду','Cristiano Ronaldo','Cristiano Ronaldo'),'person'],
+  [W('Аргентинец, легенда «Барселоны», в 2022 году выиграл чемпионат мира.','Аргентинець, легенда «Барселони», 2022 року виграв чемпіонат світу.','Argentine Barcelona legend who won the 2022 World Cup.','Argentinec, legenda Barcelony, v roce 2022 vyhrál mistrovství světa.'),G('Лионель Месси','Ліонель Мессі','Lionel Messi','Lionel Messi'),'person'],
+  [W('Последняя царица Египта, была возлюбленной Цезаря и Марка Антония.','Остання цариця Єгипту, була коханою Цезаря та Марка Антонія.','Last queen of Egypt, lover of Caesar and Mark Antony.','Poslední egyptská královna, milenka Caesara a Marka Antonia.'),G('Клеопатра','Клеопатра','Cleopatra','Kleopatra'),'person'],
+  [W('Американец, выпускал «Модель T» на конвейере.','Американець, випускав «Модель T» на конвеєрі.','American who built the Model T on an assembly line.','Američan, vyráběl Model T na montážní lince.'),G('Генри Форд','Генрі Форд','Henry Ford','Henry Ford'),'person'],
+  [W('Ямайский спринтер, рекорд на 100 метров — 9,58 секунды.','Ямайський спринтер, рекорд на 100 метрів — 9,58 секунди.','Jamaican sprinter, 100 m record of 9.58 seconds.','Jamajský sprinter, rekord na 100 m 9,58 sekundy.'),G('Усэйн Болт','Усейн Болт','Usain Bolt','Usain Bolt'),'person'],
+  [W('Сербский теннисист, у меня больше всех мужских титулов Большого шлема.','Сербський тенісист, у мене найбільше чоловічих титулів Великого шолома.','Serbian tennis player with the most men’s Grand Slam titles.','Srbský tenista s nejvíce mužskými grandslamy.'),G('Новак Джокович','Новак Джокович','Novak Djokovic','Novak Djoković'),'person'],
+  [W('Композитор, оглох, но продолжал писать; автор «Оды к радости».','Композитор, оглух, але продовжував писати; автор «Оди до радості».','Composer who went deaf but kept writing; author of the Ode to Joy.','Skladatel, ohluchl, ale dál skládal; autor Ódy na radost.'),G('Людвиг ван Бетховен','Людвіг ван Бетховен','Ludwig van Beethoven','Ludwig van Beethoven'),'person'],
+  [W('Первый президент США, мой портрет на купюре в 1 доллар.','Перший президент США, мій портрет на купюрі в 1 долар.','First US president, on the one-dollar bill.','První prezident USA, jsem na jednodolarové bankovce.'),G('Джордж Вашингтон','Джордж Вашингтон','George Washington','George Washington'),'person'],
+  [W('«Король рок-н-ролла», жил в поместье Грейсленд.','«Король рок-н-ролу», жив у маєтку Ґрейсленд.','The King of Rock and Roll who lived at Graceland.','„Král rokenrolu“, žil v sídle Graceland.'),G('Элвис Пресли','Елвіс Преслі','Elvis Presley','Elvis Presley'),'person'],
+  [W('Норвежец, первым достиг Южного полюса в 1911 году.','Норвежець, першим дістався Південного полюса 1911 року.','Norwegian who first reached the South Pole in 1911.','Nor, který jako první dosáhl jižního pólu v roce 1911.'),G('Руаль Амундсен','Руаль Амундсен','Roald Amundsen','Roald Amundsen'),'person'],
+  [W('Основал Microsoft, потом стал одним из главных филантропов мира.','Заснував Microsoft, потім став одним із головних філантропів світу.','Founded Microsoft, later became a leading philanthropist.','Založil Microsoft, později se stal velkým filantropem.'),G('Билл Гейтс','Білл Гейтс','Bill Gates','Bill Gates'),'person'],
+  [W('Британская писательница, придумала мальчика со шрамом-молнией.','Британська письменниця, вигадала хлопчика зі шрамом-блискавкою.','British author who created the boy with a lightning scar.','Britská spisovatelka, vymyslela chlapce s jizvou ve tvaru blesku.'),G('Джоан Роулинг','Джоан Роулінг','J. K. Rowling','J. K. Rowlingová'),'person']
+ ]);
+ const C=(ru,uk,en,cs)=>['Что их объединяет: '+ru+'?','Що їх об’єднує: '+uk+'?','What links these: '+en+'?','Co je spojuje: '+cs+'?'];
+ B.connect=T('Что их объединяет?','Що їх об’єднує?','What links them?','Co je spojuje?',[
+  [C('Фредди Меркьюри, Брайан Мэй, Роджер Тейлор, Джон Дикон','Фредді Мерк’юрі, Браян Мей, Роджер Тейлор, Джон Дікон','Freddie Mercury, Brian May, Roger Taylor, John Deacon','Freddie Mercury, Brian May, Roger Taylor, John Deacon'),G('Группа Queen','Гурт Queen','The band Queen','Skupina Queen'),'link'],
+  [C('гауда, пармезан, бри, камамбер','гауда, пармезан, брі, камамбер','gouda, parmesan, brie, camembert','gouda, parmazán, brie, camembert'),G('Сыры','Сири','Cheeses','Sýry'),'link'],
+  [C('Ромео и Джульетта, Гамлет, Отелло, Макбет','Ромео і Джульєтта, Гамлет, Отелло, Макбет','Romeo and Juliet, Hamlet, Othello, Macbeth','Romeo a Julie, Hamlet, Othello, Macbeth'),G('Пьесы Шекспира','П’єси Шекспіра','Shakespeare plays','Shakespearovy hry'),'link'],
+  [C('пики, черви, бубны, трефы','піки, чирви, бубни, трефи','spades, hearts, diamonds, clubs','piky, srdce, káry, kříže'),G('Масти игральных карт','Масті гральних карт','Playing card suits','Barvy hracích karet'),'link'],
+  [C('Овен, Телец, Близнецы, Рак','Овен, Телець, Близнюки, Рак','Aries, Taurus, Gemini, Cancer','Beran, Býk, Blíženci, Rak'),G('Знаки зодиака','Знаки зодіаку','Zodiac signs','Znamení zvěrokruhu'),'link'],
+  [C('Леонардо, Рафаэль, Донателло, Микеланджело','Леонардо, Рафаель, Донателло, Мікеланджело','Leonardo, Raphael, Donatello, Michelangelo','Leonardo, Raffael, Donatello, Michelangelo'),G('Черепашки-ниндзя (и художники)','Черепашки-ніндзя (і художники)','Ninja Turtles (and painters)','Želvy Ninja (a malíři)'),'link'],
+  [C('Тор, Локи, Один, Фрейя','Тор, Локі, Одін, Фрея','Thor, Loki, Odin, Freyja','Thór, Loki, Ódin, Freyja'),G('Скандинавские боги','Скандинавські боги','Norse gods','Severští bohové'),'link'],
+  [C('Нео, Морфеус, Тринити, агент Смит','Нео, Морфеус, Триніті, агент Сміт','Neo, Morpheus, Trinity, Agent Smith','Neo, Morpheus, Trinity, agent Smith'),G('Фильм «Матрица»','Фільм «Матриця»','The Matrix','Film Matrix'),'link'],
+  [C('Гарри, Рон, Гермиона, Невилл','Гаррі, Рон, Герміона, Невіл','Harry, Ron, Hermione, Neville','Harry, Ron, Hermiona, Neville'),G('Факультет Гриффиндор','Гуртожиток Ґрифіндор','Gryffindor house','Kolej Nebelvír'),'link'],
+  [C('пешка, ладья, слон, ферзь','пішак, тура, слон, ферзь','pawn, rook, bishop, queen','pěšec, věž, střelec, dáma'),G('Шахматные фигуры','Шахові фігури','Chess pieces','Šachové figurky'),'link'],
+  [C('Вена, Братислава, Будапешт, Белград','Відень, Братислава, Будапешт, Белград','Vienna, Bratislava, Budapest, Belgrade','Vídeň, Bratislava, Budapešť, Bělehrad'),G('Столицы на Дунае','Столиці на Дунаї','Capitals on the Danube','Hlavní města na Dunaji'),'link'],
+  [C('Ио, Европа, Ганимед, Каллисто','Іо, Європа, Ганімед, Каллісто','Io, Europa, Ganymede, Callisto','Io, Europa, Ganymedes, Callisto'),G('Спутники Юпитера','Супутники Юпітера','Moons of Jupiter','Měsíce Jupiteru'),'link'],
+  [C('Эверест, К2, Канченджанга, Лхоцзе','Еверест, K2, Канченджанга, Лхоцзе','Everest, K2, Kangchenjunga, Lhotse','Everest, K2, Kančendženga, Lhoce'),G('Горы выше 8000 метров','Гори понад 8000 метрів','Mountains over 8,000 m','Hory nad 8000 metrů'),'link'],
+  [C('гривна, злотый, крона, форинт','гривня, злотий, крона, форинт','hryvnia, złoty, koruna, forint','hřivna, zlotý, koruna, forint'),G('Валюты','Валюти','Currencies','Měny'),'link'],
+  [C('сопрано, альт, тенор, бас','сопрано, альт, тенор, бас','soprano, alto, tenor, bass','soprán, alt, tenor, bas'),G('Певческие голоса','Співочі голоси','Singing voices','Pěvecké hlasy'),'link'],
+  [C('Эверест, Аконкагуа, Денали, Килиманджаро','Еверест, Аконкаґуа, Деналі, Кіліманджаро','Everest, Aconcagua, Denali, Kilimanjaro','Everest, Aconcagua, Denali, Kilimandžáro'),G('Высшие точки континентов','Найвищі точки континентів','Highest peaks of continents','Nejvyšší hory kontinentů'),'link'],
+  [C('Ахиллес, Одиссей, Гектор, Агамемнон','Ахілл, Одіссей, Гектор, Агамемнон','Achilles, Odysseus, Hector, Agamemnon','Achilleus, Odysseus, Hektór, Agamemnón'),G('Герои Троянской войны','Герої Троянської війни','Heroes of the Trojan War','Hrdinové trójské války'),'link'],
+  [C('до, ре, ми, фа','до, ре, мі, фа','do, re, mi, fa','do, re, mi, fa'),G('Ноты','Ноти','Musical notes','Noty'),'link'],
+  [C('Mercedes, BMW, Audi, Porsche','Mercedes, BMW, Audi, Porsche','Mercedes, BMW, Audi, Porsche','Mercedes, BMW, Audi, Porsche'),G('Немецкие автомарки','Німецькі автомарки','German car brands','Německé automobilky'),'link'],
+  [C('красный, оранжевый, жёлтый, зелёный','червоний, помаранчевий, жовтий, зелений','red, orange, yellow, green','červená, oranžová, žlutá, zelená'),G('Цвета радуги','Кольори веселки','Colours of the rainbow','Barvy duhy'),'link'],
+  [C('Меркурий, Венера, Марс, Юпитер','Меркурій, Венера, Марс, Юпітер','Mercury, Venus, Mars, Jupiter','Merkur, Venuše, Mars, Jupiter'),G('Планеты','Планети','Planets','Planety'),'link'],
+  [C('Амазонка, Нил, Янцзы, Миссисипи','Амазонка, Ніл, Янцзи, Міссісіпі','Amazon, Nile, Yangtze, Mississippi','Amazonka, Nil, Jang-c’-ťiang, Mississippi'),G('Великие реки','Великі річки','Great rivers','Velké řeky'),'link'],
+  [C('Бах, Вивальди, Гендель','Бах, Вівальді, Гендель','Bach, Vivaldi, Handel','Bach, Vivaldi, Händel'),G('Композиторы барокко','Композитори бароко','Baroque composers','Barokní skladatelé'),'link'],
+  [C('Цельсий, Фаренгейт, Кельвин','Цельсій, Фаренгейт, Кельвін','Celsius, Fahrenheit, Kelvin','Celsius, Fahrenheit, Kelvin'),G('Шкалы температуры','Шкали температури','Temperature scales','Teplotní stupnice'),'link'],
+  [C('Симба, Нала, Муфаса, Шрам','Сімба, Нала, Муфаса, Шрам','Simba, Nala, Mufasa, Scar','Simba, Nala, Mufasa, Scar'),G('«Король Лев»','«Король Лев»','The Lion King','Lví král'),'link']
+ ]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
@@ -3004,6 +3098,38 @@ ORD.push(
  O({ru:'Расставьте по температуре (холоднее — выше)',uk:'Розставте за температурою (холодніше — вище)',en:'Order by temperature (coldest first)',cs:'Seřaďte podle teploty (nejchladnější nahoře)'},
   [['Абсолютный ноль','Абсолютний нуль','Absolute zero','Absolutní nula','−273 °C'],['Замерзание воды','Замерзання води','Water freezes','Bod mrazu vody','0 °C'],['Тело человека','Тіло людини','Human body','Lidské tělo','37 °C'],['Кипение воды','Кипіння води','Water boils','Bod varu vody','100 °C'],['Поверхность Солнца','Поверхня Сонця','Sun’s surface','Povrch Slunce','5500 °C']]);
 }
+NUM.push(
+  ['Сколько метров в одной миле (примерно)?','Скільки метрів в одній милі (приблизно)?','How many metres are in a mile (roughly)?','Kolik metrů má jedna míle (přibližně)?',1609],
+  ['В каком году до н. э., по преданию, основан Рим?','У якому році до н. е., за переказом, засновано Рим?','In what year BC, by legend, was Rome founded?','Ve kterém roce př. n. l. byl podle pověsti založen Řím?',753],
+  ['В каком году открыли Эйфелеву башню?','У якому році відкрили Ейфелеву вежу?','In what year did the Eiffel Tower open?','Ve kterém roce byla otevřena Eiffelova věž?',1889],
+  ['Сколько часов в неделе?','Скільки годин у тижні?','How many hours are in a week?','Kolik hodin má týden?',168],
+  ['Сколько лет длилась Столетняя война?','Скільки років тривала Столітня війна?','How many years did the Hundred Years’ War last?','Kolik let trvala stoletá válka?',116],
+  ['В каком году пал Константинополь?','У якому році впав Константинополь?','In what year did Constantinople fall?','Ve kterém roce padla Konstantinopol?',1453],
+  ['Высота Монблана, в метрах?','Висота Монблану, у метрах?','Height of Mont Blanc, in metres?','Výška Mont Blancu, v metrech?',4806],
+  ['Сколько миллиардов людей живёт на Земле (2024)?','Скільки мільярдів людей живе на Землі (2024)?','How many billion people live on Earth (2024)?','Kolik miliard lidí žije na Zemi (2024)?',8],
+  ['Наибольшая глубина Байкала, в метрах?','Найбільша глибина Байкалу, у метрах?','Maximum depth of Lake Baikal, in metres?','Největší hloubka Bajkalu, v metrech?',1642],
+  ['Длина экватора Земли, в километрах?','Довжина екватора Землі, у кілометрах?','Length of the Earth’s equator, in km?','Délka zemského rovníku, v kilometrech?',40075],
+  ['Сколько звёзд на флаге США?','Скільки зірок на прапорі США?','How many stars are on the US flag?','Kolik hvězd je na vlajce USA?',50],
+  ['Сколько лет правила Елизавета II?','Скільки років правила Єлизавета II?','How many years did Elizabeth II reign?','Kolik let vládla Alžběta II.?',70],
+  ['В каком году основан Карлов университет в Праге?','У якому році заснований Карлів університет у Празі?','In what year was Charles University in Prague founded?','Ve kterém roce byla založena Univerzita Karlova?',1348],
+  ['Со сколькими странами граничит Германия?','З якою кількістю країн межує Німеччина?','How many countries border Germany?','S kolika státy sousedí Německo?',9],
+  ['Длина Днепра, в километрах?','Довжина Дніпра, у кілометрах?','Length of the Dnipro, in km?','Délka Dněpru, v kilometrech?',2201],
+  ['Максимальная скорость гепарда, км/ч (примерно)?','Максимальна швидкість гепарда, км/год (приблизно)?','Top speed of a cheetah, km/h (roughly)?','Nejvyšší rychlost geparda, km/h (přibližně)?',110],
+  ['В каком году вышла игра Super Mario Bros.?','У якому році вийшла гра Super Mario Bros.?','In what year was Super Mario Bros. released?','Ve kterém roce vyšla hra Super Mario Bros.?',1985],
+  ['Возраст Земли, в миллиардах лет?','Вік Землі, у мільярдах років?','Age of the Earth, in billions of years?','Stáří Země, v miliardách let?',4.5],
+  ['Сколько этажей в Бурдж-Халифе?','Скільки поверхів у Бурдж-Халіфі?','How many floors does the Burj Khalifa have?','Kolik pater má Burdž Chalífa?',163],
+  ['Сколько процентов тела взрослого человека — вода (примерно)?','Скільки відсотків тіла дорослої людини — вода (приблизно)?','What percentage of an adult body is water (roughly)?','Kolik procent těla dospělého člověka tvoří voda (přibližně)?',60],
+  ['Наибольшая глубина Чёрного моря, в метрах?','Найбільша глибина Чорного моря, у метрах?','Maximum depth of the Black Sea, in metres?','Největší hloubka Černého moře, v metrech?',2212],
+  ['Сколько градусов в сумме углов треугольника?','Скільки градусів у сумі кутів трикутника?','How many degrees do a triangle’s angles add up to?','Kolik stupňů je součet úhlů trojúhelníku?',180],
+  ['В каком году основан Netflix?','У якому році заснований Netflix?','In what year was Netflix founded?','Ve kterém roce byl založen Netflix?',1997],
+  ['В каком году вышла первая книга о Гарри Поттере?','У якому році вийшла перша книжка про Гаррі Поттера?','In what year was the first Harry Potter book published?','Ve kterém roce vyšla první kniha o Harrym Potterovi?',1997],
+  ['Сколько дней в високосном году?','Скільки днів у високосному році?','How many days are in a leap year?','Kolik dní má přestupný rok?',366],
+  ['Сколько пересечений на доске для игры в го (19×19)?','Скільки перетинів на дошці для го (19×19)?','How many points are on a 19×19 Go board?','Kolik průsečíků má deska go 19×19?',361],
+  ['Сколько лет назад вымерли динозавры, в миллионах?','Скільки років тому вимерли динозаври, у мільйонах?','How many million years ago did the dinosaurs die out?','Před kolika miliony let vyhynuli dinosauři?',66],
+  ['Сколько секунд в сутках?','Скільки секунд у добі?','How many seconds are in a day?','Kolik sekund má den?',86400],
+  ['Высота Пизанской башни, в метрах (примерно)?','Висота Пізанської вежі, у метрах (приблизно)?','Height of the Leaning Tower of Pisa, in metres (roughly)?','Výška šikmé věže v Pise, v metrech (přibližně)?',56],
+  ['В каком году закончилась Тридцатилетняя война?','У якому році закінчилася Тридцятилітня війна?','In what year did the Thirty Years’ War end?','Ve kterém roce skončila třicetiletá válka?',1648]
+);
 // ---------- отрывки (песни, фильмы) ----------
 // строка вопроса может содержать часть «clip: ссылка @начало +секунд [video]»
 function parseTime(s){s=String(s||'').trim();if(!s)return null;let m=s.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/i);if(m&&(m[1]||m[2]||m[3]))return (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);m=s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);if(m)return m[3]!==undefined?m[1]*3600+m[2]*60+(+m[3]):m[1]*60+(+m[2]);return null}
