@@ -2510,6 +2510,99 @@ const ORD=[
   [['Из какой страны диджей Darude?','З якої країни діджей Darude?','Which country is DJ Darude from?','Z jaké země je DJ Darude?'],G('Финляндия','Фінляндія','Finland','Finsko'),'country']
  ]);
 }
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const T=(ru,uk,en,cs,rows)=>({name:{ru,uk,en,cs},q:rows.map(x=>R(x[0],x[1],x[2]))});
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ const X=window.QEXTRA=window.QEXTRA||{},add=(t,a)=>{X[t]=(X[t]||[]).concat(a)};
+ add('techpart',[['Материнская плата','Материнська плата','Motherboard','Základní deska'],['Блок питания','Блок живлення','Power supply','Zdroj']]);
+ add('techterm',[['CSS','CSS','CSS','CSS'],['URL','URL','URL','URL'],['USB','USB','USB','USB'],['Wi-Fi','Wi-Fi','Wi-Fi','Wi-Fi'],['Вирус','Вірус','Virus','Virus']]);
+ add('month',[['Январь','Січень','January','Leden'],['Ноябрь','Листопад','November','Listopad'],['Октябрь','Жовтень','October','Říjen'],['Март','Березень','March','Březen']]);
+ add('color',[['Красный','Червоний','Red','Červená'],['Синий','Синій','Blue','Modrá'],['Оранжевый','Помаранчевий','Orange','Oranžová'],['Фиолетовый','Фіолетовий','Purple','Fialová']]);
+ add('xmasfig',[['Дед Мороз','Дід Мороз','Ded Moroz','Děda Mráz'],['Санта-Клаус','Санта-Клаус','Santa Claus','Santa Claus']]);
+ add('dcchar',[['Бэйн','Бейн','Bane','Bane'],['Женщина-кошка','Жінка-кішка','Catwoman','Catwoman']]);
+ B.tech=T('Компьютеры и интернет','Комп’ютери та інтернет','Computers & internet','Počítače a internet',[
+  [['Кто основал Apple вместе со Стивом Возняком?','Хто заснував Apple разом зі Стівом Возняком?','Who founded Apple with Steve Wozniak?','Kdo založil Apple se Stevem Wozniakem?'],G('Стив Джобс','Стів Джобс','Steve Jobs','Steve Jobs'),'person'],
+  [['Кто основал Facebook?','Хто заснував Facebook?','Who founded Facebook?','Kdo založil Facebook?'],G('Марк Цукерберг','Марк Цукерберг','Mark Zuckerberg','Mark Zuckerberg'),'person'],
+  [['Кто основал Amazon?','Хто заснував Amazon?','Who founded Amazon?','Kdo založil Amazon?'],G('Джефф Безос','Джефф Безос','Jeff Bezos','Jeff Bezos'),'person'],
+  [['Кто придумал Всемирную паутину (WWW)?','Хто придумав Всесвітню павутину (WWW)?','Who invented the World Wide Web?','Kdo vymyslel World Wide Web?'],G('Тим Бернерс-Ли','Тім Бернерс-Лі','Tim Berners-Lee','Tim Berners-Lee'),'person'],
+  [['Кто основал Google вместе с Сергеем Брином?','Хто заснував Google разом із Сергієм Бріном?','Who founded Google with Sergey Brin?','Kdo založil Google se Sergejem Brinem?'],G('Ларри Пейдж','Ларрі Пейдж','Larry Page','Larry Page'),'person'],
+  [['Кто создал ядро Linux?','Хто створив ядро Linux?','Who created the Linux kernel?','Kdo vytvořil jádro Linuxu?'],G('Линус Торвальдс','Лінус Торвальдс','Linus Torvalds','Linus Torvalds'),'person'],
+  [['Кто основал SpaceX?','Хто заснував SpaceX?','Who founded SpaceX?','Kdo založil SpaceX?'],G('Илон Маск','Ілон Маск','Elon Musk','Elon Musk'),'person'],
+  [['Какая компания владеет YouTube?','Яка компанія володіє YouTube?','Which company owns YouTube?','Která firma vlastní YouTube?'],'Google','company'],
+  [['Какая компания создала Windows?','Яка компанія створила Windows?','Which company created Windows?','Která firma vytvořila Windows?'],'Microsoft','company'],
+  [['Какая компания купила Instagram в 2012 году?','Яка компанія купила Instagram у 2012 році?','Which company bought Instagram in 2012?','Která firma koupila Instagram v roce 2012?'],'Facebook (Meta)','company'],
+  [['Какая компания создала ChatGPT?','Яка компанія створила ChatGPT?','Which company created ChatGPT?','Která firma vytvořila ChatGPT?'],'OpenAI','company'],
+  [['Какая компания выпускает приставку PlayStation?','Яка компанія випускає приставку PlayStation?','Which company makes the PlayStation?','Která firma vyrábí PlayStation?'],'Sony','company'],
+  [['Сколько бит в одном байте?','Скільки бітів в одному байті?','How many bits are in a byte?','Kolik bitů má jeden bajt?'],'8','num'],
+  [['В каком году вышел первый iPhone?','У якому році вийшов перший iPhone?','In what year was the first iPhone released?','Ve kterém roce vyšel první iPhone?'],'2007','num'],
+  [['В каком году основан Google?','У якому році заснований Google?','In what year was Google founded?','Ve kterém roce byl založen Google?'],'1998','num'],
+  [['В каком году появилась Википедия?','У якому році з’явилася Вікіпедія?','In what year was Wikipedia launched?','Ve kterém roce vznikla Wikipedie?'],'2001','num'],
+  [['Как называется язык разметки веб-страниц?','Як називається мова розмітки вебсторінок?','What is the markup language of web pages called?','Jak se jmenuje značkovací jazyk webových stránek?'],'HTML','techterm'],
+  [['Как по-русски в шутку называют значок @?','Як українською жартома називають значок @?','What is the @ symbol called in English?','Jak se česky říká znaku @?'],G('Собака','Равлик','At sign','Zavináč'),'techterm'],
+  [['Как называется вредоносная программа, которая притворяется полезной?','Як називається шкідлива програма, що прикидається корисною?','What is malware that pretends to be useful called?','Jak se jmenuje škodlivý program, který se tváří užitečně?'],G('Троян','Троян','Trojan','Trojský kůň'),'techterm'],
+  [['Как называется «мозг» компьютера (CPU)?','Як називається «мозок» комп’ютера (CPU)?','What is the “brain” of a computer (CPU) called?','Jak se říká „mozku“ počítače (CPU)?'],G('Процессор','Процесор','Processor','Procesor'),'techpart'],
+  [['Какая деталь компьютера отвечает за графику (GPU)?','Яка деталь комп’ютера відповідає за графіку (GPU)?','Which computer part handles graphics (GPU)?','Která součástka počítače má na starosti grafiku (GPU)?'],G('Видеокарта','Відеокарта','Graphics card','Grafická karta'),'techpart'],
+  [['Как называется память компьютера RAM?','Як називається пам’ять комп’ютера RAM?','What is RAM called in full?','Jak se česky říká paměti RAM?'],G('Оперативная память','Оперативна пам’ять','Random-access memory','Operační paměť'),'techpart'],
+  [['Из какой страны компания Nokia?','З якої країни компанія Nokia?','Which country is Nokia from?','Z jaké země je firma Nokia?'],G('Финляндия','Фінляндія','Finland','Finsko'),'country'],
+  [['Из какой страны компания Samsung?','З якої країни компанія Samsung?','Which country is Samsung from?','Z jaké země je firma Samsung?'],G('Южная Корея','Південна Корея','South Korea','Jižní Korea'),'country']
+ ]);
+ B.dc=T('Супергерои DC','Супергерої DC','DC superheroes','Superhrdinové DC',[
+  [['Как настоящее имя Бэтмена?','Яке справжнє ім’я Бетмена?','What is Batman’s real name?','Jak se Batman doopravdy jmenuje?'],G('Брюс Уэйн','Брюс Вейн','Bruce Wayne','Bruce Wayne'),'dcchar'],
+  [['Под каким именем Супермен живёт среди людей?','Під яким ім’ям Супермен живе серед людей?','What name does Superman use among people?','Pod jakým jménem žije Superman mezi lidmi?'],G('Кларк Кент','Кларк Кент','Clark Kent','Clark Kent'),'dcchar'],
+  [['Как зовут дворецкого Бэтмена?','Як звати дворецького Бетмена?','What is Batman’s butler called?','Jak se jmenuje Batmanův komorník?'],G('Альфред','Альфред','Alfred','Alfred'),'dcchar'],
+  [['Как зовут главного врага Бэтмена — злодея-клоуна?','Як звати головного ворога Бетмена — лиходія-клоуна?','Who is Batman’s clown archenemy?','Jak se jmenuje Batmanův úhlavní nepřítel klaun?'],G('Джокер','Джокер','The Joker','Joker'),'dcchar'],
+  [['Как зовут лысого миллиардера — врага Супермена?','Як звати лисого мільярдера — ворога Супермена?','Who is Superman’s bald billionaire enemy?','Jak se jmenuje holohlavý miliardář, Supermanův nepřítel?'],G('Лекс Лютор','Лекс Лютор','Lex Luthor','Lex Luthor'),'dcchar'],
+  [['Как настоящее имя Чудо-женщины?','Яке справжнє ім’я Чудо-жінки?','What is Wonder Woman’s real name?','Jak se doopravdy jmenuje Wonder Woman?'],G('Диана Принс','Діана Принс','Diana Prince','Diana Prince'),'dcchar'],
+  [['Как настоящее имя Флэша в фильмах DC?','Яке справжнє ім’я Флеша у фільмах DC?','What is the Flash’s real name in the DC films?','Jak se doopravdy jmenuje Flash ve filmech DC?'],G('Барри Аллен','Баррі Аллен','Barry Allen','Barry Allen'),'dcchar'],
+  [['Как зовут юного помощника Бэтмена?','Як звати юного помічника Бетмена?','What is Batman’s young sidekick called?','Jak se jmenuje Batmanův mladý pomocník?'],G('Робин','Робін','Robin','Robin'),'dcchar'],
+  [['Как зовут подругу Джокера в фильме «Отряд самоубийц»?','Як звати подругу Джокера у фільмі «Загін самогубців»?','What is the Joker’s girlfriend called in Suicide Squad?','Jak se jmenuje Jokerova přítelkyně ve filmu Sebevražedný oddíl?'],G('Харли Квинн','Гарлі Квінн','Harley Quinn','Harley Quinn'),'dcchar'],
+  [['Как зовут журналистку, возлюбленную Супермена?','Як звати журналістку, кохану Супермена?','What is the journalist Superman loves called?','Jak se jmenuje novinářka, Supermanova láska?'],G('Лоис Лейн','Лоїс Лейн','Lois Lane','Lois Lane'),'dcchar'],
+  [['Как называется родная планета Супермена?','Як називається рідна планета Супермена?','What is Superman’s home planet called?','Jak se jmenuje Supermanova domovská planeta?'],G('Криптон','Криптон','Krypton','Krypton'),'dcplace'],
+  [['В каком городе живёт Бэтмен?','У якому місті живе Бетмен?','Which city does Batman live in?','Ve kterém městě žije Batman?'],G('Готэм','Ґотем','Gotham City','Gotham City'),'dcplace'],
+  [['В каком городе работает Кларк Кент?','У якому місті працює Кларк Кент?','In which city does Clark Kent work?','Ve kterém městě pracuje Clark Kent?'],G('Метрополис','Метрополіс','Metropolis','Metropolis'),'dcplace'],
+  [['С какого острова родом Чудо-женщина?','З якого острова родом Чудо-жінка?','Which island is Wonder Woman from?','Z jakého ostrova pochází Wonder Woman?'],G('Темискира','Феміскіра','Themyscira','Themyscira'),'dcplace'],
+  [['Как называется тайное убежище Бэтмена?','Як називається таємна схованка Бетмена?','What is Batman’s secret hideout called?','Jak se jmenuje Batmanův tajný úkryt?'],G('Бэтпещера','Бетпечера','Batcave','Batcave'),'dcplace'],
+  [['Какой минерал ослабляет Супермена?','Який мінерал послаблює Супермена?','Which mineral weakens Superman?','Který minerál oslabuje Supermana?'],G('Криптонит','Криптоніт','Kryptonite','Kryptonit'),'stone'],
+  [['Как называется команда героев DC с Бэтменом и Суперменом?','Як називається команда героїв DC з Бетменом і Суперменом?','What is the DC team with Batman and Superman called?','Jak se jmenuje tým hrdinů DC s Batmanem a Supermanem?'],G('Лига справедливости','Ліга справедливості','Justice League','Liga spravedlnosti'),'mcuorg'],
+  [['Кто сыграл Бэтмена в «Тёмном рыцаре» (2008)?','Хто зіграв Бетмена в «Темному лицарі» (2008)?','Who played Batman in The Dark Knight (2008)?','Kdo hrál Batmana ve filmu Temný rytíř (2008)?'],G('Кристиан Бейл','Крістіан Бейл','Christian Bale','Christian Bale'),'actor'],
+  [['Кто сыграл Джокера в «Тёмном рыцаре»?','Хто зіграв Джокера в «Темному лицарі»?','Who played the Joker in The Dark Knight?','Kdo hrál Jokera ve filmu Temný rytíř?'],G('Хит Леджер','Гіт Леджер','Heath Ledger','Heath Ledger'),'actor'],
+  [['Кто сыграл Джокера в фильме «Джокер» (2019)?','Хто зіграв Джокера у фільмі «Джокер» (2019)?','Who played the Joker in Joker (2019)?','Kdo hrál Jokera ve filmu Joker (2019)?'],G('Хоакин Феникс','Хоакін Фенікс','Joaquin Phoenix','Joaquin Phoenix'),'actor'],
+  [['Кто сыграл Чудо-женщину в фильме 2017 года?','Хто зіграв Чудо-жінку у фільмі 2017 року?','Who played Wonder Woman in the 2017 film?','Kdo hrál Wonder Woman ve filmu z roku 2017?'],G('Галь Гадот','Галь Гадот','Gal Gadot','Gal Gadot'),'actor'],
+  [['Кто сыграл Супермена в «Человеке из стали» (2013)?','Хто зіграв Супермена в «Людині зі сталі» (2013)?','Who played Superman in Man of Steel (2013)?','Kdo hrál Supermana ve filmu Muž z oceli (2013)?'],G('Генри Кавилл','Генрі Кавілл','Henry Cavill','Henry Cavill'),'actor'],
+  [['Кто сыграл Аквамена?','Хто зіграв Аквамена?','Who played Aquaman?','Kdo hrál Aquamana?'],G('Джейсон Момоа','Джейсон Момоа','Jason Momoa','Jason Momoa'),'actor'],
+  [['Кто сыграл Бэтмена в фильме «Бэтмен» (2022)?','Хто зіграв Бетмена у фільмі «Бетмен» (2022)?','Who played Batman in The Batman (2022)?','Kdo hrál Batmana ve filmu Batman (2022)?'],G('Роберт Паттинсон','Роберт Паттінсон','Robert Pattinson','Robert Pattinson'),'actor']
+ ]);
+ B.holiday=T('Праздники мира','Свята світу','World holidays','Svátky světa',[
+  [['Какой праздник отмечают 31 октября?','Яке свято відзначають 31 жовтня?','Which holiday is on 31 October?','Který svátek se slaví 31. října?'],G('Хэллоуин','Гелловін','Halloween','Halloween'),'hol'],
+  [['Какой индийский праздник называют «праздником огней»?','Яке індійське свято називають «святом вогнів»?','Which Indian holiday is called the “festival of lights”?','Kterému indickému svátku se říká „svátek světel“?'],G('Дивали','Дівалі','Diwali','Dívalí'),'hol'],
+  [['Какой праздник отмечают 14 февраля?','Яке свято відзначають 14 лютого?','Which holiday is on 14 February?','Který svátek se slaví 14. února?'],G('День святого Валентина','День святого Валентина','Valentine’s Day','Svatý Valentýn'),'hol'],
+  [['Какой ирландский праздник отмечают 17 марта?','Яке ірландське свято відзначають 17 березня?','Which Irish holiday is on 17 March?','Který irský svátek se slaví 17. března?'],G('День святого Патрика','День святого Патрика','St Patrick’s Day','Den svatého Patrika'),'hol'],
+  [['Какой праздник отмечают крашеными яйцами?','Яке свято відзначають фарбованими яйцями?','Which holiday is celebrated with painted eggs?','Který svátek se slaví malovanými vajíčky?'],G('Пасха','Великдень','Easter','Velikonoce'),'hol'],
+  [['Какой главный праздник Китая отмечают с драконами и фейерверками?','Яке головне свято Китаю відзначають із драконами та феєрверками?','Which main Chinese holiday has dragons and fireworks?','Který hlavní čínský svátek se slaví s draky a ohňostroji?'],G('Китайский Новый год','Китайський Новий рік','Chinese New Year','Čínský Nový rok'),'hol'],
+  [['Какого цвета одежду носят в День святого Патрика?','Якого кольору одяг носять у День святого Патрика?','What colour do people wear on St Patrick’s Day?','Jakou barvu lidé nosí na Den svatého Patrika?'],G('Зелёный','Зелений','Green','Zelená'),'color'],
+  [['В какой стране празднуют День мёртвых (Día de Muertos)?','У якій країні святкують День мертвих (Día de Muertos)?','Which country celebrates the Day of the Dead (Día de Muertos)?','Ve které zemi se slaví Den mrtvých (Día de Muertos)?'],G('Мексика','Мексика','Mexico','Mexiko'),'country'],
+  [['В какой стране проходит пивной фестиваль Октоберфест?','У якій країні проходить пивний фестиваль Октоберфест?','Which country hosts Oktoberfest?','Ve které zemi se koná Oktoberfest?'],G('Германия','Німеччина','Germany','Německo'),'country'],
+  [['В каком городе проходит Октоберфест?','У якому місті проходить Октоберфест?','In which city is Oktoberfest held?','Ve kterém městě se koná Oktoberfest?'],G('Мюнхен','Мюнхен','Munich','Mnichov'),'city'],
+  [['В какой стране любуются цветущей сакурой на празднике Ханами?','У якій країні милуються квітучою сакурою на святі Ханамі?','In which country do people admire cherry blossoms at Hanami?','Ve které zemi se obdivují kvetoucí sakury o svátku hanami?'],G('Япония','Японія','Japan','Japonsko'),'country'],
+  [['В какой стране проходит «Томатина» — битва помидорами?','У якій країні проходить «Томатіна» — битва помідорами?','Which country hosts La Tomatina, the tomato fight?','Ve které zemi se koná Tomatina, bitva rajčaty?'],G('Испания','Іспанія','Spain','Španělsko'),'country'],
+  [['В какой стране празднуют День благодарения в четвёртый четверг ноября?','У якій країні святкують День подяки в четвертий четвер листопада?','Which country celebrates Thanksgiving on the fourth Thursday of November?','Která země slaví Den díkůvzdání čtvrtý čtvrtek v listopadu?'],G('США','США','USA','USA'),'country'],
+  [['В каком городе проходит самый знаменитый бразильский карнавал?','У якому місті проходить найвідоміший бразильський карнавал?','Which city hosts the most famous Brazilian carnival?','Ve kterém městě se koná nejslavnější brazilský karneval?'],G('Рио-де-Жанейро','Ріо-де-Жанейро','Rio de Janeiro','Rio de Janeiro'),'city'],
+  [['В каком месяце католики празднуют Рождество?','У якому місяці католики святкують Різдво?','In which month do Catholics celebrate Christmas?','Ve kterém měsíci slaví katolíci Vánoce?'],G('Декабрь','Грудень','December','Prosinec'),'month'],
+  [['Какого числа января празднуют Рождество по юлианскому календарю?','Якого числа січня святкують Різдво за юліанським календарем?','On which January date is Christmas celebrated by the Julian calendar?','Kolikátého ledna se slaví Vánoce podle juliánského kalendáře?'],'7','num'],
+  [['Какого числа июля празднуют День независимости США?','Якого числа липня святкують День незалежності США?','On which July date is US Independence Day?','Kolikátého července se slaví Den nezávislosti USA?'],'4','num'],
+  [['Сколько дней длится Ханука?','Скільки днів триває Ханука?','How many days does Hanukkah last?','Kolik dní trvá Chanuka?'],'8','num'],
+  [['Какой овощ вырезают на Хэллоуин?','Який овоч вирізають на Гелловін?','Which vegetable is carved for Halloween?','Která zelenina se vyřezává na Halloween?'],G('Тыква','Гарбуз','Pumpkin','Dýně'),'food'],
+  [['Какую птицу запекают в США на День благодарения?','Якого птаха запікають у США на День подяки?','Which bird is roasted in the US for Thanksgiving?','Který pták se v USA peče na Den díkůvzdání?'],G('Индейку','Індичку','Turkey','Krocana'),'food'],
+  [['Какую рыбу традиционно едят в Чехии на Рождество?','Яку рибу традиційно їдять у Чехії на Різдво?','Which fish is traditionally eaten in Czechia at Christmas?','Jakou rybu se v Česku tradičně jí o Vánocích?'],G('Карпа','Коропа','Carp','Kapra'),'food'],
+  [['Кто приходит к чешским детям вечером 5 декабря?','Хто приходить до чеських дітей увечері 5 грудня?','Who visits Czech children on the evening of 5 December?','Kdo chodí k českým dětem večer 5. prosince?'],G('Микулаш','Микулаш','Mikuláš (St Nicholas)','Mikuláš'),'xmasfig'],
+  [['Как зовут финского Санту?','Як звати фінського Санту?','What is the Finnish Santa called?','Jak se jmenuje finský Santa?'],G('Йоулупукки','Йоулупуккі','Joulupukki','Joulupukki'),'xmasfig'],
+  [['Какая добрая старушка-ведьма приносит подарки итальянским детям 6 января?','Яка добра бабуся-відьма приносить подарунки італійським дітям 6 січня?','Which kindly old witch brings gifts to Italian children on 6 January?','Která hodná stará čarodějnice nosí dárky italským dětem 6. ledna?'],G('Бефана','Бефана','La Befana','Befana'),'xmasfig'],
+  [['Кто приносит детям яйца на Пасху в Германии и США?','Хто приносить дітям яйця на Великдень у Німеччині та США?','Who brings children eggs at Easter in Germany and the US?','Kdo nosí dětem vajíčka o Velikonocích v Německu a USA?'],G('Пасхальный кролик','Великодній кролик','Easter Bunny','Velikonoční zajíček'),'xmasfig']
+ ]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
