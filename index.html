@@ -3187,6 +3187,30 @@ NUM.push(
   ['Высота Пизанской башни, в метрах (примерно)?','Висота Пізанської вежі, у метрах (приблизно)?','Height of the Leaning Tower of Pisa, in metres (roughly)?','Výška šikmé věže v Pise, v metrech (přibližně)?',56],
   ['В каком году закончилась Тридцатилетняя война?','У якому році закінчилася Тридцятилітня війна?','In what year did the Thirty Years’ War end?','Ve kterém roce skončila třicetiletá válka?',1648]
 );
+{
+ Object.assign(PICS,{
+  cars:{name:{ru:'Легендарные автомобили',uk:'Легендарні автомобілі',en:'Legendary cars',cs:'Legendární auta'},q:{ru:'Что это за автомобиль?',uk:'Що це за автомобіль?',en:'What car is this?',cs:'Co je to za auto?'},items:[
+   ['Volkswagen Beetle','Volkswagen «Жук»','Volkswagen «Жук»','Volkswagen Beetle','Volkswagen Brouk'],['Ford Model T','Ford Model T','Ford Model T','Ford Model T','Ford Model T'],
+   ['Fiat 500','Fiat 500','Fiat 500','Fiat 500','Fiat 500'],['DeLorean DMC-12','DeLorean DMC-12','DeLorean DMC-12','DeLorean DMC-12','DeLorean DMC-12'],
+   ['Porsche 911','Porsche 911','Porsche 911','Porsche 911','Porsche 911'],['Citroën 2CV','Citroën 2CV','Citroën 2CV','Citroën 2CV','Citroën 2CV'],
+   ['Trabant','Трабант','Трабант','Trabant','Trabant'],['Volkswagen Type 2','Volkswagen T1 (микроавтобус)','Volkswagen T1 (мікроавтобус)','Volkswagen Type 2 (bus)','Volkswagen T1 (dodávka)'],
+   ['Lamborghini Countach','Lamborghini Countach','Lamborghini Countach','Lamborghini Countach','Lamborghini Countach'],['Ferrari F40','Ferrari F40','Ferrari F40','Ferrari F40','Ferrari F40'],
+   ['Tesla Model S','Tesla Model S','Tesla Model S','Tesla Model S','Tesla Model S'],['Mini','Mini','Mini','Mini','Mini'],
+   ['Land Rover Defender','Land Rover Defender','Land Rover Defender','Land Rover Defender','Land Rover Defender'],['Ford Mustang','Ford Mustang','Ford Mustang','Ford Mustang','Ford Mustang'],
+   ['Bugatti Veyron','Bugatti Veyron','Bugatti Veyron','Bugatti Veyron','Bugatti Veyron'],['Volkswagen Golf','Volkswagen Golf','Volkswagen Golf','Volkswagen Golf','Volkswagen Golf'],
+   ['Škoda Octavia','Škoda Octavia','Škoda Octavia','Škoda Octavia','Škoda Octavia'],['Jeep Wrangler','Jeep Wrangler','Jeep Wrangler','Jeep Wrangler','Jeep Wrangler']]},
+  sea:{name:{ru:'Обитатели моря',uk:'Мешканці моря',en:'Sea life',cs:'Mořští živočichové'},q:{ru:'Кто это?',uk:'Хто це?',en:'What is this?',cs:'Co je to?'},items:[
+   ['Octopus','Осьминог','Восьминіг','Octopus','Chobotnice'],['Seahorse','Морской конёк','Морський коник','Seahorse','Mořský koník'],
+   ['Jellyfish','Медуза','Медуза','Jellyfish','Medúza'],['Starfish','Морская звезда','Морська зірка','Starfish','Hvězdice'],
+   ['Amphiprioninae','Рыба-клоун','Риба-клоун','Clownfish','Klaun'],['Manta ray','Манта','Манта','Manta ray','Manta'],
+   ['Hammerhead shark','Рыба-молот','Риба-молот','Hammerhead shark','Kladivoun'],['Green sea turtle','Зелёная морская черепаха','Зелена морська черепаха','Green sea turtle','Kareta obrovská'],
+   ['Common bottlenose dolphin','Афалина','Афаліна','Bottlenose dolphin','Delfín skákavý'],['Orca','Косатка','Косатка','Orca','Kosatka'],
+   ['Tetraodontidae','Рыба-фугу','Риба-фугу','Pufferfish','Čtverzubec'],['Sea urchin','Морской ёж','Морський їжак','Sea urchin','Ježovka'],
+   ['Walrus','Морж','Морж','Walrus','Mrož'],['Great white shark','Белая акула','Біла акула','Great white shark','Žralok bílý'],
+   ['Moray eel','Мурена','Мурена','Moray eel','Muréna'],['Sea otter','Калан','Калан','Sea otter','Vydra mořská'],
+   ['Lobster','Омар','Омар','Lobster','Humr'],['Anglerfish','Удильщик','Вудильник','Anglerfish','Ďas']]}
+ });
+}
 // ---------- отрывки (песни, фильмы) ----------
 // строка вопроса может содержать часть «clip: ссылка @начало +секунд [video]»
 function parseTime(s){s=String(s||'').trim();if(!s)return null;let m=s.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/i);if(m&&(m[1]||m[2]||m[3]))return (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);m=s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);if(m)return m[3]!==undefined?m[1]*3600+m[2]*60+(+m[3]):m[1]*60+(+m[2]);return null}
