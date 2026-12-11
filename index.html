@@ -2263,6 +2263,86 @@ const ORD=[
   ['Born This Way','Lady Gaga'],['Ocean Eyes','Billie Eilish'],['Unholy','Sam Smith & Kim Petras'],['APT.','Rosé & Bruno Mars'],['Die with a Smile','Lady Gaga & Bruno Mars'],['Birds of a Feather','Billie Eilish'],['Wrecking Ball','Miley Cyrus']]);
  S('rock',[['Sweet Home Alabama','Lynyrd Skynyrd'],['Born to Be Wild','Steppenwolf'],['Black Hole Sun','Soundgarden'],['Song 2','Blur'],['Losing My Religion','R.E.M.'],['Feel Good Inc.','Gorillaz'],['Chop Suey!','System of a Down'],['Fear of the Dark','Iron Maiden'],['Ace of Spades','Motörhead'],['Dream On','Aerosmith'],['Rebel Yell','Billy Idol'],['Clocks','Coldplay']]);
 }
+// ---------- новые темы 2026-12-11 ----------
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const T=(ru,uk,en,cs,rows)=>({name:{ru,uk,en,cs},q:rows.map(x=>R(x[0],x[1],x[2]))});
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ const X=window.QEXTRA=window.QEXTRA||{},add=(t,a)=>{X[t]=(X[t]||[]).concat(a)};
+ B.olymp=T('Олимпийские игры','Олімпійські ігри','Olympic Games','Olympijské hry',[
+  [['В каком году прошли первые современные Олимпийские игры?','У якому році відбулися перші сучасні Олімпійські ігри?','In what year were the first modern Olympics held?','Ve kterém roce se konaly první novodobé olympijské hry?'],'1896','num'],
+  [['В каком городе прошли первые современные Олимпийские игры?','У якому місті відбулися перші сучасні Олімпійські ігри?','Which city hosted the first modern Olympics?','Které město hostilo první novodobé olympijské hry?'],G('Афины','Афіни','Athens','Atény'),'city'],
+  [['Где прошли летние Олимпийские игры 2024 года?','Де відбулися літні Олімпійські ігри 2024 року?','Where were the 2024 Summer Olympics held?','Kde se konaly letní olympijské hry 2024?'],G('Париж','Париж','Paris','Paříž'),'city'],
+  [['Где пройдут летние Олимпийские игры 2028 года?','Де відбудуться літні Олімпійські ігри 2028 року?','Where will the 2028 Summer Olympics be held?','Kde se budou konat letní olympijské hry 2028?'],G('Лос-Анджелес','Лос-Анджелес','Los Angeles','Los Angeles'),'city'],
+  [['В какой стране прошли зимние Олимпийские игры 2026 года?','У якій країні відбулися зимові Олімпійські ігри 2026 року?','Which country hosted the 2026 Winter Olympics?','Která země hostila zimní olympijské hry 2026?'],G('Италия','Італія','Italy','Itálie'),'country'],
+  [['Где прошли зимние Олимпийские игры 2022 года?','Де відбулися зимові Олімпійські ігри 2022 року?','Where were the 2022 Winter Olympics held?','Kde se konaly zimní olympijské hry 2022?'],G('Пекин','Пекін','Beijing','Peking'),'city'],
+  [['Где прошли летние Олимпийские игры 2020 года (в 2021-м)?','Де відбулися літні Олімпійські ігри 2020 року (2021-го)?','Where were the 2020 Summer Olympics (held in 2021)?','Kde se konaly letní olympijské hry 2020 (v roce 2021)?'],G('Токио','Токіо','Tokyo','Tokio'),'city'],
+  [['Где прошли летние Олимпийские игры 2016 года?','Де відбулися літні Олімпійські ігри 2016 року?','Where were the 2016 Summer Olympics held?','Kde se konaly letní olympijské hry 2016?'],G('Рио-де-Жанейро','Ріо-де-Жанейро','Rio de Janeiro','Rio de Janeiro'),'city'],
+  [['Где прошли летние Олимпийские игры 2012 года?','Де відбулися літні Олімпійські ігри 2012 року?','Where were the 2012 Summer Olympics held?','Kde se konaly letní olympijské hry 2012?'],G('Лондон','Лондон','London','Londýn'),'city'],
+  [['Где зажигают олимпийский огонь?','Де запалюють олімпійський вогонь?','Where is the Olympic flame lit?','Kde se zapaluje olympijský oheň?'],G('Олимпия (Греция)','Олімпія (Греція)','Olympia, Greece','Olympie (Řecko)'),'city'],
+  [['В честь какого бога проводились древние Олимпийские игры?','На честь якого бога проводилися стародавні Олімпійські ігри?','In honour of which god were the ancient Olympics held?','Na počest kterého boha se konaly antické olympijské hry?'],G('Зевс','Зевс','Zeus','Zeus'),'god'],
+  [['В каком году прошли первые зимние Олимпийские игры?','У якому році відбулися перші зимові Олімпійські ігри?','In what year were the first Winter Olympics?','Ve kterém roce se konaly první zimní olympijské hry?'],'1924','num'],
+  [['У кого больше всего олимпийских медалей в истории?','У кого найбільше олімпійських медалей в історії?','Who has won the most Olympic medals ever?','Kdo získal nejvíc olympijských medailí v historii?'],G('Майкл Фелпс','Майкл Фелпс','Michael Phelps','Michael Phelps'),'person'],
+  [['Сколько всего олимпийских медалей у Майкла Фелпса?','Скільки всього олімпійських медалей у Майкла Фелпса?','How many Olympic medals did Michael Phelps win?','Kolik olympijských medailí získal Michael Phelps?'],'28','num'],
+  [['Мировой рекорд Усэйна Болта в беге на 100 м, в секундах?','Світовий рекорд Усейна Болта в бігу на 100 м, у секундах?','Usain Bolt’s 100 m world record, in seconds?','Světový rekord Usaina Bolta na 100 m v sekundách?'],'9.58','num'],
+  [['Кто первой получила «идеальную десятку» в гимнастике (1976)?','Хто першою отримала «ідеальну десятку» в гімнастиці (1976)?','Who scored the first perfect 10 in Olympic gymnastics (1976)?','Kdo jako první získal v gymnastice „perfektní desítku“ (1976)?'],G('Надя Команечи','Надя Команечі','Nadia Comăneci','Nadia Comăneciová'),'person'],
+  [['Какой шведский прыгун с шестом много раз бил мировой рекорд в 2020-х?','Який шведський стрибун із жердиною багато разів бив світовий рекорд у 2020-х?','Which Swedish pole vaulter kept breaking the world record in the 2020s?','Který švédský tyčkař ve 2020. letech opakovaně překonával světový rekord?'],G('Арман Дюплантис','Арман Дюплантіс','Armand “Mondo” Duplantis','Armand Duplantis'),'person'],
+  [['В каком виде спорта прыгают «фосбери-флопом»?','У якому виді спорту стрибають «фосбері-флопом»?','In which event is the “Fosbury flop” used?','Ve které disciplíně se skáče „flop“?'],G('Прыжки в высоту','Стрибки у висоту','High jump','Skok do výšky'),'sport'],
+  [['Из скольких видов состоит десятиборье?','Зі скількох видів складається десятиборство?','How many events are in the decathlon?','Kolik disciplín má desetiboj?'],'10','num'],
+  [['Что сочетает биатлон, кроме лыж?','Що поєднує біатлон, крім лиж?','What does biathlon combine with skiing?','Co kombinuje biatlon kromě běhu na lyžích?'],G('Стрельбу','Стрільбу','Shooting','Střelbu'),'sport'],
+  [['Какой новый танцевальный вид спорта дебютировал в Париже-2024?','Який новий танцювальний вид спорту дебютував у Парижі-2024?','Which dance sport debuted at Paris 2024?','Který taneční sport debutoval v Paříži 2024?'],G('Брейкинг','Брейкінг','Breaking','Breaking'),'sport'],
+  [['Кто принёс независимой Украине первое олимпийское золото (1994)?','Хто приніс незалежній Україні перше олімпійське золото (1994)?','Who won independent Ukraine’s first Olympic gold (1994)?','Kdo získal pro nezávislou Ukrajinu první olympijské zlato (1994)?'],G('Оксана Баюл','Оксана Баюл','Oksana Baiul','Oksana Bajulová'),'person'],
+  [['Какая чешская гимнастка — семикратная олимпийская чемпионка?','Яка чеська гімнастка — семиразова олімпійська чемпіонка?','Which Czech gymnast is a seven-time Olympic champion?','Která česká gymnastka je sedminásobnou olympijskou vítězkou?'],G('Вера Чаславска','Вера Чаславська','Věra Čáslavská','Věra Čáslavská'),'person'],
+  [['Какая чешская конькобежка — олимпийская чемпионка на длинных дистанциях?','Яка чеська ковзанярка — олімпійська чемпіонка на довгих дистанціях?','Which Czech speed skater is an Olympic champion over long distances?','Která česká rychlobruslařka je olympijskou vítězkou na dlouhých tratích?'],G('Мартина Саблікова','Мартіна Саблікова','Martina Sáblíková','Martina Sáblíková'),'person']]);
+ add('car',[['Форд Мустанг','Форд Мустанг','Ford Mustang','Ford Mustang']]);
+ B.cars=T('Автомобили','Автомобілі','Cars','Auta',[
+  [['Кто основал Ferrari?','Хто заснував Ferrari?','Who founded Ferrari?','Kdo založil Ferrari?'],G('Энцо Феррари','Енцо Феррарі','Enzo Ferrari','Enzo Ferrari'),'person'],
+  [['Что сначала выпускала компания Lamborghini?','Що спочатку випускала компанія Lamborghini?','What did Lamborghini originally make?','Co původně vyráběla firma Lamborghini?'],G('Тракторы','Трактори','Tractors','Traktory'),'item'],
+  [['Из какой страны Porsche?','З якої країни Porsche?','Which country is Porsche from?','Ze které země je Porsche?'],G('Германия','Німеччина','Germany','Německo'),'country'],
+  [['Какая компания выпускала «Модель T»?','Яка компанія випускала «Модель T»?','Which company made the Model T?','Která firma vyráběla Model T?'],'Ford','brand'],
+  [['Какая компания выпускала «Жук» (Beetle)?','Яка компанія випускала «Жук» (Beetle)?','Which company made the Beetle?','Která firma vyráběla Brouka (Beetle)?'],'Volkswagen','brand'],
+  [['Из какой страны Fiat?','З якої країни Fiat?','Which country is Fiat from?','Ze které země je Fiat?'],G('Италия','Італія','Italy','Itálie'),'country'],
+  [['Из какой страны Tatra?','З якої країни Tatra?','Which country is Tatra from?','Ze které země je Tatra?'],G('Чехия','Чехія','Czechia','Česko'),'country'],
+  [['Из какой страны «Запорожец» (ЗАЗ)?','З якої країни «Запорожець» (ЗАЗ)?','Which country did the Zaporozhets (ZAZ) come from?','Ze které země pocházel Záporožec (ZAZ)?'],G('Украина','Україна','Ukraine','Ukrajina'),'country'],
+  [['Из какой страны Dacia?','З якої країни Dacia?','Which country is Dacia from?','Ze které země je Dacia?'],G('Румыния','Румунія','Romania','Rumunsko'),'country'],
+  [['Из какой страны SEAT?','З якої країни SEAT?','Which country is SEAT from?','Ze které země je SEAT?'],G('Испания','Іспанія','Spain','Španělsko'),'country'],
+  [['Как называлась фирма, из которой выросла Škoda Auto?','Як називалася фірма, з якої виросла Škoda Auto?','What was the company that became Škoda Auto called?','Jak se jmenovala firma, ze které vzešla Škoda Auto?'],'Laurin & Klement','company'],
+  [['Какой был первый автомобиль Tesla?','Яким був перший автомобіль Tesla?','What was Tesla’s first car?','Jaké bylo první auto Tesly?'],'Tesla Roadster','car'],
+  [['Какая модель — самая продаваемая машина в истории?','Яка модель — найпродаваніше авто в історії?','Which model is the best-selling car of all time?','Který model je nejprodávanějším autem v historii?'],'Toyota Corolla','car'],
+  [['В какую машину превращается Бамблби в «Трансформерах» (2007)?','На яку машину перетворюється Бамблбі в «Трансформерах» (2007)?','Which car is Bumblebee in Transformers (2007)?','Jaké auto je Bumblebee v Transformers (2007)?'],'Chevrolet Camaro','car'],
+  [['Какая машина была КИТТ в «Рыцаре дорог»?','Яка машина була КІТТ у «Лицарі доріг»?','Which car was KITT in Knight Rider?','Jaké auto byl KITT v Knight Rideru?'],'Pontiac Trans Am','car'],
+  [['Какая машина — Херби из фильмов Disney?','Яка машина — Гербі з фільмів Disney?','Which car is Herbie in the Disney films?','Jaké auto je Herbie z filmů Disney?'],'Volkswagen Beetle','car'],
+  [['Машины какой марки чаще всего водит Джеймс Бонд?','Машини якої марки найчастіше водить Джеймс Бонд?','Which car brand is James Bond’s classic choice?','Jakou značku aut nejčastěji řídí James Bond?'],'Aston Martin','brand'],
+  [['Сколько чемпионских титулов в Формуле-1 у Льюиса Хэмилтона?','Скільки чемпіонських титулів у Формулі-1 у Льюїса Гамільтона?','How many F1 world titles does Lewis Hamilton have?','Kolik titulů mistra světa F1 má Lewis Hamilton?'],'7','num'],
+  [['Какого гонщика Формулы-1 прозвали «Ледяным человеком»?','Якого гонщика Формули-1 прозвали «Крижаною людиною»?','Which F1 driver was nicknamed “The Iceman”?','Kterému jezdci F1 se přezdívalo „Ledový muž“?'],G('Кими Райкконен','Кімі Райкконен','Kimi Räikkönen','Kimi Räikkönen'),'person'],
+  [['Из какой страны Макс Ферстаппен?','З якої країни Макс Ферстаппен?','Which country is Max Verstappen from?','Ze které země je Max Verstappen?'],G('Нидерланды','Нідерланди','Netherlands','Nizozemsko'),'country'],
+  [['Сколько часов длится гонка в Ле-Мане?','Скільки годин триває гонка в Ле-Мані?','How many hours does the Le Mans race last?','Kolik hodin trvá závod v Le Mans?'],'24','num'],
+  [['Что означает ABS в машине?','Що означає ABS в авто?','What does ABS stand for in a car?','Co znamená ABS v autě?'],G('Антиблокировочная система тормозов','Антиблокувальна система гальм','Anti-lock braking system','Protiblokovací systém brzd'),'term'],
+  [['Как называется фигурка на капоте Rolls-Royce?','Як називається фігурка на капоті Rolls-Royce?','What is the Rolls-Royce bonnet mascot called?','Jak se jmenuje soška na kapotě Rolls-Royce?'],G('Дух экстаза','Дух екстазу','Spirit of Ecstasy','Duch extáze'),'term']]);
+ const sym=(ru,uk,en,cs,a)=>[['Химический символ элемента '+ru+'?','Хімічний символ елемента '+uk+'?','Chemical symbol for '+en+'?','Chemická značka prvku '+cs+'?'],a,'sym'];
+ B.popsci=T('Наука для всех','Наука для всіх','Everyday science','Věda pro všechny',[
+  sym('золото','золото','gold','zlato','Au'),sym('серебро','срібло','silver','stříbro','Ag'),sym('железо','залізо','iron','železo','Fe'),sym('натрий','натрій','sodium','sodík','Na'),sym('калий','калій','potassium','draslík','K'),sym('свинец','свинець','lead','olovo','Pb'),
+  [['Какого газа больше всего в воздухе?','Якого газу найбільше в повітрі?','Which gas makes up most of the air?','Kterého plynu je ve vzduchu nejvíc?'],G('Азот','Азот','Nitrogen','Dusík'),'gas'],
+  [['Какой газ выделяют растения при фотосинтезе?','Який газ виділяють рослини під час фотосинтезу?','Which gas do plants release in photosynthesis?','Který plyn uvolňují rostliny při fotosyntéze?'],G('Кислород','Кисень','Oxygen','Kyslík'),'gas'],
+  [['Какой инертный газ светится в рекламных вывесках?','Який інертний газ світиться в рекламних вивісках?','Which noble gas glows in advertising signs?','Který vzácný plyn svítí v reklamních nápisech?'],G('Неон','Неон','Neon','Neon'),'gas'],
+  [['Какой металл жидкий при комнатной температуре?','Який метал рідкий за кімнатної температури?','Which metal is liquid at room temperature?','Který kov je při pokojové teplotě kapalný?'],G('Ртуть','Ртуть','Mercury','Rtuť'),'metal'],
+  [['Самый лёгкий химический элемент?','Найлегший хімічний елемент?','The lightest chemical element?','Nejlehčí chemický prvek?'],G('Водород','Водень','Hydrogen','Vodík'),'element'],
+  [['Какой элемент имеет атомный номер 6?','Який елемент має атомний номер 6?','Which element has atomic number 6?','Který prvek má atomové číslo 6?'],G('Углерод','Вуглець','Carbon','Uhlík'),'element'],
+  [['Самый твёрдый природный минерал?','Найтвердіший природний мінерал?','The hardest natural mineral?','Nejtvrdší přírodní nerost?'],G('Алмаз','Алмаз','Diamond','Diamant'),'material'],
+  [['В чём измеряют силу?','У чому вимірюють силу?','What is the unit of force?','V čem se měří síla?'],G('Ньютон','Ньютон','Newton','Newton'),'siunit'],
+  [['В чём измеряют мощность?','У чому вимірюють потужність?','What is the unit of power?','V čem se měří výkon?'],G('Ватт','Ват','Watt','Watt'),'siunit'],
+  [['В чём измеряют энергию?','У чому вимірюють енергію?','What is the unit of energy?','V čem se měří energie?'],G('Джоуль','Джоуль','Joule','Joule'),'siunit'],
+  [['В чём измеряют электрическое сопротивление?','У чому вимірюють електричний опір?','What is the unit of electrical resistance?','V čem se měří elektrický odpor?'],G('Ом','Ом','Ohm','Ohm'),'siunit'],
+  [['В чём измеряют частоту?','У чому вимірюють частоту?','What is the unit of frequency?','V čem se měří frekvence?'],G('Герц','Герц','Hertz','Hertz'),'siunit'],
+  [['Какой pH у чистой воды?','Який pH у чистої води?','What is the pH of pure water?','Jaké pH má čistá voda?'],'7','num'],
+  [['На сколько градусов ниже нуля (°C) находится абсолютный ноль, округлённо?','На скільки градусів нижче нуля (°C) абсолютний нуль, округлено?','How many degrees below zero (°C) is absolute zero, rounded?','Kolik stupňů pod nulou (°C) je absolutní nula, zaokrouhleně?'],'273','num'],
+  [['Сколько элементов в таблице Менделеева сейчас?','Скільки елементів у таблиці Менделєєва зараз?','How many elements are in the periodic table today?','Kolik prvků má dnes periodická tabulka?'],'118','num'],
+  [['Какую часть клетки называют её «электростанцией»?','Яку частину клітини називають її «електростанцією»?','Which part of the cell is called its “powerhouse”?','Která část buňky se nazývá její „elektrárnou“?'],G('Митохондрия','Мітохондрія','Mitochondrion','Mitochondrie'),'cell'],
+  [['На какой планете Большое красное пятно?','На якій планеті Велика червона пляма?','Which planet has the Great Red Spot?','Na které planetě je Velká rudá skvrna?'],G('Юпитер','Юпітер','Jupiter','Jupiter'),'planet'],
+  [['Какая звезда ближе всего к Земле?','Яка зірка найближча до Землі?','Which star is closest to Earth?','Která hvězda je Zemi nejblíž?'],G('Солнце','Сонце','The Sun','Slunce'),'star']]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
