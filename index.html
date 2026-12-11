@@ -628,6 +628,11 @@ Object.assign(L.ru,{next:'Сбросить кнопки',restartQ:'⟲ С 1-го
 Object.assign(L.uk,{next:'Скинути кнопки',restartQ:'⟲ З 1-го питання',restarted:'Починаємо з 1-го питання'});
 Object.assign(L.en,{next:'Reset buttons',restartQ:'⟲ From question 1',restarted:'Starting from question 1'});
 Object.assign(L.cs,{next:'Resetovat tlačítka',restartQ:'⟲ Od 1. otázky',restarted:'Začínáme od 1. otázky'});
+// сервер ntfy.sh отказал из-за лимита (бесплатно ~250 сообщений в сутки с одного интернета)
+Object.assign(L.ru,{sendQuota:'Бесплатный сервер ntfy.sh исчерпал лимит сообщений на сегодня для этого интернета. Подключите пульт к другому интернету (например, мобильному) или подождите сутки'});
+Object.assign(L.uk,{sendQuota:'Безкоштовний сервер ntfy.sh вичерпав ліміт повідомлень на сьогодні для цього інтернету. Підключіть пульт до іншого інтернету (наприклад, мобільного) або зачекайте добу'});
+Object.assign(L.en,{sendQuota:'The free ntfy.sh server has hit today’s message limit for this internet connection. Switch the console to another connection (e.g. mobile data) or wait a day'});
+Object.assign(L.cs,{sendQuota:'Bezplatný server ntfy.sh vyčerpal dnešní limit zpráv pro toto připojení. Připojte pult k jinému internetu (např. mobilním datům) nebo počkejte den'});
 // конец вопросов: итоги, потом обнуление очков и новая игра
 Object.assign(L.ru,{endGame:'🏁 Вопросы закончились: итоги',endReset:'🔄 Обнулить очки и начать новую игру',endDone:'Очки обнулены. Можно начинать новую игру'});
 Object.assign(L.uk,{endGame:'🏁 Питання закінчилися: підсумки',endReset:'🔄 Обнулити бали й почати нову гру',endDone:'Бали обнулено. Можна починати нову гру'});
@@ -3605,7 +3610,8 @@ function connect(code,statusEl){
 }
 async function send(code,obj){
  for(let i=0;i<3;i++){
-  try{const r=await fetch(SERVER+'/'+topic(code),{method:'POST',body:JSON.stringify(obj)});if(r.ok)return true}catch(e){}
+  try{const r=await fetch(SERVER+'/'+topic(code),{method:'POST',body:JSON.stringify(obj)});if(r.ok)return true;
+   if(r.status===429){for(const k in L)if(L[k].sendQuota)L[k].sendFail=L[k].sendQuota;const c=document.getElementById('hCount');if(c){c.style.whiteSpace='normal';c.style.flex='1 1 100%';c.style.overflow='visible';c.style.textOverflow='clip'}return false}}catch(e){}
   await new Promise(r=>setTimeout(r,400+Math.random()*400));
  }
  return false;
