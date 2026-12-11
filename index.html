@@ -2343,6 +2343,103 @@ const ORD=[
   [['На какой планете Большое красное пятно?','На якій планеті Велика червона пляма?','Which planet has the Great Red Spot?','Na které planetě je Velká rudá skvrna?'],G('Юпитер','Юпітер','Jupiter','Jupiter'),'planet'],
   [['Какая звезда ближе всего к Земле?','Яка зірка найближча до Землі?','Which star is closest to Earth?','Která hvězda je Zemi nejblíž?'],G('Солнце','Сонце','The Sun','Slunce'),'star']]);
 }
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const T=(ru,uk,en,cs,rows)=>({name:{ru,uk,en,cs},q:rows.map(x=>R(x[0],x[1],x[2]))});
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ const X=window.QEXTRA=window.QEXTRA||{},add=(t,a)=>{X[t]=(X[t]||[]).concat(a)};
+ add('spaceanimal',[['Белка и Стрелка','Білка і Стрілка','Belka and Strelka','Bělka a Strělka'],['Шимпанзе Хэм','Шимпанзе Гем','Ham the chimp','Šimpanz Ham'],['Кошка Фелисетт','Кішка Фелісетт','Félicette the cat','Kočka Félicette']]);
+ add('spaceport',[['Ванденберг','Ванденберг','Vandenberg','Vandenberg']]);
+ add('org',[['ЮНЕСКО','ЮНЕСКО','UNESCO','UNESCO']]);
+ B.cosmo=T('Космонавтика','Космонавтика','Spaceflight','Kosmonautika',[
+  [['Как назывался первый искусственный спутник Земли?','Як називався перший штучний супутник Землі?','What was the first artificial satellite called?','Jak se jmenovala první umělá družice Země?'],G('Спутник-1','Супутник-1','Sputnik 1','Sputnik 1'),'craft'],
+  [['В каком году запустили первый спутник?','У якому році запустили перший супутник?','In what year was the first satellite launched?','Ve kterém roce byla vypuštěna první družice?'],'1957','num'],
+  [['Как звали первую собаку на орбите?','Як звали першу собаку на орбіті?','What was the first dog in orbit called?','Jak se jmenoval první pes na oběžné dráze?'],G('Лайка','Лайка','Laika','Lajka'),'spaceanimal'],
+  [['Кто первым полетел в космос?','Хто першим полетів у космос?','Who was the first person in space?','Kdo letěl jako první do vesmíru?'],G('Юрий Гагарин','Юрій Гагарін','Yuri Gagarin','Jurij Gagarin'),'person'],
+  [['Как назывался корабль Гагарина?','Як називався корабель Гагаріна?','What was Gagarin’s spacecraft called?','Jak se jmenovala Gagarinova loď?'],G('Восток-1','Восток-1','Vostok 1','Vostok 1'),'craft'],
+  [['С какого космодрома стартовал Гагарин?','З якого космодрому стартував Гагарін?','From which cosmodrome did Gagarin launch?','Ze kterého kosmodromu startoval Gagarin?'],G('Байконур','Байконур','Baikonur','Bajkonur'),'spaceport'],
+  [['С какого мыса во Флориде стартуют ракеты NASA?','З якого мису у Флориді стартують ракети NASA?','From which Florida cape do NASA rockets launch?','Ze kterého mysu na Floridě startují rakety NASA?'],G('Мыс Канаверал','Мис Канаверал','Cape Canaveral','Mys Canaveral'),'spaceport'],
+  [['Где находится космодром Европейского космического агентства?','Де розташований космодром Європейського космічного агентства?','Where is the European Space Agency’s spaceport?','Kde je kosmodrom Evropské kosmické agentury?'],G('Куру (Французская Гвиана)','Куру (Французька Гвіана)','Kourou (French Guiana)','Kourou (Francouzská Guyana)'),'spaceport'],
+  [['Кто первая женщина в космосе?','Хто перша жінка в космосі?','Who was the first woman in space?','Kdo byla první žena ve vesmíru?'],G('Валентина Терешкова','Валентина Терешкова','Valentina Tereshkova','Valentina Těreškovová'),'person'],
+  [['Кто первым вышел в открытый космос?','Хто першим вийшов у відкритий космос?','Who made the first spacewalk?','Kdo jako první vystoupil do volného vesmíru?'],G('Алексей Леонов','Олексій Леонов','Alexei Leonov','Alexej Leonov'),'person'],
+  [['Кто первым ступил на Луну?','Хто першим ступив на Місяць?','Who was the first person to walk on the Moon?','Kdo jako první vstoupil na Měsíc?'],G('Нил Армстронг','Ніл Армстронг','Neil Armstrong','Neil Armstrong'),'person'],
+  [['Кто вторым ступил на Луну?','Хто другим ступив на Місяць?','Who was the second person to walk on the Moon?','Kdo vstoupil na Měsíc jako druhý?'],G('Базз Олдрин','Базз Олдрін','Buzz Aldrin','Buzz Aldrin'),'person'],
+  [['Кто из экипажа «Аполлона-11» остался на орбите Луны?','Хто з екіпажу «Аполлона-11» залишився на орбіті Місяця?','Which Apollo 11 crew member stayed in lunar orbit?','Kdo z posádky Apolla 11 zůstal na oběžné dráze Měsíce?'],G('Майкл Коллинз','Майкл Коллінз','Michael Collins','Michael Collins'),'person'],
+  [['Какая миссия первой высадила людей на Луну?','Яка місія першою висадила людей на Місяць?','Which mission first landed people on the Moon?','Která mise jako první dopravila lidi na Měsíc?'],G('Аполлон-11','Аполлон-11','Apollo 11','Apollo 11'),'craft'],
+  [['Какая миссия последней высаживала людей на Луну?','Яка місія останньою висаджувала людей на Місяць?','Which mission was the last to land people on the Moon?','Která mise jako poslední dopravila lidi na Měsíc?'],G('Аполлон-17','Аполлон-17','Apollo 17','Apollo 17'),'craft'],
+  [['Сколько человек ходили по Луне?','Скільки людей ходили по Місяцю?','How many people have walked on the Moon?','Kolik lidí chodilo po Měsíci?'],'12','num'],
+  [['В каком году на МКС прибыл первый экипаж?','У якому році на МКС прибув перший екіпаж?','In what year did the first crew arrive at the ISS?','Ve kterém roce dorazila na ISS první posádka?'],'2000','num'],
+  [['Как называлась советская, а затем российская орбитальная станция 1986–2001 годов?','Як називалася радянська орбітальна станція 1986–2001 років?','What was the Soviet space station of 1986–2001 called?','Jak se jmenovala sovětská orbitální stanice z let 1986–2001?'],G('Мир','Мир','Mir','Mir'),'craft'],
+  [['Кто основал SpaceX?','Хто заснував SpaceX?','Who founded SpaceX?','Kdo založil SpaceX?'],G('Илон Маск','Ілон Маск','Elon Musk','Elon Musk'),'person'],
+  [['Как называется пилотируемый корабль SpaceX?','Як називається пілотований корабель SpaceX?','What is SpaceX’s crewed spacecraft called?','Jak se jmenuje pilotovaná loď SpaceX?'],'Crew Dragon','craft'],
+  [['Кто стал первым космическим туристом (2001)?','Хто став першим космічним туристом (2001)?','Who was the first space tourist (2001)?','Kdo byl prvním vesmírným turistou (2001)?'],G('Деннис Тито','Денніс Тіто','Dennis Tito','Dennis Tito'),'person'],
+  [['В каком году запустили телескоп «Хаббл»?','У якому році запустили телескоп «Габбл»?','In what year was the Hubble telescope launched?','Ve kterém roce byl vypuštěn Hubbleův dalekohled?'],'1990','num'],
+  [['В каком году запустили телескоп «Джеймс Уэбб»?','У якому році запустили телескоп «Джеймс Вебб»?','In what year was the James Webb telescope launched?','Ve kterém roce byl vypuštěn dalekohled Jamese Webba?'],'2021','num'],
+  [['Какой аппарат — самый далёкий от Земли рукотворный объект?','Який апарат — найвіддаленіший від Землі рукотворний об’єкт?','Which probe is the most distant human-made object?','Která sonda je nejvzdálenějším lidským výtvorem?'],G('Вояджер-1','Вояджер-1','Voyager 1','Voyager 1'),'craft'],
+  [['Какой марсоход сел на Марс в 2021 году?','Який марсохід сів на Марс 2021 року?','Which rover landed on Mars in 2021?','Které vozítko přistálo na Marsu v roce 2021?'],'Perseverance','rover'],
+  [['Как назывался первый вертолёт, летавший на Марсе?','Як називався перший гелікоптер, що літав на Марсі?','What was the first helicopter to fly on Mars called?','Jak se jmenoval první vrtulník, který létal na Marsu?'],'Ingenuity','craft'],
+  [['Как сокращённо называется космическое агентство США?','Як скорочено називається космічне агентство США?','What is the US space agency called (abbreviation)?','Jak se zkráceně jmenuje americká kosmická agentura?'],'NASA','org'],
+  [['Как сокращённо называется Европейское космическое агентство?','Як скорочено називається Європейське космічне агентство?','What is the European Space Agency’s abbreviation?','Jaká je zkratka Evropské kosmické agentury?'],'ESA','org'],
+  [['Кто первый космонавт Чехословакии (1978)?','Хто перший космонавт Чехословаччини (1978)?','Who was Czechoslovakia’s first cosmonaut (1978)?','Kdo byl prvním československým kosmonautem (1978)?'],G('Владимир Ремек','Володимир Ремек','Vladimír Remek','Vladimír Remek'),'person']]);
+ add('era',[['Палеозой','Палеозой','Palaeozoic','Paleozoikum'],['Кайнозой','Кайнозой','Cenozoic','Kenozoikum'],['Докембрий','Докембрій','Precambrian','Prekambrium']]);
+ add('period',[['Пермский','Пермський','Permian','Perm']]);
+ B.dino=T('Динозавры','Динозаври','Dinosaurs','Dinosauři',[
+  [['Какой динозавр — «король ящеров-тиранов»?','Який динозавр — «король ящерів-тиранів»?','Which dinosaur is the “tyrant lizard king”?','Který dinosaurus je „král tyranských ještěrů“?'],G('Тираннозавр','Тиранозавр','Tyrannosaurus rex','Tyrannosaurus rex'),'dinosaur'],
+  [['У какого динозавра три рога на голове?','У якого динозавра три роги на голові?','Which dinosaur had three horns on its head?','Který dinosaurus měl na hlavě tři rohy?'],G('Трицератопс','Трицератопс','Triceratops','Triceratops'),'dinosaur'],
+  [['У какого динозавра большие пластины на спине?','У якого динозавра великі пластини на спині?','Which dinosaur had big plates on its back?','Který dinosaurus měl na zádech velké desky?'],G('Стегозавр','Стегозавр','Stegosaurus','Stegosaurus'),'dinosaur'],
+  [['У какого длинношеего динозавра передние ноги длиннее задних?','У якого довгошиїого динозавра передні ноги довші за задні?','Which long-necked dinosaur had front legs longer than its back legs?','Který dlouhokrký dinosaurus měl přední nohy delší než zadní?'],G('Брахиозавр','Брахіозавр','Brachiosaurus','Brachiosaurus'),'dinosaur'],
+  [['Какие хищники охотились стаей на кухне в «Парке юрского периода»?','Які хижаки полювали зграєю на кухні в «Парку юрського періоду»?','Which pack hunters stalked the kitchen in Jurassic Park?','Kteří dravci lovili ve smečce v kuchyni v Jurském parku?'],G('Велоцирапторы','Велоцираптори','Velociraptors','Velociraptoři'),'dinosaur'],
+  [['У какого бронированного динозавра хвост с булавой?','У якого броньованого динозавра хвіст із булавою?','Which armoured dinosaur had a club on its tail?','Který obrněný dinosaurus měl na ocase kyj?'],G('Анкилозавр','Анкілозавр','Ankylosaurus','Ankylosaurus'),'dinosaur'],
+  [['Какой огромный хищник с «парусом» на спине жил у воды?','Який величезний хижак із «вітрилом» на спині жив біля води?','Which huge sail-backed predator lived near water?','Který obří dravec s „plachtou“ na zádech žil u vody?'],G('Спинозавр','Спінозавр','Spinosaurus','Spinosaurus'),'dinosaur'],
+  [['У какого утконосого динозавра длинный гребень-труба на голове?','У якого качкодзьобого динозавра довгий гребінь-труба на голові?','Which duck-billed dinosaur had a long tube-like crest?','Který kachnozobý dinosaurus měl dlouhý trubkovitý hřeben?'],G('Паразауролоф','Паразауролоф','Parasaurolophus','Parasaurolophus'),'dinosaur'],
+  [['Какой динозавр получил научное название первым?','Який динозавр першим отримав наукову назву?','Which dinosaur was the first to be scientifically named?','Který dinosaurus byl vědecky pojmenován jako první?'],G('Мегалозавр','Мегалозавр','Megalosaurus','Megalosaurus'),'dinosaur'],
+  [['Как называется переходная форма между динозаврами и птицами с перьями?','Як називається перехідна форма між динозаврами і птахами з пір’ям?','What is the famous feathered link between dinosaurs and birds?','Jak se jmenuje opeřený přechod mezi dinosaury a ptáky?'],G('Археоптерикс','Археоптерикс','Archaeopteryx','Archeopteryx'),'dinosaur'],
+  [['В какую эру жили динозавры?','У яку еру жили динозаври?','In which era did dinosaurs live?','Ve které éře žili dinosauři?'],G('Мезозой','Мезозой','Mesozoic','Mezozoikum'),'era'],
+  [['В каком периоде жил тираннозавр?','У якому періоді жив тиранозавр?','In which period did T. rex live?','Ve kterém období žil tyranosaurus?'],G('Меловой','Крейдяний','Cretaceous','Křída'),'period'],
+  [['В каком периоде жил стегозавр?','У якому періоді жив стегозавр?','In which period did Stegosaurus live?','Ve kterém období žil stegosaurus?'],G('Юрский','Юрський','Jurassic','Jura'),'period'],
+  [['В каком периоде появились первые динозавры?','У якому періоді з’явилися перші динозаври?','In which period did the first dinosaurs appear?','Ve kterém období se objevili první dinosauři?'],G('Триасовый','Тріасовий','Triassic','Trias'),'period'],
+  [['Сколько миллионов лет назад вымерли динозавры?','Скільки мільйонів років тому вимерли динозаври?','How many million years ago did the dinosaurs die out?','Před kolika miliony let vyhynuli dinosauři?'],'66','num'],
+  [['Как называется кратер от астероида, погубившего динозавров?','Як називається кратер від астероїда, що знищив динозаврів?','What is the crater from the dinosaur-killing asteroid called?','Jak se jmenuje kráter po asteroidu, který vyhubil dinosaury?'],G('Чиксулуб','Чиксулуб','Chicxulub','Chicxulub'),'term'],
+  [['Какие ныне живущие животные — потомки динозавров?','Які нині живі тварини — нащадки динозаврів?','Which living animals are descendants of dinosaurs?','Kteří dnešní živočichové jsou potomky dinosaurů?'],G('Птицы','Птахи','Birds','Ptáci'),'animal'],
+  [['Как называют учёных, изучающих окаменелости?','Як називають учених, що вивчають скам’янілості?','What are scientists who study fossils called?','Jak se říká vědcům, kteří zkoumají zkameněliny?'],G('Палеонтологи','Палеонтологи','Palaeontologists','Paleontologové'),'job'],
+  [['Что означает слово «динозавр»?','Що означає слово «динозавр»?','What does the word “dinosaur” mean?','Co znamená slovo „dinosaurus“?'],G('Ужасный ящер','Жахливий ящір','Terrible lizard','Hrozný ještěr'),'term'],
+  [['Кто придумал слово «динозавр» (1842)?','Хто придумав слово «динозавр» (1842)?','Who coined the word “dinosaur” (1842)?','Kdo vymyslel slovo „dinosaurus“ (1842)?'],G('Ричард Оуэн','Річард Оуен','Richard Owen','Richard Owen'),'person'],
+  [['Сколько пальцев было на передней лапе тираннозавра?','Скільки пальців було на передній лапі тиранозавра?','How many fingers did a T. rex have on each arm?','Kolik prstů měl tyranosaurus na přední končetině?'],'2','num'],
+  [['Как называют шипы на хвосте стегозавра?','Як називають шипи на хвості стегозавра?','What are the spikes on a Stegosaurus tail called?','Jak se říká bodcům na ocase stegosaura?'],G('Тагомайзер','Тагомайзер','Thagomizer','Thagomizer'),'term']]);
+ add('dinosaur',[]);
+ const Ln=(ru,uk,en,cs,a)=>[['На каком языке официально говорят в стране '+ru+'?','Якою мовою офіційно говорять у країні '+uk+'?','What is the official language of '+en+'?','Jaký je úřední jazyk země '+cs+'?'],a,'lang'];
+ const Wd=(ru,uk,en,cs,a)=>[[ru,uk,en,cs],a,'word'];
+ B.langs=T('Языки мира','Мови світу','World languages','Jazyky světa',[
+  [['Какой язык родной для наибольшего числа людей?','Яка мова рідна для найбільшої кількості людей?','Which language has the most native speakers?','Který jazyk má nejvíc rodilých mluvčích?'],G('Китайский (мандаринский)','Китайська (мандаринська)','Mandarin Chinese','Čínština (mandarínská)'),'lang'],
+  [['На каком языке говорит больше всего людей с учётом изучающих?','Якою мовою говорить найбільше людей з урахуванням тих, хто вивчає?','Which language has the most speakers including learners?','Kterým jazykem mluví nejvíc lidí včetně studujících?'],G('Английский','Англійська','English','Angličtina'),'lang'],
+  Ln('Бразилия','Бразилія','Brazil','Brazílie',G('Португальский','Португальська','Portuguese','Portugalština')),
+  Ln('Аргентина','Аргентина','Argentina','Argentina',G('Испанский','Іспанська','Spanish','Španělština')),
+  Ln('Австрия','Австрія','Austria','Rakousko',G('Немецкий','Німецька','German','Němčina')),
+  Ln('Египет','Єгипет','Egypt','Egypt',G('Арабский','Арабська','Arabic','Arabština')),
+  Ln('Иран','Іран','Iran','Írán',G('Персидский','Перська','Persian','Perština')),
+  Ln('Исландия','Ісландія','Iceland','Island',G('Исландский','Ісландська','Icelandic','Islandština')),
+  [['На каком языке говорили в Древнем Риме?','Якою мовою говорили в Стародавньому Римі?','What language was spoken in ancient Rome?','Jakým jazykem se mluvilo ve starověkém Římě?'],G('Латынь','Латина','Latin','Latina'),'lang'],
+  [['Какой язык Европы не родствен ни одному другому?','Яка мова Європи не споріднена з жодною іншою?','Which European language is unrelated to any other?','Který evropský jazyk není příbuzný s žádným jiným?'],G('Баскский','Баскська','Basque','Baskičtina'),'lang'],
+  [['Какой язык пишут и кириллицей, и латиницей?','Яку мову пишуть і кирилицею, і латинкою?','Which language is written in both Cyrillic and Latin script?','Který jazyk se píše cyrilicí i latinkou?'],G('Сербский','Сербська','Serbian','Srbština'),'lang'],
+  [['Сколько официальных языков в Швейцарии?','Скільки офіційних мов у Швейцарії?','How many official languages does Switzerland have?','Kolik úředních jazyků má Švýcarsko?'],'4','num'],
+  [['Сколько официальных языков в Бельгии?','Скільки офіційних мов у Бельгії?','How many official languages does Belgium have?','Kolik úředních jazyků má Belgie?'],'3','num'],
+  [['Сколько букв в английском алфавите?','Скільки літер в англійському алфавіті?','How many letters are in the English alphabet?','Kolik písmen má anglická abeceda?'],'26','num'],
+  [['Кто создал язык эсперанто?','Хто створив мову есперанто?','Who created Esperanto?','Kdo vytvořil esperanto?'],G('Людвик Заменгоф','Людвік Заменгоф','L. L. Zamenhof','L. L. Zamenhof'),'person'],
+  [['Как называется корейский алфавит?','Як називається корейський алфавіт?','What is the Korean alphabet called?','Jak se jmenuje korejská abeceda?'],G('Хангыль','Хангиль','Hangul','Hangul'),'term'],
+  [['Первая буква греческого алфавита?','Перша літера грецького алфавіту?','First letter of the Greek alphabet?','První písmeno řecké abecedy?'],G('Альфа','Альфа','Alpha','Alfa'),'term'],
+  [['Последняя буква греческого алфавита?','Остання літера грецького алфавіту?','Last letter of the Greek alphabet?','Poslední písmeno řecké abecedy?'],G('Омега','Омега','Omega','Omega'),'term'],
+  [['Какая буква есть только в чешском языке и звучит как «рж»?','Яка літера є лише в чеській мові і звучить як «рж»?','Which letter exists only in Czech and sounds like a rolled “rzh”?','Které písmeno existuje jen v češtině?'],'Ř','term'],
+  [['К какой языковой семье относятся финский и венгерский?','До якої мовної сім’ї належать фінська й угорська?','Which language family do Finnish and Hungarian belong to?','Do které jazykové rodiny patří finština a maďarština?'],G('Уральская','Уральська','Uralic','Uralská'),'term'],
+  Wd('Как сказать «здравствуйте» по-японски?','Як сказати «добрий день» японською?','How do you say “hello” in Japanese?','Jak se japonsky řekne „dobrý den“?','Konnichiwa'),
+  Wd('Как сказать «спасибо» по-испански?','Як сказати «дякую» іспанською?','How do you say “thank you” in Spanish?','Jak se španělsky řekne „děkuji“?','Gracias'),
+  Wd('Как сказать «спасибо» по-итальянски?','Як сказати «дякую» італійською?','How do you say “thank you” in Italian?','Jak se italsky řekne „děkuji“?','Grazie'),
+  Wd('Как сказать «спасибо» по-немецки?','Як сказати «дякую» німецькою?','How do you say “thank you” in German?','Jak se německy řekne „děkuji“?','Danke'),
+  Wd('Как поздороваться по-гавайски?','Як привітатися гавайською?','How do you say “hello” in Hawaiian?','Jak se pozdraví havajsky?','Aloha'),
+  Wd('Как сказать «спасибо» по-чешски?','Як сказати «дякую» чеською?','How do you say “thank you” in Czech?','Jak se česky řekne „děkuji“?','Děkuji'),
+  Wd('Как сказать «спасибо» по-французски?','Як сказати «дякую» французькою?','How do you say “thank you” in French?','Jak se francouzsky řekne „děkuji“?','Merci')]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
