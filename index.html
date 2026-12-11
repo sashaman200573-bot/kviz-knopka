@@ -2440,6 +2440,76 @@ const ORD=[
   Wd('Как сказать «спасибо» по-чешски?','Як сказати «дякую» чеською?','How do you say “thank you” in Czech?','Jak se česky řekne „děkuji“?','Děkuji'),
   Wd('Как сказать «спасибо» по-французски?','Як сказати «дякую» французькою?','How do you say “thank you” in French?','Jak se francouzsky řekne „děkuji“?','Merci')]);
 }
+{
+ const B=window.QBANK=window.QBANK||{};
+ const A=(a,i)=>Array.isArray(a)?a[i]:a;
+ const R=(q,a,ty)=>[q[0],A(a,0),q[1],A(a,1),q[2],A(a,2),q[3],A(a,3),ty];
+ const P=(k,rows)=>{if(B[k])rows.forEach(x=>B[k].q.push(R(x[0],x[1],x[2])))};
+ const G=(ru,uk,en,cs)=>[ru,uk,en,cs];
+ const X=window.QEXTRA=window.QEXTRA||{},add=(t,a)=>{X[t]=(X[t]||[]).concat(a)};
+ add('studio',[['Pixar','Pixar','Pixar','Pixar'],['Toei Animation','Toei Animation','Toei Animation','Toei Animation'],['Kyoto Animation','Kyoto Animation','Kyoto Animation','Kyoto Animation'],['MAPPA','MAPPA','MAPPA','MAPPA'],['DreamWorks','DreamWorks','DreamWorks','DreamWorks']]);
+ add('family',[['Уоррены','Воррени','The Warrens','Warrenovi']]);
+ P('anime',[
+  [['Как зовут соперника Наруто из клана Учиха?','Як звати суперника Наруто з клану Учіха?','What is the name of Naruto’s rival from the Uchiha clan?','Jak se jmenuje Narutův rival z klanu Učiha?'],G('Саске','Саске','Sasuke','Sasuke'),'achar'],
+  [['Как зовут учителя Наруто, который закрывает лицо маской?','Як звати вчителя Наруто, що закриває обличчя маскою?','Who is Naruto’s masked teacher?','Jak se jmenuje Narutův maskovaný učitel?'],G('Какаши','Какаші','Kakashi','Kakaši'),'achar'],
+  [['Как зовут мечника с тремя мечами из команды Луффи?','Як звати мечника з трьома мечами з команди Луффі?','Who is the three-sword swordsman in Luffy’s crew?','Jak se jmenuje šermíř se třemi meči z Luffyho posádky?'],G('Зоро','Зоро','Zoro','Zoro'),'achar'],
+  [['Как зовут сестру Танджиро, ставшую демоном?','Як звати сестру Танджіро, що стала демоном?','What is the name of Tanjiro’s sister who became a demon?','Jak se jmenuje Tandžirova sestra, která se stala démonem?'],G('Нэдзуко','Незуко','Nezuko','Nezuko'),'achar'],
+  [['Как зовут принца сайянов, соперника Гоку?','Як звати принца саянів, суперника Ґоку?','Who is the Saiyan prince and Goku’s rival?','Jak se jmenuje princ Saiyanů, Gokuův rival?'],G('Вегета','Веґета','Vegeta','Vegeta'),'achar'],
+  [['Как зовут приёмную сестру Эрена в «Атаке титанов»?','Як звати названу сестру Ерена в «Атаці титанів»?','What is the name of Eren’s adoptive sister in Attack on Titan?','Jak se jmenuje Erenova adoptivní sestra v Útoku titánů?'],G('Микаса','Мікаса','Mikasa','Mikasa'),'achar'],
+  [['Как зовут девочку, попавшую в мир духов в «Унесённых призраками»?','Як звати дівчинку, що потрапила у світ духів у «Віднесених привидами»?','What is the girl in Spirited Away called?','Jak se jmenuje dívka ve filmu Cesta do fantazie?'],G('Тихиро','Тіхіро','Chihiro','Čihiro'),'achar'],
+  [['Какой фильм Ghibli (1997) о принцессе, выросшей с волками?','Який фільм Ghibli (1997) про принцесу, що виросла з вовками?','Which 1997 Ghibli film is about a princess raised by wolves?','Který film Ghibli (1997) je o princezně vychované vlky?'],G('Принцесса Мононоке','Принцеса Мононоке','Princess Mononoke','Princezna Mononoke'),'afilm'],
+  [['Как зовут тренера покемонов — героя аниме «Покемон»?','Як звати тренера покемонів — героя аніме «Покемон»?','Who is the Pokémon trainer hero of the Pokémon anime?','Jak se jmenuje trenér pokémonů z anime Pokémon?'],G('Эш Кетчум','Еш Кетчум','Ash Ketchum','Ash Ketchum'),'achar'],
+  [['Как зовут бога смерти, который любит яблоки, в «Тетради смерти»?','Як звати бога смерті, що любить яблука, у «Зошиті смерті»?','Which apple-loving death god appears in Death Note?','Jak se jmenuje bůh smrti, který miluje jablka, v Zápisníku smrti?'],G('Рюк','Рюк','Ryuk','Rjúk'),'achar'],
+  [['Как зовут брата Эдварда Элрика, чья душа живёт в доспехах?','Як звати брата Едварда Елріка, чия душа живе в обладунках?','Who is Edward Elric’s brother whose soul lives in armor?','Jak se jmenuje bratr Edwarda Elrica, jehož duše žije v brnění?'],G('Альфонс','Альфонс','Alphonse','Alphonse'),'achar'],
+  [['Как зовут киборга — ученика Сайтамы?','Як звати кіборга — учня Сайтами?','Who is Saitama’s cyborg disciple?','Jak se jmenuje Saitamův žák kyborg?'],G('Генос','Генос','Genos','Genos'),'achar'],
+  [['Как зовут героя «Охотника × Охотника»?','Як звати героя «Мисливця × Мисливця»?','Who is the hero of Hunter × Hunter?','Jak se jmenuje hrdina Hunter × Hunter?'],G('Гон','Гон','Gon','Gon'),'achar'],
+  [['Как зовут юную ведьму из «Ведьминой службы доставки»?','Як звати юну відьму з «Відьминої служби доставки»?','What is the young witch in Kiki’s Delivery Service called?','Jak se jmenuje mladá čarodějka z Doručovací služby čarodějky Kiki?'],G('Кики','Кікі','Kiki','Kiki'),'achar'],
+  [['Как зовут героя Code Geass с силой приказа?','Як звати героя Code Geass із силою наказу?','Who is the hero of Code Geass with the power of command?','Jak se jmenuje hrdina Code Geass se silou rozkazu?'],G('Лелуш','Лелуш','Lelouch','Lelouch'),'achar'],
+  [['Какая студия создала «Тоторо» и «Унесённых призраками»?','Яка студія створила «Тоторо» і «Віднесених привидами»?','Which studio made Totoro and Spirited Away?','Které studio natočilo Totora a Cestu do fantazie?'],'Ghibli','studio'],
+  [['Какая студия сделала финальный сезон «Атаки титанов»?','Яка студія зробила фінальний сезон «Атаки титанів»?','Which studio made the final season of Attack on Titan?','Které studio natočilo poslední řadu Útoku titánů?'],'MAPPA','studio'],
+  [['Как зовут кота-автобус из «Моего соседа Тоторо»?','Як звати кота-автобус із «Мого сусіда Тоторо»?','What is the bus-shaped cat in My Neighbor Totoro called?','Jak se jmenuje kočičí autobus z Mého souseda Totora?'],G('Котобус','Котобус','Catbus','Kočkobus'),'achar']
+ ]);
+ P('horror',[
+  [['Кто снял «Чужого» (1979)?','Хто зняв «Чужого» (1979)?','Who directed Alien (1979)?','Kdo režíroval Vetřelce (1979)?'],G('Ридли Скотт','Рідлі Скотт','Ridley Scott','Ridley Scott'),'director'],
+  [['Кто снял «Шестое чувство» (1999)?','Хто зняв «Шосте чуття» (1999)?','Who directed The Sixth Sense (1999)?','Kdo režíroval Šestý smysl (1999)?'],G('М. Найт Шьямалан','М. Найт Шьямалан','M. Night Shyamalan','M. Night Shyamalan'),'director'],
+  [['Кто снял «Ребёнка Розмари» (1968)?','Хто зняв «Дитину Розмарі» (1968)?','Who directed Rosemary’s Baby (1968)?','Kdo režíroval Rosemary má děťátko (1968)?'],G('Роман Полански','Роман Поланскі','Roman Polanski','Roman Polanski'),'director'],
+  [['Кто снял «Ночь живых мертвецов» (1968)?','Хто зняв «Ніч живих мерців» (1968)?','Who directed Night of the Living Dead (1968)?','Kdo režíroval Noc oživlých mrtvol (1968)?'],G('Джордж Ромеро','Джордж Ромеро','George A. Romero','George A. Romero'),'director'],
+  [['Кто сыграл Фредди Крюгера?','Хто зіграв Фредді Крюгера?','Who played Freddy Krueger?','Kdo hrál Freddyho Kruegera?'],G('Роберт Инглунд','Роберт Інґлунд','Robert Englund','Robert Englund'),'actor'],
+  [['Кто сыграл Нормана Бейтса в «Психо» (1960)?','Хто зіграв Нормана Бейтса в «Психо» (1960)?','Who played Norman Bates in Psycho (1960)?','Kdo hrál Normana Batese v Psychu (1960)?'],G('Энтони Перкинс','Ентоні Перкінс','Anthony Perkins','Anthony Perkins'),'actor'],
+  [['Кто сыграла Эллен Рипли в «Чужом»?','Хто зіграла Еллен Ріплі в «Чужому»?','Who played Ellen Ripley in Alien?','Kdo hrál Ellen Ripleyovou ve Vetřelci?'],G('Сигурни Уивер','Сіґурні Вівер','Sigourney Weaver','Sigourney Weaver'),'actor'],
+  [['Какая пара охотников за привидениями — герои «Заклятия»?','Яка пара мисливців на привидів — герої «Закляття»?','Which ghost-hunting couple are the heroes of The Conjuring?','Který manželský pár lovců duchů jsou hrdinové V zajetí démonů?'],G('Уоррены','Воррени','The Warrens','Warrenovi'),'family'],
+  [['Кто написал «Зов Ктулху»?','Хто написав «Поклик Ктулху»?','Who wrote The Call of Cthulhu?','Kdo napsal Volání Cthulhu?'],G('Г. Ф. Лавкрафт','Г. Ф. Лавкрафт','H. P. Lovecraft','H. P. Lovecraft'),'writer'],
+  [['Кто написал «Странную историю доктора Джекила и мистера Хайда»?','Хто написав «Дивну історію доктора Джекіла і містера Гайда»?','Who wrote Strange Case of Dr Jekyll and Mr Hyde?','Kdo napsal Podivný případ dr. Jekylla a pana Hyda?'],G('Роберт Льюис Стивенсон','Роберт Льюїс Стівенсон','Robert Louis Stevenson','Robert Louis Stevenson'),'writer'],
+  [['Кто снял «Нечто» (1982)?','Хто зняв «Щось» (1982)?','Who directed The Thing (1982)?','Kdo režíroval Věc (1982)?'],G('Джон Карпентер','Джон Карпентер','John Carpenter','John Carpenter'),'director']
+ ]);
+ P('comedy',[
+  [['Кто снял «Большого Лебовски»?','Хто зняв «Великого Лебовські»?','Who directed The Big Lebowski?','Kdo režíroval Big Lebowského?'],G('Братья Коэн','Брати Коени','The Coen brothers','Bratři Coenové'),'director'],
+  [['Кто сыграл Бога в «Брюсе Всемогущем»?','Хто зіграв Бога в «Брюсі Всемогутньому»?','Who played God in Bruce Almighty?','Kdo hrál Boha ve filmu Božský Bruce?'],G('Морган Фримен','Морган Фрімен','Morgan Freeman','Morgan Freeman'),'actor'],
+  [['Кто сыграл Грега в «Знакомстве с родителями»?','Хто зіграв Ґреґа в «Знайомстві з батьками»?','Who played Greg in Meet the Parents?','Kdo hrál Grega ve filmu Fotr je lotr?'],G('Бен Стиллер','Бен Стіллер','Ben Stiller','Ben Stiller'),'actor'],
+  [['Кто снял «Иван Васильевич меняет профессию»?','Хто зняв «Іван Васильович змінює професію»?','Who directed Ivan Vasilievich: Back to the Future?','Kdo režíroval Ivan Vasiljevič mění profesi?'],G('Леонид Гайдай','Леонід Гайдай','Leonid Gaidai','Leonid Gajdaj'),'director'],
+  [['Кто сыграл Ивана Грозного в «Иван Васильевич меняет профессию»?','Хто зіграв Івана Грозного в «Іван Васильович змінює професію»?','Who played Ivan the Terrible in Ivan Vasilievich: Back to the Future?','Kdo hrál Ivana Hrozného ve filmu Ivan Vasiljevič mění profesi?'],G('Юрий Яковлев','Юрій Яковлєв','Yuri Yakovlev','Jurij Jakovlev'),'actor'],
+  [['Кто сыграл Шурика в комедиях Гайдая?','Хто зіграв Шурика в комедіях Гайдая?','Who played Shurik in Gaidai’s comedies?','Kdo hrál Šurika v Gajdajových komediích?'],G('Александр Демьяненко','Олександр Дем’яненко','Alexander Demyanenko','Alexandr Děmjaněnko'),'actor'],
+  [['Кто сыграл Семёна Семёновича Горбункова в «Бриллиантовой руке»?','Хто зіграв Семена Семеновича Горбункова в «Діамантовій руці»?','Who played Semyon Gorbunkov in The Diamond Arm?','Kdo hrál Semjona Gorbunkova v Briliantové ruce?'],G('Юрий Никулин','Юрій Нікулін','Yuri Nikulin','Jurij Nikulin'),'actor'],
+  [['Какой фильм Чаплина (1936) о рабочем у конвейера?','Який фільм Чапліна (1936) про робітника біля конвеєра?','Which 1936 Chaplin film shows a worker on an assembly line?','Který Chaplinův film (1936) je o dělníkovi u pásu?'],G('Новые времена','Нові часи','Modern Times','Moderní doba'),'mfilm'],
+  [['Кто сыграл Шрэка в оригинальной озвучке?','Хто озвучив Шрека в оригіналі?','Who voiced Shrek in the original?','Kdo namluvil Shreka v originále?'],G('Майк Майерс','Майк Маєрс','Mike Myers','Mike Myers'),'actor'],
+  [['Как все зовут героя Джеффа Бриджеса в «Большом Лебовски»?','Як усі звуть героя Джеффа Бріджеса у «Великому Лебовські»?','What does everyone call Jeff Bridges’ character in The Big Lebowski?','Jak všichni říkají postavě Jeffa Bridgese v Big Lebowském?'],G('Чувак','Чувак','The Dude','Dude'),'cchar']
+ ]);
+ P('electro',[
+  [['Кто выпустил «Clarity» (2012)?','Хто випустив «Clarity» (2012)?','Who released Clarity (2012)?','Kdo vydal Clarity (2012)?'],'Zedd','artist'],
+  [['Кто выпустил «Lean On» вместе с DJ Snake и MØ?','Хто випустив «Lean On» разом із DJ Snake і MØ?','Who released Lean On with DJ Snake and MØ?','Kdo vydal Lean On s DJ Snakem a MØ?'],'Major Lazer','artist'],
+  [['Кто выпустил «Scary Monsters and Nice Sprites»?','Хто випустив «Scary Monsters and Nice Sprites»?','Who released Scary Monsters and Nice Sprites?','Kdo vydal Scary Monsters and Nice Sprites?'],'Skrillex','artist'],
+  [['Какая британская группа выпустила «Firestarter»?','Який британський гурт випустив «Firestarter»?','Which British band released Firestarter?','Která britská skupina vydala Firestarter?'],'The Prodigy','artist'],
+  [['Кто выпустил «Turn Down for What» вместе с Lil Jon?','Хто випустив «Turn Down for What» разом із Lil Jon?','Who released Turn Down for What with Lil Jon?','Kdo vydal Turn Down for What s Lil Jonem?'],'DJ Snake','artist'],
+  [['Кто выпустил «This Is What You Came For» с Рианной?','Хто випустив «This Is What You Came For» з Ріанною?','Who released This Is What You Came For with Rihanna?','Kdo vydal This Is What You Came For s Rihannou?'],'Calvin Harris','artist'],
+  [['Какое трио выпустило «Don’t You Worry Child»?','Яке тріо випустило «Don’t You Worry Child»?','Which trio released Don’t You Worry Child?','Které trio vydalo Don’t You Worry Child?'],'Swedish House Mafia','artist'],
+  [['Кто выпустил «Insomnia» (1995)?','Хто випустив «Insomnia» (1995)?','Who released Insomnia (1995)?','Kdo vydal Insomnia (1995)?'],'Faithless','artist'],
+  [['Кто выпустил инструментальный хит «Children» (1995)?','Хто випустив інструментальний хіт «Children» (1995)?','Who released the instrumental hit Children (1995)?','Kdo vydal instrumentální hit Children (1995)?'],'Robert Miles','artist'],
+  [['Кто выпустил «Block Rockin’ Beats»?','Хто випустив «Block Rockin’ Beats»?','Who released Block Rockin’ Beats?','Kdo vydal Block Rockin’ Beats?'],'The Chemical Brothers','artist'],
+  [['Кто выпустил «Praise You» и «Right Here, Right Now»?','Хто випустив «Praise You» і «Right Here, Right Now»?','Who released Praise You and Right Here, Right Now?','Kdo vydal Praise You a Right Here, Right Now?'],'Fatboy Slim','artist'],
+  [['Кто выпустил «Satisfaction» (2002)?','Хто випустив «Satisfaction» (2002)?','Who released Satisfaction (2002)?','Kdo vydal Satisfaction (2002)?'],'Benny Benassi','artist'],
+  [['Из какой страны диджей Darude?','З якої країни діджей Darude?','Which country is DJ Darude from?','Z jaké země je DJ Darude?'],G('Финляндия','Фінляндія','Finland','Finsko'),'country']
+ ]);
+}
 // отрывки по жанрам: собираем из тех же ссылок
 {
  // ещё отрывки (2026-12-09)
