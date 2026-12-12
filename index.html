@@ -604,6 +604,8 @@ body.wide #bgfx i{opacity:.45}
 <div id="podium" class="hidden" role="status"><div><div class="pd-h" id="pdH"></div><div class="pd-row"><div class="pd p2"><div class="pd-n"></div><div class="pd-p"></div><div class="pd-b">2</div></div><div class="pd p1"><div class="pd-n"></div><div class="pd-p"></div><div class="pd-b">1</div></div><div class="pd p3"><div class="pd-n"></div><div class="pd-p"></div><div class="pd-b">3</div></div></div></div></div>
 <div id="stageFx" class="hidden" role="status"><div class="sf-in"><div class="sf-k" id="sfK"></div><div class="sf-t" id="sfT"></div><div class="sf-m" id="sfM"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"></script>
+<script>window.mqtt||document.write('<script src="https://unpkg.com/mqtt@5.17.0/dist/mqtt.min.js"><\/script>')</script>
 <script src="questions.js"></script>
 <script>
 {
@@ -628,11 +630,6 @@ Object.assign(L.ru,{next:'Сбросить кнопки',restartQ:'⟲ С 1-го
 Object.assign(L.uk,{next:'Скинути кнопки',restartQ:'⟲ З 1-го питання',restarted:'Починаємо з 1-го питання'});
 Object.assign(L.en,{next:'Reset buttons',restartQ:'⟲ From question 1',restarted:'Starting from question 1'});
 Object.assign(L.cs,{next:'Resetovat tlačítka',restartQ:'⟲ Od 1. otázky',restarted:'Začínáme od 1. otázky'});
-// сервер ntfy.sh отказал из-за лимита (бесплатно ~250 сообщений в сутки с одного интернета)
-Object.assign(L.ru,{sendQuota:'Бесплатный сервер ntfy.sh исчерпал лимит сообщений на сегодня для этого интернета. Подключите пульт к другому интернету (например, мобильному) или подождите сутки'});
-Object.assign(L.uk,{sendQuota:'Безкоштовний сервер ntfy.sh вичерпав ліміт повідомлень на сьогодні для цього інтернету. Підключіть пульт до іншого інтернету (наприклад, мобільного) або зачекайте добу'});
-Object.assign(L.en,{sendQuota:'The free ntfy.sh server has hit today’s message limit for this internet connection. Switch the console to another connection (e.g. mobile data) or wait a day'});
-Object.assign(L.cs,{sendQuota:'Bezplatný server ntfy.sh vyčerpal dnešní limit zpráv pro toto připojení. Připojte pult k jinému internetu (např. mobilním datům) nebo počkejte den'});
 // конец вопросов: итоги, потом обнуление очков и новая игра
 Object.assign(L.ru,{endGame:'🏁 Вопросы закончились: итоги',endReset:'🔄 Обнулить очки и начать новую игру',endDone:'Очки обнулены. Можно начинать новую игру'});
 Object.assign(L.uk,{endGame:'🏁 Питання закінчилися: підсумки',endReset:'🔄 Обнулити бали й почати нову гру',endDone:'Бали обнулено. Можна починати нову гру'});
@@ -655,12 +652,12 @@ function applyLang(){
 $('langs').append(...Object.keys(L).map(k=>{const b=document.createElement('button');b.className='lang';b.dataset.l=k;b.textContent=NAMES[k];b.onclick=()=>{lang=k;ls.set('kv_lang',k);applyLang()};return b}));
 
 // ---------- связь ----------
-// Бесплатный публичный сервис ntfy.sh: все сообщения идут через один сервер,
+// Публичный MQTT-сервер: все сообщения идут через один сервер,
 // поэтому порядок нажатий у всех одинаковый — в каком сервер их получил.
-const SERVER='https://ntfy.sh';
+const MQTT_URL='wss://broker.emqx.io:8084/mqtt';
 const ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>ABC[b%ABC.length]).join('');
-const topic=code=>'kviz-knopka-'+code.toLowerCase();
+const topic=code=>'kviz-knopka/'+code.toLowerCase();
 const clean=s=>String(s||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,24);
 const key=s=>clean(s).toLowerCase();
 let me=ls.get('kv_id'); if(!me){me=rnd(10);ls.set('kv_id',me)}
@@ -3594,24 +3591,38 @@ function handle(m){
  } else return;
  onChange();
 }
+// Связь через публичный MQTT-сервер EMQX (без дневного лимита, как был у ntfy.sh).
+// Каждое сообщение — отдельная «сохранённая» (retained) запись kviz-knopka/<код>/<отправитель>-<номер>,
+// живёт 12 часов: кто открыл страницу позже, получает всю историю игры, как раньше.
 let es=null;
+const MQ={c:null,uid:Math.random().toString(36).slice(2,9),seq:0};
 function connect(code,statusEl){
- let since='12h';
  const setS=on=>{statusEl.dataset.on=on?'1':'';statusEl.textContent=t(on?'online':'offline');statusEl.className='status '+(on?'on':'off')};
  statusEl.textContent=t('connecting');
- const open=()=>{
-  es=new EventSource(SERVER+'/'+topic(code)+'/sse?since='+since);
-  es.onopen=()=>{setS(true);setTimeout(()=>live=true,1500)};
-  es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
-   if(m.event==='message'){since=m.id;handle(m)}};
-  es.onerror=()=>{setS(false);if(es.readyState===2)setTimeout(open,2000)};
- };
- open();
+ if(!window.mqtt){setS(false);return}
+ const seen=new Set();let replay=false,buf=[],later=[],lastR=0;
+ const c=MQ.c=window.mqtt.connect(MQTT_URL,{protocolVersion:5,clean:true,keepalive:30,reconnectPeriod:2000,connectTimeout:10000,clientId:'kv_'+MQ.uid+'_'+Math.random().toString(36).slice(2,6)});
+ es=c;
+ const run=x=>{try{handle(x)}catch(e){console.error(e)}};
+ c.on('connect',()=>{setS(true);replay=true;buf=[];later=[];
+  // история (retained) приходит сразу после подписки: ждём, пока поток затихнет, сортируем по времени и применяем
+  const done=()=>{if(!replay)return;replay=false;clearInterval(rw);
+   buf.sort((a,b)=>a.time-b.time||a.s-b.s);for(const x of buf)run(x);for(const x of later)run(x);buf=[];later=[];
+   setTimeout(()=>live=true,300)};
+  let rw=null;c.subscribe(topic(code)+'/#',{qos:1},()=>{const t0=Date.now();lastR=t0;rw=setInterval(()=>{const n=Date.now();if((n-t0>700&&n-lastR>500)||n-t0>6000)done()},100)})});
+ c.on('message',(tp,payload,packet)=>{const key=tp.slice(tp.lastIndexOf('/')+1);if(!key||seen.has(key))return;
+  let o;try{o=JSON.parse(payload.toString())}catch(e){return}if(!o||typeof o.message!=='string')return;seen.add(key);
+  const x={id:key,message:o.message,s:Number(o.s)||0,time:(packet.retain&&Number.isFinite(o.ts)?o.ts:Date.now())/1000};
+  if(replay){if(packet.retain){buf.push(x);lastR=Date.now()}else later.push(x)}else run(x)});
+ c.on('close',()=>setS(false));c.on('offline',()=>setS(false));c.on('error',()=>{});
 }
 async function send(code,obj){
+ const c=MQ.c;if(!c)return false;
  for(let i=0;i<3;i++){
-  try{const r=await fetch(SERVER+'/'+topic(code),{method:'POST',body:JSON.stringify(obj)});if(r.ok)return true;
-   if(r.status===429){for(const k in L)if(L[k].sendQuota)L[k].sendFail=L[k].sendQuota;const c=document.getElementById('hCount');if(c){c.style.whiteSpace='normal';c.style.flex='1 1 100%';c.style.overflow='visible';c.style.textOverflow='clip'}return false}}catch(e){}
+  if(!c.connected)await new Promise(r=>{const t0=Date.now(),w=setInterval(()=>{if(c.connected||Date.now()-t0>6000){clearInterval(w);r()}},150)});
+  if(c.connected){const s=++MQ.seq;
+   const ok=await new Promise(r=>{try{c.publish(topic(code)+'/'+MQ.uid+'-'+s+'-'+Date.now().toString(36),JSON.stringify({ts:Date.now(),s,message:JSON.stringify(obj)}),{qos:1,retain:true,properties:{messageExpiryInterval:43200}},e=>r(!e))}catch(e){r(false)}});
+   if(ok)return true}
   await new Promise(r=>setTimeout(r,400+Math.random()*400));
  }
  return false;
